@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>One-X-Day</title>
-<meta name="claude:search" content="Mobilní tréninková aplikace One-X-Day pro zaneprázdněné muže středního věku: půlroční ranní kalistenický program (6 měsíčních fází, 180 tréninků) do 15 minut zakončený studenou sprchou, s volbou úrovně a vybavení (vlastní váha, hrazda, gumy, kettlebell). Každý cvik má animovanou ukázku, časovač, provedení a dýchání. Dále bílkovinné snídaně a přehled suplementů. Tmavý vzhled s modrým akcentem, podobně jako BetterMe nebo fitness coach.">
+<meta name="claude:search" content="Mobilní tréninková aplikace One-X-Day pro muže každého věku: půlroční program se třemi denními misemi (ranní rutina 15 min, hlavní trénink 30 min, večerní protažení 10 min), hodnostmi a nášivkami ve vojenském stylu zakončený studenou sprchou, s volbou úrovně a vybavení (vlastní váha, hrazda, gumy, kettlebell). Každý cvik má animovanou ukázku, časovač, provedení a dýchání. Dále bílkovinné snídaně a přehled suplementů. Tmavý vzhled s modrým akcentem, podobně jako BetterMe nebo fitness coach.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b0b0d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Orbitron:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Saira+Stencil+One&family=Orbitron:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0d;--ink:#f3f4f7;--mute:#8d909c;--line:#26272e;--card:#141519;--card2:#1b1c22;--blue:#2491ff;--grad:linear-gradient(135deg,#55b4ff,#1e7bff 55%,#0a55f0)}
 :root[data-theme]{color-scheme:dark}
@@ -102,7 +102,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline
 
 <style>
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(11,11,13,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .nav button{border:0;background:none;border-radius:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--mute)}
 .nav button[aria-current=page]{color:var(--blue)}
 .nav svg{width:24px;height:24px}
@@ -243,6 +243,101 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline
 .if>button{min-width:96px}
 .if .nx{background:var(--grad);border:0;color:#fff;font-weight:700}
 </style>
+<style>
+.sten{font-family:"Saira Stencil One","Exo 2",sans-serif;font-weight:400;letter-spacing:.03em}
+.ms{position:relative;border-radius:22px;padding:18px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(ellipse 90% 70% at 70% 20%,rgba(36,145,255,.26),transparent 70%),linear-gradient(rgba(36,145,255,.07) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(36,145,255,.07) 1px,transparent 1px) 0 0/22px 22px,var(--card)}
+.tape{display:inline-block;background:var(--grad);color:#fff;font-size:14px;padding:3px 10px;border-radius:6px;transform:rotate(-1.5deg)}
+.op{color:var(--blue);font-size:14px;margin-top:10px}
+.ms h1{font-size:clamp(26px,7.4vw,36px);margin:4px 0 6px}
+.mot{margin:0;color:#c9ccd4}
+.ms .fig{width:100%;max-height:190px;height:auto;display:block;margin:4px 0 8px}
+.seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 14px}
+.seg3 span{font-size:12px;text-align:center;padding:6px 4px;border-radius:8px;background:var(--card2);border:1px solid var(--line);color:var(--mute)}
+.seg3 .on{background:rgba(36,145,255,.18);border-color:var(--blue);color:#dcecff}
+.ms blockquote{margin:14px 0 0;padding:10px 12px;border-left:3px solid var(--blue);background:rgba(0,0,0,.25);border-radius:0 10px 10px 0;font-style:italic;color:#c9ccd4;font-size:15px}
+.rkb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;width:100%;margin-top:10px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.rkb:focus-visible{outline:2px solid var(--blue)}
+.ins{width:52px;height:52px;flex:none}
+.rkb>span:nth-child(2){flex:1;display:grid;gap:2px}
+.rkb b.sten{font-size:20px}
+.rkb span span{font-size:13px;color:var(--mute)}
+.mb{display:block;height:5px;border-radius:4px;background:var(--card2);overflow:hidden;margin-top:4px}
+.mb i{display:block;height:100%;background:var(--grad)}
+.sk{text-align:center;font-size:11px;color:var(--mute);flex:none;width:56px}
+.sk b{display:block;font-family:Orbitron,sans-serif;font-size:22px;color:var(--ink)}
+.tli{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;position:relative}
+.tli::before{content:"";position:absolute;left:68px;top:0;bottom:0;width:2px;background:var(--line)}
+.tm{font-size:12px;color:var(--mute);text-align:right;padding-top:24px;line-height:1.1}
+.tcard{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 10px 8px 8px;margin-bottom:8px;position:relative;z-index:1}
+.tcard.ok{border-color:rgba(36,145,255,.6);background:linear-gradient(90deg,rgba(36,145,255,.12),var(--card))}
+.tc{all:unset;box-sizing:border-box;cursor:pointer;flex:1;display:flex;gap:10px;align-items:center;min-height:56px}
+.tc:focus-visible{outline:2px solid var(--blue)}
+.tc .fig,.ic2{width:56px;height:48px;flex:none;background:var(--card2);border-radius:10px}
+.ic2{display:grid;place-items:center;color:#9fd2ff}
+.tc b{display:block;font-weight:600;font-size:15px}
+.tc>span>span{font-size:13px;color:var(--mute);display:block;line-height:1.35}
+.sb{background:var(--grad);border:0;color:#fff;font-weight:700;flex:none;padding:0 12px}
+.okb{flex:none;font-size:12px;color:#9fd2ff;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 4px}
+.rkc{display:flex;gap:16px;align-items:center;padding:18px;border-radius:20px;border:1px solid var(--line);background:radial-gradient(ellipse at 15% 50%,rgba(201,154,46,.2),transparent 60%),var(--card);margin-top:14px}
+.rkc .ins{width:84px;height:84px}
+.rkc>div{flex:1}
+.rkc h2{font-size:32px;margin:2px 0}
+.rkc p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+.kpi b{display:block;font-family:"Exo 2",sans-serif;font-weight:800;font-size:18px;color:var(--blue)}
+.kpi span{font-size:11px;color:var(--mute);line-height:1.2;display:block}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pt .patch{width:70px;height:70px}
+.pt b{font-size:13px;line-height:1.2}
+.pt>span{font-size:11px;color:var(--mute);line-height:1.3}
+.pt .mb{width:80%}
+.pt em{font-style:normal;font-size:11px;color:#9fd2ff;font-weight:600}
+.patch .pb>*{fill:#141519;stroke:#30323a;stroke-width:3}
+.patch.on .pb>*{fill:#1f2818;stroke:#b8bdc8}
+.patch .pst>*{fill:none;stroke:#2a2c33;stroke-width:1.6;stroke-dasharray:3 3;transform-origin:50px 50px;transform:scale(.86)}
+.patch.on .pst>*{stroke:#2491ff}
+.patch .pi *{fill:#34363f}
+.patch .pi .s{fill:none;stroke:#34363f;stroke-width:4;stroke-linecap:round}
+.patch.on .pi *{fill:#eef0f4}
+.patch.on .pi .s{fill:none;stroke:#eef0f4}
+.patch text{font-family:"Saira Stencil One",sans-serif;font-size:30px}
+.ladder{display:grid;gap:6px}
+.ladder div{display:flex;align-items:center;gap:12px;padding:6px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);opacity:.45}
+.ladder div.on{opacity:1}
+.ladder .ins{width:36px;height:36px}
+.ladder b{flex:1;font-weight:600}
+.ladder span{font-size:13px;color:var(--mute)}
+.rw{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.rw>span{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#1f2818;border:1px dashed #6b7a4a;font-size:16px}
+.rw.on>span{border-color:var(--blue);color:#9fd2ff}
+.rw label{flex:1;display:grid;gap:4px}
+.rw b{font-size:14px}
+.rw input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:16px Inter,sans-serif;width:100%}
+.rw input:focus-visible{outline:2px solid var(--blue)}
+.rw em{font-style:normal;font-size:12px;color:var(--mute);flex:none}
+.rw.on em{color:#9fd2ff}
+.xp{font-family:Orbitron,sans-serif;font-weight:800;font-size:28px;color:#9fd2ff;margin:4px 0 10px}
+.promo{display:flex;gap:12px;align-items:center;justify-content:center;margin:6px auto;padding:10px 16px;border:1px solid #c99a2e;border-radius:14px;background:rgba(201,154,46,.1);width:max-content;max-width:100%;text-align:left}
+.promo b{display:block;color:#ffe7a3}
+.nbs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
+.nbs div{display:grid;justify-items:center;gap:4px;width:86px;font-size:12px;text-align:center}
+.nbs .patch{width:72px;height:72px}
+.fin .big.sten{font-size:clamp(36px,11vw,56px)}
+.rkrow{display:flex;justify-content:space-between;gap:4px;margin:6px 0 12px}
+.rkrow .ins{width:15%;height:auto}
+.zt{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.zt span{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(107,122,74,.25);color:#c9d6a8;border:1px solid rgba(107,122,74,.5)}
+.rl{display:inline-block;margin-top:10px;color:#9fd2ff;font-weight:600;text-decoration:none;min-height:44px;line-height:44px}
+.links{display:grid;gap:8px}
+.links a{display:block;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.links a:hover{border-color:var(--blue)}
+.links b{display:block;color:#9fd2ff}
+.links span{font-size:13px;color:var(--mute)}
+.sheet .row .fig{width:64px;height:52px;max-height:none;margin:0;background:var(--card2);border-radius:10px}
+.tm{font-size:10.5px;letter-spacing:0;overflow-wrap:anywhere}
+</style>
 <div id="itr" class="itr" hidden></div>
 <div id="sheet" class="sheet" hidden><div id="sheetIn" role="dialog" aria-modal="true"></div></div>
 <div id="pl" class="pl" hidden><div class="in" id="plIn"></div></div>
@@ -349,12 +444,12 @@ kbrow:{n:'Přítah kettlebellu v předklonu',eq:'kb',p:'kb',u:1,f:'Záda, zadní
 
 const PAT={
 push:[['declinepush','','3'],['pushup','','12'],['kneepush','','0']],
-push2:[['diamondpush','','3'],['pikepush','','12'],['inclinepush','','0']],
+push2:[['diamondpush','','3'],['pikepush','','12'],['inclinepush','','0'],['pikepush','','0'],['diamondpush','','12']],
 squat:[['thruster','kb','3'],['gobletsquat','kb','012'],['bulgarian','','3'],['squatjump','','2'],['squat','','01']],
 hinge:[['kbswing','kb','123'],['glutebridge','','0123']],
 pull:[['pullup','bar','23'],['negpull','bar','1'],['scappull','bar','0'],['bandrow','band','0123'],['kbrow','kb','0123'],['superman','','0123']],
 pull2:[['bandpullapart','band','0123'],['deadhang','bar','0123'],['kbrow','kb','0123'],['swim','','0123'],['superman','','0123']],
-press:[['kbpress','kb','123'],['bandpress','band','0123'],['pikepush','','123'],['inclinepush','','0']],
+press:[['kbpress','kb','123'],['bandpress','band','0123'],['pikepush','','123'],['inclinepush','','0'],['pikepush','','0'],['diamondpush','','123']],
 lunge:[['lunge','','0123']],
 dips:[['chairdips','','0123']],
 core:[['legraise','bar','3'],['kneeraise','bar','12'],['hollow','','3'],['plank','','0123']],
@@ -402,7 +497,7 @@ const SUP=[
 {n:'Kreatin monohydrát',t:3,d:'3–5 g denně',w:'Kdykoli, každý den',why:'Testosteron přímo nezvyšuje, ale je to nejlépe prozkoumaný doplněk pro sílu a svaly. S tréninkem dává smysl.',c:'Pij dost vody. Při onemocnění ledvin nejdřív lékař.'},
 {n:'Zinek',t:2,d:'10–15 mg denně',w:'K večeři',why:'Nedostatek zinku testosteron snižuje, nad normální hladinu ho ale nezvedne. Hodí se, když jíš málo masa, vajec a semínek.',c:'Dlouhodobě ne víc než 25 mg denně. Snižuje vstřebávání některých antibiotik, drž odstup 2–3 hodiny.'},
 {n:'Ashwagandha (KSM-66)',t:2,d:'300 mg 2× denně',w:'8 týdnů užívání, pak pauza',why:'V menších studiích mírně zvýšila testosteron a snížila stres. Většina studií je ale na mladších mužích.',c:'Ne při nemocech štítné žlázy, autoimunitě a se sedativy. Vzácně byla hlášena poškození jater. V některých zemích EU je prodej omezený.'},
-{n:'Omega-3 (EPA + DHA)',t:2,d:'1–2 g EPA+DHA denně, nebo ryba 2× týdně',w:'K jídlu',why:'Srdce, cévy a záněty. Vliv na testosteron je slabý, pro muže po čtyřicítce je to ale užitečný základ.',c:'Opatrně s léky na ředění krve.'},
+{n:'Omega-3 (EPA + DHA)',t:2,d:'1–2 g EPA+DHA denně, nebo ryba 2× týdně',w:'K jídlu',why:'Srdce, cévy a záněty. Vliv na testosteron je slabý, pro zdraví je to ale užitečný základ.',c:'Opatrně s léky na ředění krve.'},
 {n:'Pískavice řecké seno',t:1,d:'500–600 mg standardizovaného extraktu',w:'Ráno',why:'Několik studií ukázalo mírné zvýšení testosteronu a libida. Kvalita důkazů je zatím omezená.',c:'Snižuje cukr v krvi, pozor u léků na cukrovku.'},
 {n:'Tongkat ali',t:1,d:'200–400 mg standardizovaného extraktu',w:'Ráno',why:'Souhrnná analýza několika malých studií našla pozitivní efekt, výsledky se ale hodně liší.',c:'Kvalita výrobků kolísá. Kupuj jen s certifikátem čistoty.'}
 ];
@@ -410,11 +505,92 @@ const FREE=[['Spánek 7–8 hodin','Jedna noc s pěti hodinami spánku viditeln�
 const NO=[['Tribulus terrestris','Studie zvýšení testosteronu nepotvrdily.'],['„Testo boostery“ s 15 složkami','Většinou malé dávky všeho a vysoká cena. Platíš za etiketu.'],['D-asparagová kyselina (DAA)','Krátkodobé výkyvy, žádný trvalý efekt.'],['DHEA a „prohormony“ bez lékaře','Zasahují do hormonů, nepatří do samoléčby.']];
 
 /* ---------- stav ---------- */
+Object.assign(EX,{
+highknees:{n:'Vysoká kolena',sp:.7,f:'Tep, flexory kyčle, koordinace',s:['Běž na místě a zvedej kolena do výšky boků.','Paže pracují jako při sprintu.','Dopadej na přední část chodidla, trup drž rovně.'],b:'Rychlý rytmický dech, výdech každé dva kroky.',m:'Záklon trupu a dopad na paty.',
+ a:pz(S,{K:[124,96],F:[118,126],k:[99,116],f:[99,148],E:[112,56],W:[120,42],e:[88,70],w:[92,86]}),z:pz(S,{k:[124,96],f:[118,126],K:[101,116],F:[101,148],e:[112,56],w:[120,42],E:[88,70],W:[92,86]})},
+skater:{n:'Bruslař',fr:1,sp:1.3,f:'Hýždě, boky, rovnováha, tep',s:['Odraz se z jedné nohy do strany a dopadni na druhou.','Zadní nohu překřiž za stojnou, nedotýká se země.','Paže švihají přes tělo jako u bruslaře.'],b:'Výdech při každém dopadu.',m:'Tvrdý dopad na propnuté koleno.',
+ a:[80,36,82,48,70,64,64,82,96,60,104,74,86,90,82,118,78,148,92,116,104,140],z:[120,36,118,48,130,64,136,82,104,60,96,74,114,90,118,118,122,148,108,116,96,140]},
+punches:{n:'Stínový box',sp:.8,f:'Ramena, core, tep',s:['Postav se do bojového postoje, ruce kryjí bradu.','Střídej rychlé přímé údery levou a pravou.','Rotuj boky a vracej ruku hned zpět do krytu.'],b:'Krátký výdech nosem s každým úderem.',m:'Propnutý loket na konci úderu.',
+ a:[104,32,102,44,124,46,146,44,112,58,114,40,98,86,110,116,114,148,90,116,84,148],z:[106,32,102,44,112,58,114,40,124,47,146,45,98,86,110,116,114,148,90,116,84,148]},
+frontkick:{n:'Přední kop',u:1,sp:1.4,f:'Hýždě, core, rovnováha',s:['Bojový postoj, ruce v krytu.','Zvedni koleno a vykopni bérec dopředu do výšky boků.','Rychle vrať nohu zpět do postoje. Polovinu času na každou nohu.'],b:'Ostrý výdech při kopu.',m:'Záklon trupu a ztráta krytu.',
+ a:[104,32,102,44,112,58,114,40,110,60,112,42,98,86,110,116,112,148,92,116,86,148],z:[96,34,96,46,108,60,110,42,106,62,108,44,96,88,124,84,150,80,92,116,86,148]},
+jumplunge:{n:'Výpady ve výskoku',sp:1.2,f:'Stehna, hýždě, výbušnost',s:['Začni ve výpadu, obě kolena v 90°.','Výskokem vyměň nohy ve vzduchu.','Dopadni měkce do výpadu na druhou stranu.'],b:'Výdech při výskoku.',m:'Přední koleno padá dovnitř.',
+ a:LZ,z:[97,52,96,64,110,86,100,104,108,87,98,105,96,108,84,146,62,146,124,110,124,148]},
+sideplank:{n:'Boční prkno',u:1,sp:5,f:'Šikmé břišní svaly, boky, ramena',s:['Lehni na bok, loket pod ramenem.','Zvedni boky, tělo v jedné linii od hlavy po paty.','Vydrž. Polovinu času na každé straně.'],b:'Klidný dech do boků.',m:'Propadlé boky.',
+ a:[140,100,130,110,130,146,150,146,130,88,130,66,86,130,62,140,40,148,62,141,40,147],z:[140,98,130,108,130,146,150,146,130,86,130,64,86,126,62,138,40,148,62,139,40,147]},
+shouldertap:{n:'Dotyky ramen v prkně',sp:1,f:'Core, ramena, stabilita',s:['Vysoký klik, chodidla na šířku boků.','Střídavě se dotkni dlaní opačného ramene.','Boky se nehoupou do stran.'],b:'Výdech při každém dotyku.',m:'Houpání pánve.',
+ a:PU,z:pz(PU,{E:[150,120],W:[140,112],e:[139,130],w:[140,148]})},
+laterallunge:{n:'Výpad do strany',fr:1,u:1,sp:2,f:'Vnitřní strana stehen, hýždě, kyčle',s:['Široký stoj, špičky dopředu.','Přenes váhu na jednu nohu a pokrč ji, druhá zůstává natažená.','Pánev jde dozadu, záda rovně. Odraz se zpět a střídej strany.'],b:'Nádech dolů, výdech nahoru.',m:'Koleno pokrčené nohy přes špičku.',
+ a:[100,30,100,42,94,62,100,72,106,62,100,72,100,86,94,116,90,148,106,116,110,148],z:[91,54,90,66,96,84,102,78,98,84,104,78,84,108,64,124,66,148,116,126,146,148]},
+vup:{n:'Sklapovačky (V-sedy)',sp:1.8,f:'Celé břicho, flexory kyčle',s:['Lehni na záda, ruce natažené za hlavou.','Současně zvedni trup a nohy a dotkni se rukama špiček.','Pomalu se vrať dolů. Lehčí varianta: pokrčená kolena.'],b:'Výdech nahoru, nádech dolů.',m:'Trhání hlavou a švih.',
+ a:[40,142,52,146,34,146,14,146,35,147,15,147,96,147,126,147,156,147,126,148,156,148],z:[66,100,72,112,92,96,112,84,91,97,111,85,96,147,120,120,142,96,119,121,141,97]},
+bicycle:{n:'Bicykl',sp:1.2,f:'Šikmé břišní svaly, core',s:['Lehni na záda, ruce za hlavou, ramena nad zemí.','Přitahuj střídavě koleno k opačnému lokti.','Druhá noha se natahuje nad zemí.'],b:'Výdech při každém přitažení.',m:'Tahání za krk.',
+ a:[44,128,56,134,46,118,40,110,48,119,42,111,96,146,112,118,136,122,124,136,152,134],z:[44,128,56,134,46,118,40,110,48,119,42,111,96,146,124,136,152,134,112,118,136,122]},
+downdog:{n:'Pes hlavou dolů',y:1,sp:5,f:'Zadní strana stehen, lýtka, ramena',s:['Z polohy na všech čtyřech zvedni pánev nahoru a dozadu.','Tělo tvoří obrácené V, paty tlač k zemi.','Hlava volně mezi pažemi.'],b:'Dlouhý nádech a ještě delší výdech.',m:'Kulatá záda. Raději pokrč kolena.',
+ a:[128,128,122,118,126,133,130,148,124,133,128,148,86,88,72,118,60,148,73,118,61,148],z:[126,124,120,114,125,131,130,148,123,131,128,148,88,84,73,116,60,148,74,116,61,148]},
+warrior:{n:'Válečník II',fr:1,u:1,y:1,sp:5,f:'Stehna, kyčle, ramena, soustředění',s:['Široký stoj, přední chodidlo dopředu, zadní napříč.','Pokrč přední koleno nad kotník.','Upaž do výšky ramen a dívej se přes přední ruku. Polovinu času na každou stranu.'],b:'Klidný dech nosem.',m:'Koleno padá dovnitř.',
+ a:[96,30,96,42,74,42,52,42,118,42,140,42,96,86,74,110,66,148,118,116,130,148],z:[96,36,96,48,74,48,52,48,118,48,140,48,96,92,74,114,66,148,118,120,130,148]},
+cobra:{n:'Kobra',y:1,sp:5,f:'Hrudník, břicho, bederní páteř',s:['Lehni na břicho, dlaně pod rameny.','Pomalu zvedni hrudník, boky zůstávají na zemi.','Ramena dolů od uší, lokty mírně pokrčené.'],b:'Nádech při zvedání, výdech dole.',m:'Bolest v bedrech. Zvedni se méně.',
+ a:[150,140,138,144,138,148,150,148,137,148,149,148,98,146,68,146,40,146,68,147,40,147],z:[144,106,134,118,136,132,140,148,135,133,139,148,98,146,68,146,40,146,68,147,40,147]},
+childpose:{n:'Dětská pozice',y:1,sp:6,f:'Záda, boky, zklidnění',s:['Klekni a sedni si na paty.','Předkloň se, polož čelo na zem a ruce natáhni dopředu.','Uvolni ramena a nech dech roztahovat záda.'],b:'Pomalý dech do zad, výdech delší než nádech.',m:'Tlak v kolenou. Podlož je polštářem.',
+ a:[140,138,124,136,144,142,164,146,143,143,163,147,86,116,108,146,72,148,107,147,71,148],z:[140,136,124,133,144,141,164,146,143,142,163,147,84,112,108,146,72,148,107,147,71,148]},
+catcow:{n:'Kočka a kráva',y:1,sp:4,f:'Páteř, záda, krk',s:['Na všech čtyřech: dlaně pod rameny, kolena pod boky.','S výdechem vyhrb záda a bradu přitáhni k hrudníku.','S nádechem prohni záda a zvedni hlavu.'],b:'Pohyb řídí dech: výdech kočka, nádech kráva.',m:'Rychlé trhavé pohyby.',
+ a:[146,126,136,106,138,128,140,148,137,128,139,148,84,112,84,146,58,148,83,147,57,148],z:[150,96,136,116,138,132,140,148,137,132,139,148,84,118,84,146,58,148,83,147,57,148]},
+pigeon:{n:'Holubí pozice',u:1,y:1,sp:6,f:'Hýždě, kyčle, bedra',s:['Z polohy na čtyřech přesuň koleno za stejnostrannou ruku, bérec napříč.','Druhou nohu natáhni dozadu.','Zůstaň vzpřímeně, nebo se pomalu předkloň. Polovinu času na každou stranu.'],b:'S každým výdechem povol o kousek víc.',m:'Ostrá bolest v koleni. Zmenši úhel.',
+ a:[106,74,104,86,112,112,118,146,111,113,117,147,100,128,126,140,108,148,70,146,40,148],z:[148,124,136,120,150,134,166,146,149,135,165,147,100,130,126,140,108,148,70,146,40,148]},
+twist:{n:'Rotace páteře v lehu',u:1,y:1,sp:6,f:'Páteř, boky, bedra',s:['Lehni na záda, ruce rozpaž.','Pokrč kolena a polož je na jednu stranu.','Ramena zůstávají na zemi. Polovinu času na každou stranu.'],b:'Dlouhé výdechy do uvolnění.',m:'Odlepené rameno od země.',
+ a:[40,140,52,144,62,132,70,118,63,133,71,119,96,146,110,118,130,124,111,119,131,125],z:[40,140,52,144,62,132,70,118,63,133,71,119,96,146,118,138,138,144,119,139,139,145]},
+hamstring:{n:'Protažení zadních stehen v lehu',u:1,y:1,sp:6,f:'Zadní strana stehen, lýtka',s:['Lehni na záda.','Zvedni jednu nataženou nohu a chyť ji za stehno nebo lýtko (pomůže ručník).','Druhá noha zůstává na zemi. Polovinu času na každou nohu.'],b:'S výdechem povol a přitáhni o kousek blíž.',m:'Pokrčená spodní noha a zvednutá hlava.',
+ a:[40,140,52,144,72,128,96,114,73,129,97,115,96,146,104,118,112,88,126,147,156,147],z:[40,140,52,144,70,126,92,110,71,127,93,111,96,146,98,116,94,86,126,147,156,147]},
+butterfly:{n:'Motýlek',y:1,sp:6,f:'Vnitřní strana stehen, kyčle',s:['Sedni si, spoj chodidla a přitáhni je k tělu.','Kolena nech padat do stran.','Narovnej záda a pomalu se předkloň.'],b:'Pomalý dech, s výdechem do předklonu.',m:'Tlačení kolen rukama k zemi.',
+ a:[94,84,92,96,102,118,108,140,101,119,107,141,90,140,118,122,108,146,117,123,107,147],z:[122,104,112,108,110,124,108,140,109,125,107,141,90,140,118,122,108,146,117,123,107,147]},
+quadstretch:{n:'Protažení přední strany stehna',u:1,y:1,sp:5,f:'Přední strana stehen, flexory kyčle',s:['Stoupni si, případně se přidrž zdi.','Pokrč jednu nohu a chyť nárt rukou.','Kolena u sebe, pánev mírně podsaď. Polovinu času na každou nohu.'],b:'Klidný dech, uvolni ramena.',m:'Prohnutá bedra a koleno vytočené ven.',
+ a:pz(S,{K:[100,118],F:[84,96],E:[94,70],W:[86,94],k:[99,116],f:[99,148],e:[104,64],w:[110,84]}),z:pz(S,{K:[98,120],F:[82,94],E:[92,70],W:[84,92],k:[99,116],f:[99,148],e:[104,64],w:[110,84]})},
+chestopen:{n:'Otevření hrudníku',y:1,sp:4,f:'Hrudník, přední ramena, držení těla',s:['Stoupni si rovně, ruce spoj za zády.','Stáhni lopatky k sobě a lehce zvedni ruce od zad.','Hrudník vytáhni dopředu a nahoru.'],b:'Hluboký nádech do hrudníku.',m:'Předsunutá hlava.',
+ a:pz(S,{E:[90,62],W:[86,82]}),z:pz(S,{H:[102,28],N:[101,41],E:[84,62],W:[74,80]})},
+legsupwall:{n:'Nohy na zdi',y:1,p:'wallR',sp:8,f:'Zklidnění, odlehčení nohou',s:['Lehni na záda a hýždě přisuň ke zdi.','Natažené nohy opři o zeď.','Ruce nech volně podél těla a zavři oči.'],b:'Nádech 4 s, výdech 6–8 s.',m:'Napnutý krk. Podlož hlavu.',
+ a:[40,140,52,144,72,146,92,148,72,147,92,148,112,146,116,116,118,86,117,117,119,87],z:[40,140,52,143,72,145,92,148,72,146,92,148,112,146,116,116,118,86,117,117,119,87]}
+});
+['hipstretch','fold','breath'].forEach(i=>EX[i].y=1);
+Object.assign(PAT,{jump:[['squatjump','','0123']],plyo:[['jumplunge','','23'],['lunge','','01']],skate:[['skater','','0123']],knees:[['highknees','','0123']],box:[['punches','','0123']],kick:[['frontkick','','0123']],sprawl:[['burpee','','123'],['inchworm','','0']],mtn:[['mountain','','0123']],side:[['sideplank','','0123']],tap:[['shouldertap','','0123']],lat:[['laterallunge','','0123']],abs:[['vup','','0123']],abs2:[['bicycle','','0123']],plank:[['plank','','0123']],bridge:[['glutebridge','','0123']],wall:[['wallsit','','0123']],sman:[['superman','','0123']],calf:[['calfraise','','0123']]});
+const WK={
+U:{c:'ÚTOK',s:'Útok',n:'Celotělová síla',f:'Tlak, tah, nohy a core v jednom bloku',w:['jacks','armcircle','inchworm'],m:[['push','squat','pull','lunge','press','hinge','pull2','core'],['squat','push2','hinge','pull','lat','push','pull2','abs']],c2:['childpose','hamstring','breath']},
+P:{c:'PRŮZKUM',s:'Průzkum',n:'Agilita a plyometrie',f:'Rychlost, výbušnost a změny směru',w:['jacks','highknees','inchworm'],m:[['skate','jump','knees','lat','mtn','plyo','tap','core2'],['knees','plyo','lat','sprawl','skate','jump','mtn','abs2']],c2:['quadstretch','pigeon','breath']},
+T:{c:'TICHÝ POHYB',s:'Jóga',n:'Jóga a flexibilita',f:'Síla v pozicích, rovnováha a dech',w:['armcircle','catcow','inchworm'],m:[['downdog','warrior','hipstretch','cobra','childpose','pigeon','fold','twist'],['catcow','downdog','warrior','quadstretch','cobra','butterfly','hamstring','pigeon']],c2:['legsupwall','breath','childpose'],y:1},
+V:{c:'VÝSADEK',s:'Výsadek',n:'Horní polovina těla',f:'Hrudník, záda, ramena a paže',w:['armcircle','jacks','inchworm'],m:[['push','pull','push2','pull2','press','dips','tap','abs'],['pull','push','pull2','press','push2','dips','side','tap']],c2:['chestopen','childpose','breath']},
+C:{c:'POCHOD',s:'Pochod',n:'Kardio s odporem',f:'Silové cviky v kardio tempu',w:['jacks','highknees','armcircle'],m:[['squat','press','lunge','hinge','lat','mtn','pull','knees'],['hinge','push','jump','pull','lunge','press','sprawl','abs2']],c2:['quadstretch','hamstring','breath']},
+B:{c:'BOJ ZBLÍZKA',s:'Boj',n:'Bojové kardio',f:'Údery, kopy a výbušná práce celého těla',w:['jacks','armcircle','highknees'],m:[['box','kick','knees','sprawl','skate','lat','mtn','abs'],['box','plyo','kick','tap','sprawl','knees','lat','abs2']],c2:['chestopen','pigeon','breath']},
+R:{c:'REGENERACE',s:'Regen',n:'Dynamická mobilita',f:'Aktivní odpočinek pro klouby, páteř a kyčle',w:['armcircle','catcow','calfraise'],m:[['catcow','hipstretch','lat','twist','inchworm','quadstretch','butterfly','cobra'],['downdog','pigeon','hamstring','catcow','lat','chestopen','twist','fold']],c2:['legsupwall','breath','childpose'],y:1},
+H:{c:'HLÍDKA',s:'Hlídka',n:'Izometrie',f:'Výdrže, které budují sílu šlach a stabilitu',w:['jacks','armcircle','inchworm'],m:[['wall','plank','side','bridge','core2','sman','calf','pull2'],['plank','wall','sman','side','core2','bridge','pull2','calf']],c2:['childpose','hamstring','breath'],iso:1},
+J:{c:'JÁDRO',s:'Jádro',n:'Core a stabilita',f:'Břicho, záda a hluboký stabilizační systém',w:['armcircle','catcow','inchworm'],m:[['plank','abs','side','core2','tap','sman','bridge','abs2'],['side','tap','plank','abs2','bridge','core2','sman','abs']],c2:['cobra','childpose','breath']}
+};
+const WS='UPTVCBR',WR='HTJRHTJ';
+const wT=g=>{const dm=(g-1)%30+1;return dm<=21?WS[(dm-1)%7]:dm<=28?WR[dm-22]:dm==29?'U':'R'};
+const EVS={lo:[['catcow','childpose','quadstretch','hamstring','pigeon','butterfly','twist','legsupwall','fold','breath'],['childpose','quadstretch','pigeon','hamstring','twist','butterfly','catcow','legsupwall','hipstretch','breath']],
+up:[['catcow','chestopen','childpose','cobra','twist','hamstring','butterfly','legsupwall','fold','breath'],['chestopen','catcow','cobra','childpose','twist','pigeon','hamstring','legsupwall','butterfly','breath']],
+all:[['catcow','childpose','cobra','pigeon','hamstring','twist','butterfly','quadstretch','legsupwall','breath'],['childpose','catcow','hipstretch','twist','hamstring','butterfly','chestopen','cobra','legsupwall','breath']]};
+const EVF={U:'all',P:'lo',T:'all',V:'up',C:'lo',B:'up',R:'all',H:'all',J:'all'};
+const EVN={lo:'Nohy a kyčle',up:'Horní polovina',all:'Celé tělo'};
+const EVM=[{n:'Uvolnění',t:'Učíme tělo povolit. Žádná bolest, jen příjemný tah.'},{n:'Hloubka',t:'S každým výdechem o kousek hlouběji. Vydrž celou minutu.'},{n:'Rovnováha',t:'Porovnávej strany. Tu tužší protahuj o chvilku déle.'},{n:'Klid',t:'Ztlum světla, odlož telefon a cvič při lampičce.'},{n:'Dech',t:'Výdech prodlužuj na dvojnásobek nádechu. To je vypínač stresu.'},{n:'Regenerace',t:'Po půl roce tvrdé práce si tělo zaslouží péči. Užívej si to.'}];
+const OPS=['ZÁKLADNA','OCEL','LAVINA','BLESK','BOUŘE','VRCHOL'];
+const WG=['Naučit se pohyby a vybudovat základní kondici','Víc síly v každém opakování','Objem a vytrvalost svalů','Rychlost a výbušnost','Hustota práce a kondice','Vrcholná forma a závěrečný test'];
+const QT=['Disciplína je dělat, co je potřeba, i když se ti nechce.','Každé ráno je nový nástup. Ukaž se.','Víc potu na cvičišti, méně bolesti v poli.','Nečekej na motivaci. Nastup a ona přijde.','Malé vítězství ráno vyhraje celý den.','Tělo jde tam, kam ho pošle hlava.','Žádná mise není tak malá, aby se nedala splnit naplno.','Únava je jen hlášení. Rozkaz zní: pokračuj.','Silnější než včera. To je jediné měřítko.','Komfort je nepřítel pokroku.','Večerka je taky rozkaz. Spánek staví svaly.','Studená voda, jasná hlava.','Plán je hotový. Tvoje práce je ho vykonat.','Kdo vstane dřív, má náskok.','Nevzdávej se v půlce. Mise končí, až je splněná.','Zvyk porazí talent, když talent nemá zvyk.'];
+const RK=[['Rekrut',0],['Vojín',500],['Svobodník',1500],['Desátník',3000],['Četař',5000],['Rotný',8000],['Rotmistr',12000],['Nadrotmistr',17000],['Štábní rotmistr',23000],['Praporčík',30000],['Poručík',38000],['Nadporučík',47000],['Kapitán',56000],['Major',64000],['Plukovník',72000],['Generál',80000]];
+const RWS=['Nové tréninkové boty','Masáž nebo sauna','Vlastní kettlebell nebo hrazda','Den jen pro sebe na horách','Sportovní hodinky','Víkendový výlet s partou'];
+const RN=['I','II','III','IV','V','VI'];
+
 let st,first=false;
 try{st=JSON.parse(localStorage.getItem('oxd1'))}catch(e){st=null}
 if(!st){first=true;st={}}
-st=Object.assign({lvl:'0',mode:'none',eq:{bar:false,band:false,kb:false},done:{}},st);
+st=Object.assign({lvl:'0',mode:'none',eq:{bar:false,band:false,kb:false},done:{},dw:{},de:{},ice:0,rw:{}},st);
 const save=()=>{try{localStorage.setItem('oxd1',JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pkey=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const dk=v=>{if(typeof v=='number')return dkey(new Date(v));const m=String(v).match(/(\d+)\.\s*(\d+)\.\s*(\d+)/);return m?dkey(new Date(+m[3],m[2]-1,+m[1])):null};
+const dayDiff=(a,b)=>Math.round((pkey(b)-pkey(a))/864e5);
+if(!st.start){const d=new Date();d.setDate(d.getDate()-Object.keys(st.done).length);st.start=dkey(d);if(!first)save()}
+const todayG=()=>Math.max(1,Math.min(DAYS,dayDiff(st.start,dkey(new Date()))+1));
 const has=r=>!r||(st.mode=='eq'&&st.eq[r]);
 const pick=(p,used,lv)=>{const L=PAT[p];if(!L)return p;lv=String(lv);
   for(const[id,r,l]of L)if(has(r)&&l.includes(lv)&&!used.has(id))return id;
@@ -426,16 +602,81 @@ function plan(g){const m=Math.floor((g-1)/30),dm=(g-1)%30+1,k=typeOf(g),T=TY[k],
   const main=v.slice(0,ex).map(p=>{const id=pick(p,used,lv);used.add(id);return id});
   let work=[30,35,40,45][lv]+5*Math.min(w,2),rest=Math.max(10,[20,15,10,10][lv]-(m>=4?5:0));if(k=='D'){work=40;rest=10}
   work=Math.min(work,Math.floor((Math.floor((900-warm.length*40-60+rest)/(3*ex))-rest)/5)*5);
-  const tot=warm.length*40+3*main.length*(work+rest)-rest+60;
-  return{g,m,dm,M,k,T,w,lv,warm,main,work,rest,sh:m==0?[30,60,90,120,120][w]:Math.min(180,120+15*m),tot}}
-const nextDay=()=>{for(let d=1;d<=DAYS;d++)if(!st.done[d])return d;return DAYS};
-let sel=nextDay(),tab='today',lib='all',vm=Math.floor((sel-1)/30);
+  return{g,m,dm,M,k,T,w,lv,warm,main,work,rest,sh:m==0?[30,60,90,120,120][w]:Math.min(180,120+15*m)}}
+function circ(ids,rounds,work,rest){const q=[];for(let r=1;r<=rounds;r++)ids.forEach((id,i)=>{q.push({id,t:work,k:'work',r,R:rounds});if(!(r==rounds&&i==ids.length-1)&&rest)q.push({id:ids[(i+1)%ids.length],t:rest,k:'rest'})});return q}
+const sumT=q=>q.reduce((a,b)=>a+b.t,0);
+function planX(k,g){
+  if(k=='m'){const p=plan(g);const q=[...p.warm.map(id=>({id,t:40,k:'warm'})),...circ(p.main,3,p.work,p.rest),{id:'breath',t:60,k:'cool'},{id:null,t:p.sh,k:'shower'}];
+    return{k,g,m:p.m,M:p.M,w:p.w,lv:p.lv,title:p.T.n,sub:p.T.f,mins:15,secs:[['Rozcvička',p.warm,'40 s'],['Hlavní část · 3 kola',p.main,p.work+' s'],['Zklidnění',['breath'],'60 s']],pills:[p.main.length+' cviky × 3 kola',p.work+' s práce / '+p.rest+' s pauza','sprcha '+p.sh+' s'],q,sh:p.sh,tot:sumT(q)-p.sh}}
+  const m=Math.floor((g-1)/30),dm=(g-1)%30+1,w=Math.floor((dm-1)/7),lv=Math.min(3,+st.lvl+Math.floor(m/2)),t=wT(g);
+  if(k=='w'){const W=WK[t],used=new Set(),ids=W.m[m%2].map(p=>{const id=pick(p,used,lv);used.add(id);return id});
+    let work,rest;if(W.y){work=50;rest=10}else if(W.iso){work=45;rest=15}else{work=Math.min(50,[35,40,45,45][lv]+5*Math.min(w,2));rest=60-work}
+    const q=[...W.w.map(id=>({id,t:60,k:'warm'})),...circ(ids,3,work,rest),...W.c2.map(id=>({id,t:60,k:'cool'}))];
+    return{k,g,m,M:MON[m],w,lv,W,test:dm==29,code:W.c,title:W.c+': '+W.n.toLowerCase()+(dm==29?' · test':''),sub:W.f+(dm==29?'. Dnes počítej opakování a porovnej je s minulým testem.':'.'),mins:30,secs:[['Rozcvička',W.w,'60 s'],['Hlavní blok · 3 kola',ids,work+' s'],['Zklidnění',W.c2,'60 s']],pills:['8 cviků × 3 kola',work+' s '+(W.iso?'výdrž':'práce')+' / '+rest+' s pauza',w==3?'regenerační týden':dm>28?'konec operace':'týden '+(w+1)],q,tot:sumT(q)}}
+  const f=EVF[t],ids=EVS[f][(w+m)%2],E=EVM[m];
+  const q=ids.map((id,i)=>({id,t:60,k:'flow',r:i+1,R:ids.length}));
+  return{k,g,m,M:MON[m],w,lv,title:'Večerní protažení: '+EVN[f].toLowerCase(),sub:'Fáze '+(m+1)+' – '+E.n+'. '+E.t,mins:10,secs:[['10 pozic po 60 s',ids,'60 s']],pills:['10 pozic × 60 s','bez pauz','fáze '+E.n],q,tot:sumT(q)}
+}
+const MP=()=>({m:st.done,w:st.dw,e:st.de});
+function stats(){const s={cm:0,cw:0,ce:0,early:0,full:0,ice:st.ice||0,ops:[0,0,0,0,0,0],test:0},by={};
+  for(const[k,mp]of[['m',st.done],['w',st.dw],['e',st.de]])for(const g in mp){if(+g>DAYS||+g<1)continue;const v=mp[g];s['c'+k]++;const d=dk(v);if(d)(by[d]=by[d]||new Set()).add(k);
+    if(k=='m'&&typeof v=='number'&&new Date(v).getHours()<7)s.early++;
+    if(k=='w')s.ops[Math.floor((g-1)/30)]++;
+    if((g-1)%30+1==29&&k!='e')s.test=1}
+  const ds=Object.keys(by).sort();let run=0,best=0,pass=0,prev=null,xb=0;
+  for(const d of ds){if(prev){const df=dayDiff(prev,d);if(df==1)run++;else if(df==2&&pass>0){pass--;run++}else run=1}else run=1;
+    if(run%7==0)pass=Math.min(3,pass+1);best=Math.max(best,run);xb+=Math.min(50,5*(run-1));if(by[d].size==3)s.full++;prev=d}
+  let cur=0;if(prev){const df=dayDiff(prev,dkey(new Date()));cur=df<=1||(df==2&&pass>0)?run:0}
+  s.streak=cur;s.best=best;s.pass=pass;s.xp=100*s.cm+200*s.cw+80*s.ce+70*s.full+xb;
+  let r=0;RK.forEach((x,i)=>{if(s.xp>=x[1])r=i});s.rank=r;return s}
+const BD=[
+['first','První nástup','Dokonči první misi',s=>[s.cm+s.cw+s.ce,1],'star','hex'],
+['m10','Ranní ptáče','10 ranních rutin',s=>[s.cm,10],'sun','circle'],
+['early','Za úsvitu','5× ranní rutina hotová před 7:00',s=>[s.early,5],'sunrise','circle'],
+['w10','Úderná jednotka','10 hlavních tréninků',s=>[s.cw,10],'chev','shield'],
+['w50','Veterán','50 hlavních tréninků',s=>[s.cw,50],'chev3','shield'],
+['e10','Noční hlídka','10 večerních rutin',s=>[s.ce,10],'moon','circle'],
+['full1','Plná mise','Všechny tři mise v jednom dni',s=>[s.full,1],'target','hex'],
+['full7','Týden v poli','7 plných misí',s=>[s.full,7],'target','shield'],
+['st7','Železná disciplína','Série 7 dní v řadě',s=>[s.best,7],'flame','hex'],
+['st30','Nezlomný','Série 30 dní v řadě',s=>[s.best,30],'flame','shield'],
+['ice10','Ledový muž','10 minut studené sprchy',s=>[Math.floor(s.ice/60),10],'snow','circle'],
+['ice60','Arktická jednotka','60 minut studené sprchy',s=>[Math.floor(s.ice/60),60],'snow','hex'],
+['test','Zkouška ohněm','Absolvuj den 29, test síly',s=>[s.test,1],'bolt','hex'],
+...OPS.map((o,i)=>['op'+i,'Operace '+o,'20 hlavních tréninků ve fázi '+(i+1),s=>[s.ops[i],20],null,'tab',RN[i]]),
+['legend','Legenda 1-X-D','150 hlavních tréninků',s=>[s.cw,150],'x','shield']];
+const earned=s=>new Set(BD.filter(b=>{const[v,gl]=b[3](s);return v>=gl}).map(b=>b[0]));
+const stp=(cx,cy,R,r)=>{let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?r:R;p+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1)}return p+'Z'};
+const SHP={hex:'<polygon points="50,4 92,27 92,73 50,96 8,73 8,27"/>',shield:'<path d="M50 4 L90 15 V50 C90 74 73 89 50 97 C27 89 10 74 10 50 V15 Z"/>',circle:'<circle cx="50" cy="50" r="45"/>',tab:'<rect x="6" y="14" width="88" height="72" rx="10"/>'};
+const IC={star:`<path d="${stp(50,50,24,10)}"/>`,
+sun:'<circle cx="50" cy="50" r="11"/><path class="s" d="M50 26v8M50 66v8M26 50h8M66 50h8M33 33l6 6M61 61l6 6M33 67l6-6M61 39l6-6"/>',
+sunrise:'<path d="M32 60a18 18 0 0 1 36 0Z"/><path class="s" d="M24 64h52M50 30v8M30 40l5 5M70 40l-5 5"/>',
+chev:'<path d="M28 34 L50 46 L72 34 V42 L50 54 L28 42Z M28 50 L50 62 L72 50 V58 L50 70 L28 58Z"/>',
+chev3:'<path d="M28 26 L50 38 L72 26 V33 L50 45 L28 33Z M28 41 L50 53 L72 41 V48 L50 60 L28 48Z M28 56 L50 68 L72 56 V63 L50 75 L28 63Z"/>',
+moon:'<path d="M58 26a24 24 0 1 0 16 40a19 19 0 0 1-16-40Z"/>',
+target:'<circle class="s" cx="50" cy="50" r="20"/><circle class="s" cx="50" cy="50" r="10"/><circle cx="50" cy="50" r="3"/><path class="s" d="M50 22v12M50 66v12M22 50h12M66 50h12"/>',
+flame:'<path d="M50 22c4 12 18 18 18 34a18 18 0 0 1-36 0c0-8 4-12 8-16 0 6 3 9 6 10-2-10 0-20 4-28Z"/>',
+snow:'<path class="s" d="M50 26v48M29 38l42 24M29 62l42-24M44 30l6 6 6-6M44 70l6-6 6 6"/>',
+bolt:'<path d="M56 22 L34 54 H48 L42 78 L66 44 H52Z"/>',
+x:'<path d="M32 30h11l7 12 7-12h11L57 50l11 20H57l-7-12-7 12H32l11-20Z"/>'};
+function patch(b,on){const sh=b[5];return `<svg viewBox="0 0 100 100" class="patch${on?' on':''}" aria-hidden="true"><g class="pb">${SHP[sh]}</g><g class="pst">${SHP[sh]}</g><g class="pi">${b[6]?`<text x="50" y="61" text-anchor="middle">${b[6]}</text>`:IC[b[4]]}</g></svg>`}
+function insig(r){let h='';const sv='url(#rs)',gd='url(#rg)',ch=(y,c)=>`<path fill="${c}" d="M8 ${y} L30 ${y+11} L52 ${y} V${y+7} L30 ${y+18} L8 ${y+7}Z"/>`;
+  if(r==0)h='<path fill="none" stroke="#8d909c" stroke-width="2" d="M8 21 L30 32 L52 21 V28 L30 39 L8 28Z"/>';
+  else if(r<=3){const y0=30-(r*11+7)/2;for(let i=0;i<r;i++)h+=ch(y0+i*11,sv)}
+  else if(r<=8){for(let i=0;i<3;i++)h+=ch(4+i*10,sv);const n=r-3;for(let i=0;i<n;i++)h+=`<path fill="${gd}" d="${stp(30-(n-1)*5+i*10,50,5,2)}"/>`}
+  else if(r<=12){const n=r==9?1:r-9;h+=`<rect x="8" y="${r==9?12:44}" width="44" height="4" rx="1" fill="${gd}"/>`;for(let i=0;i<n;i++)h+=`<path fill="${gd}" d="${stp(30-(n-1)*9+i*18,30,8,3.2)}"/>`}
+  else if(r<=14){const n=r==13?1:3;h+=`<rect x="6" y="8" width="48" height="5" rx="1" fill="${gd}"/>`;for(let i=0;i<n;i++)h+=`<path fill="${gd}" d="${stp(30-(n-1)*14+i*14,36,n==1?13:7,n==1?5:2.8)}"/>`}
+  else h=`<circle cx="30" cy="30" r="25" fill="none" stroke="${gd}" stroke-width="3"/><path fill="${gd}" d="${stp(30,31,17,7)}"/>`;
+  return `<svg viewBox="0 0 60 60" class="ins" aria-hidden="true"><defs><linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#a7abb4"/></linearGradient><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#c99a2e"/></linearGradient></defs>${h}</svg>`}
+let tab='day',lib='all',trk='w',vm=Math.floor((todayG()-1)/30),fsub='b';
+const TRK={m:['Ranní rutina','15 min'],w:['Hlavní trénink','30 min'],e:['Večerní rutina','10 min']};
 
 /* ---------- postavička ---------- */
 const kbS='<g data-k="kb"><path class="kbh" d="M-4,0 Q0,-7 4,0"/><circle class="kb" cx="0" cy="6" r="7"/></g>';
 function fig(id){const e=EX[id];let pr='';
   if(e.p=='bar')pr='<line class="pr" x1="48" y1="0" x2="152" y2="0"/>';
   if(e.p=='box')pr=`<rect class="box" x="${e.bx[0]}" y="${e.bx[1]}" width="${e.bx[2]}" height="${e.bx[3]}" rx="3"/>`;
+  if(e.p=='wallR')pr='<line class="pr" x1="124" y1="40" x2="124" y2="150"/>';
   if(e.p=='wall')pr='<line class="pr" x1="66" y1="-10" x2="66" y2="150"/>';
   if(e.p=='band')pr='<line class="pr" x1="186" y1="56" x2="186" y2="150"/>';
   const bk=e.fr?'':' bk';
@@ -457,92 +698,170 @@ requestAnimationFrame(anim);
 /* ---------- pohledy ---------- */
 const V=document.getElementById('view');
 const mm=s=>Math.round(s/60);
+const firstEx=p=>(p.q.find(x=>x.k=='work'||x.k=='flow')||{id:'breath'}).id;
 const exRow=(id,t,sub)=>`<button class="row" data-ex="${id}">${fig(id)}<div><b>${EX[id].n}</b><span>${sub||EX[id].f}</span></div><span class="t">${t}</span></button>`;
-function today(){const p=plan(sel),done=st.done[sel],cnt=Object.keys(st.done).filter(k=>k<=DAYS).length;
-  const eqTxt=st.mode=='eq'?Object.keys(st.eq).filter(k=>st.eq[k]).map(k=>EQN[k]).join(', ')||'Vlastní váha':'Bez vybavení';
-  let h=`<section class="hero"><div class="dn">MĚSÍC ${p.m+1} · ${p.M.n.toUpperCase()}<small> · den ${sel} / ${DAYS}</small></div><h1>${p.T.n}</h1><p>${p.T.f}</p>${fig(p.main[0])}
-  <div class="pills"><span class="pill"><b>${mm(p.tot)} min</b> čistý čas</span><span class="pill">${p.main.length} cviky × 3 kola</span><span class="pill">${p.work} s práce / ${p.rest} s pauza</span><span class="pill">sprcha ${p.sh} s</span><span class="pill">Náročnost: ${LVN[p.lv]}</span><span class="pill">${eqTxt}</span>${p.M.tempo?'<span class="pill">Tempo 3 s dolů</span>':''}${p.M.expl?'<span class="pill">Výbušně nahoru</span>':''}${done?'<span class="pill done-badge">Splněno</span>':''}</div>
-  <div style="margin-top:16px"><button class="go" data-act="start">${done?'Odcvičit znovu':'Začít trénink'}</button></div></section>`;
-  h+=`<p class="lbl">Rozcvička · ${Math.round(p.warm.length*40/6)/10} min</p><div class="blk">${p.warm.map(id=>exRow(id,'40 s')).join('')}</div>`;
-  h+=`<p class="lbl">Hlavní část · 3 kola${p.k=='D'?' · pomalu a do hloubky':''}</p><div class="blk">${p.main.map(id=>exRow(id,p.work+' s',EX[id].u?'Polovinu času na každou stranu':EX[id].f)).join('')}</div>`;
-  h+=`<p class="lbl">Zklidnění a sprcha</p><div class="blk">${exRow('breath','60 s')}<div class="row shw" style="cursor:default"><div class="ic">${dropI}</div><div><b>Studená sprcha</b><span>${p.m?'Měsíc '+(p.m+1):'Týden '+Math.min(p.w+1,5)}: ${p.sh} s studené vody</span></div><span class="t">${p.sh} s</span></div></div>`;
-  const mc=i=>{let c=0;for(let d=i*30+1;d<=i*30+30;d++)if(st.done[d])c++;return c};
-  h+=`<p class="lbl">Půlroční program · ${cnt}/${DAYS} dní</p><div class="prog"><div class="bar"><i style="width:${cnt/DAYS*100}%"></i></div>${Math.round(cnt/DAYS*100)} %</div>
-  <div class="phs">${MON.map((M,i)=>{const c=mc(i),cur=i==p.m;return`<button class="ph2" data-vm="${i}" aria-pressed="${i==vm}"><span class="no2">${i+1}</span><span class="tx"><b>${M.n}${cur?' <em>teď</em>':''}</b><span>${M.g}</span><span class="mb"><i style="width:${c/30*100}%"></i></span></span><span class="cn">${c==30?'Hotovo':c+'/30'}</span></button>`}).join('')}</div>
-  <p class="lbl">Měsíc ${vm+1}: ${MON[vm].n}</p><div class="cal">${Array.from({length:30},(_,i)=>{const d=vm*30+i+1,t=TY[typeOf(d)];return`<button data-day="${d}" class="${st.done[d]?'ok':''}" aria-pressed="${d==sel}" aria-label="Den ${d}, ${t.n}">${i+1}<small>${t.s}</small></button>`}).join('')}</div>
-  <p style="text-align:center;margin:14px 0 0"><button class="link" data-act="intro">Jak aplikace funguje a jak ji nainstalovat</button></p><p class="note">Každý měsíc má vlastní cíl. Uvnitř měsíce přibývá týdně 5 s práce, každé dva měsíce se zvedne náročnost cviků a sprcha se prodlužuje až na 3 minuty. Den 29 je test, den 30 finále.</p>`;
+const dropI='<svg width="26" height="26" viewBox="0 0 24 24" fill="#9fd2ff"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z"/></svg>';
+const svgI=p=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const chkI=svgI('<path d="M5 12l5 5L20 7"/>');
+const bowlP='<path d="M4 11h16a8 8 0 0 1-16 0zM8 4c0 2 2 2 2 4M13 4c0 2 2 2 2 4"/>',moonP='<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>';
+const TABS=[['day','Den','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],['prog','Program','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],['lib','Cviky','<circle cx="12" cy="5" r="2"/><path d="M12 7v7M8 22l4-8 4 8M7 10l5 2 5-2"/>'],['food','Výživa',bowlP],['rank','Hodnost','<path d="M5 9l7-4 7 4M5 14l7-4 7 4M5 19l7-4 7 4"/>']];
+
+function day(){const g=todayG(),s=stats(),mp=MP(),pm=planX('m',g),pw=planX('w',g),pe=planX('e',g),dn={m:!!mp.m[g],w:!!mp.w[g],e:!!mp.e[g]},n=dn.m+dn.w+dn.e;
+  const nx=!dn.m?pm:!dn.w?pw:!dn.e?pe:null,f=FOOD[(g-1)%FOOD.length],fo=OBED[(g+2)%OBED.length],fv=VEC[(g+5)%VEC.length],R1=RK[s.rank+1];
+  const mot=n==3?'Plná mise splněna. Odpočívej, vojáku. Zítra nový nástup.':n==0?'Rozkaz dne: ranní nástup. 15 minut a studená sprcha, pak to celé pojede samo.':dn.m&&!dn.w?`Ranní nástup splněn. Hlavní úder ${pw.code} čeká, najdi si 30 minut.`:dn.w&&!dn.e?'Hlavní úder za tebou. Večer 10 minut protažení a den je tvůj.':'Každá splněná mise se počítá. Dotáhni zbytek dne.';
+  let h=`<section class="ms"><span class="tape sten">MISE DNE · DEN ${g}/${DAYS}</span><div class="op sten">OPERACE ${OPS[pm.m]} · ${pw.w==3?'REGENERAČNÍ TÝDEN':'TÝDEN '+Math.min(pw.w+1,4)}</div>
+  <h1>${nx?nx.title:'Mise splněna'}</h1><p class="mot">${mot}</p>${fig(nx?firstEx(nx):'breath')}
+  <div class="seg3">${['m','w','e'].map(k=>`<span class="${dn[k]?'on':''}">${dn[k]?'✓ ':''}${TRK[k][0]}</span>`).join('')}</div>
+  ${nx?`<button class="go" data-start="${nx.k}:${g}">Start: ${TRK[nx.k][0].toLowerCase()} · ${nx.mins} min</button>`:''}
+  <blockquote>„${QT[(g-1)%QT.length]}“</blockquote></section>`;
+  h+=`<button class="rkb" data-tab="rank">${insig(s.rank)}<span><b class="sten">${RK[s.rank][0]}</b><span>${s.xp.toLocaleString('cs-CZ')} XP${R1?' · do povýšení '+(R1[1]-s.xp).toLocaleString('cs-CZ'):''}</span><span class="mb"><i style="width:${R1?((s.xp-RK[s.rank][1])/(R1[1]-RK[s.rank][1])*100).toFixed(1):100}%"></i></span></span><span class="sk"><b>${s.streak}</b>dní v řadě</span></button>`;
+  const it=(tm,k,ttl,sub,ic,at)=>{const ok=k&&dn[k];return `<div class="tli"><div class="tm sten">${tm}</div><div class="tcard${ok?' ok':''}">${k?`<button class="tc" data-dd="${k}:${g}">${ic}<span><b>${ttl}</b><span>${sub}</span></span></button>${ok?`<span class="okb">${chkI}Splněno</span>`:`<button class="sb" data-start="${k}:${g}">Start</button>`}`:`<button class="tc" ${at||''}>${ic}<span><b>${ttl}</b><span>${sub}</span></span></button>`}</div></div>`};
+  h+=`<p class="lbl">Denní postup</p><div class="tl">
+  ${it('RÁNO','m','Ranní rutina · 15 min',pm.title+' + studená sprcha '+pm.sh+' s',fig(firstEx(pm)))}
+  ${it('PO NÍ','','Snídaně · '+f.p+' g bílkovin',f.n+' · '+f.m+' min','<span class="ic2">'+svgI(bowlP)+'</span>','data-tab="food" data-fs="b"')}
+  ${it('POLEDNE','','Oběd · '+fo.p+' g bílkovin',fo.n+' · '+fo.m+' min','<span class="ic2">'+svgI(bowlP)+'</span>','data-tab="food" data-fs="o"')}
+  ${it('ODPOLEDNE','w','Hlavní trénink · 30 min',pw.title,fig(firstEx(pw)))}
+  ${it('VEČER','','Večeře · '+fv.p+' g bílkovin',fv.n+' · '+fv.m+' min','<span class="ic2">'+svgI(bowlP)+'</span>','data-tab="food" data-fs="v"')}
+  ${it('PŘED SPANÍM','e','Večerní rutina · 10 min',pe.title,fig(firstEx(pe)))}
+  ${it('NOC','','Večerka · 7–8 h spánku','Hodinu před spaním bez obrazovek. Spánek je nejsilnější regenerace.','<span class="ic2">'+svgI(moonP)+'</span>')}
+  </div><p class="note">Celý den je 55 minut pohybu ve třech misích a ${f.p+fo.p+fv.p} g bílkovin ve třech hlavních jídlech. Každá mise přináší XP a postup k další hodnosti.</p>
+  <p style="text-align:center;margin:10px 0 0"><button class="link" data-act="intro">Jak aplikace funguje a jak ji nainstalovat</button></p>`;
   V.innerHTML=h}
-function library(){const f=lib;const ids=Object.keys(EX).filter(id=>f=='all'||(EX[id].eq||'')==(f=='bw'?'':f));
-  V.innerHTML=`<div class="pg"><h1>Cviky</h1><p class="intro">${Object.keys(EX).length} cviků s ukázkou, provedením a dýcháním. Klepni na cvik pro detail.</p></div>
-  <div class="chips" style="margin-top:14px">${[['all','Vše'],['bw','Vlastní váha'],['bar','Hrazda'],['band','Gumy'],['kb','Kettlebell']].map(([k,n])=>`<button class="chip" data-lib="${k}" aria-pressed="${k==f}">${n}</button>`).join('')}</div>
-  <div class="grid">${ids.map(id=>`<button class="card" data-ex="${id}">${fig(id)}<span class="tag">${EQN[EX[id].eq||'']}</span><b>${EX[id].n}</b><span>${EX[id].f}</span></button>`).join('')}</div>`}
-function food(){V.innerHTML=`<div class="pg"><h1>Snídaně</h1><p class="intro">Rychlé snídaně z věcí, které bývají doma. Seřazené podle bílkovin. Cíl je 30–40 g bílkovin hned ráno.</p></div>
-  <div style="margin-top:14px">${FOOD.slice().sort((a,b)=>b.p-a.p).map(f=>`<details class="food"><summary><div class="pr">${f.p} g<small>bílkovin</small></div><div><h3>${f.n}</h3><div class="sub">${f.m} min · cca ${f.k} kcal</div></div></summary><div class="bd"><ul>${f.i.map(x=>`<li>${x}</li>`).join('')}</ul><p>${f.s}</p></div></details>`).join('')}</div>
-  <p class="note">Hodnoty bílkovin a kalorií jsou orientační, počítané z běžných potravin z obchodu.</p>`}
+
+function prog(){const g0=todayG(),mp=MP()[trk];
+  const lab=g=>trk=='m'?TY[typeOf(g)].s:trk=='w'?WK[wT(g)].s:EVN[EVF[wT(g)]].split(' ')[0];
+  const mc=i=>{let c=0;for(let d=i*30+1;d<=i*30+30;d++)if(mp[d])c++;return c},cur=Math.floor((g0-1)/30);
+  V.innerHTML=`<div class="pg"><h1>Program</h1><p class="intro">Půl roku, 6 operací, tři mise denně. Dnes je den ${g0} ze ${DAYS}. Klepni na den pro detail a start.</p></div>
+  <div class="chips" style="margin-top:14px">${['m','w','e'].map(k=>`<button class="chip" data-trk="${k}" aria-pressed="${k==trk}">${TRK[k][0]} · ${TRK[k][1]}</button>`).join('')}</div>
+  <p class="lbl">${trk=='m'?'Fáze ranní rutiny':trk=='w'?'Operace hlavních tréninků':'Fáze večerní rutiny'}</p>
+  <div class="phs">${MON.map((M,i)=>{const c=mc(i);return`<button class="ph2" data-vm="${i}" aria-pressed="${i==vm}"><span class="no2">${i+1}</span><span class="tx"><b>${trk=='w'?'Operace '+OPS[i]:trk=='e'?EVM[i].n:M.n}${i==cur?' <em>teď</em>':''}</b><span>${trk=='w'?WG[i]:trk=='e'?EVM[i].t:M.g}</span><span class="mb"><i style="width:${c/30*100}%"></i></span></span><span class="cn">${c==30?'Hotovo':c+'/30'}</span></button>`}).join('')}</div>
+  <p class="lbl">${trk=='w'?'Operace '+OPS[vm]:'Měsíc '+(vm+1)}</p><div class="cal">${Array.from({length:30},(_,i)=>{const d=vm*30+i+1;return`<button data-dd="${trk}:${d}" class="${mp[d]?'ok':''}" aria-pressed="${d==g0}" aria-label="Den ${d}">${i+1}<small>${lab(d)}</small></button>`}).join('')}</div>
+  <p class="note">${trk=='w'?'Každá operace má 3 týdny nabírání (Útok, Průzkum, Tichý pohyb, Výsadek, Pochod, Boj zblízka, Regenerace) a 4. týden regenerační (Hlídka, Jádro, jóga). Den 29 je test, den 30 regenerace. Každé 2 měsíce přijdou těžší varianty cviků.':trk=='e'?'Večerní protažení se řídí tím, co jsi ten den trénoval: po nohách kyčle a stehna, po horní polovině hrudník a záda, jinak celé tělo.':'Týdně přibude 5 s práce, každé 2 měsíce vyšší náročnost cviků a delší studená sprcha. Den 29 je test, den 30 finále.'}</p>`}
+
+function library(){const f=lib;const ids=Object.keys(EX).filter(id=>f=='all'||(f=='y'?EX[id].y:!EX[id].y&&(EX[id].eq||'')==(f=='bw'?'':f)));
+  V.innerHTML=`<div class="pg"><h1>Cviky</h1><p class="intro">${Object.keys(EX).length} cviků a pozic s ukázkou, provedením a dýcháním. Klepni na cvik pro detail.</p></div>
+  <div class="chips" style="margin-top:14px">${[['all','Vše'],['bw','Vlastní váha'],['y','Strečink a jóga'],['bar','Hrazda'],['band','Gumy'],['kb','Kettlebell']].map(([k,n])=>`<button class="chip" data-lib="${k}" aria-pressed="${k==f}">${n}</button>`).join('')}</div>
+  <div class="grid">${ids.map(id=>`<button class="card" data-ex="${id}">${fig(id)}<span class="tag">${EX[id].y?'Strečink':EQN[EX[id].eq||'']}</span><b>${EX[id].n}</b><span>${EX[id].f}</span></button>`).join('')}</div>`}
+const OBED=[
+{n:'Kuřecí prsa s rýží a brokolicí',p:52,m:25,k:620,i:['200 g kuřecích prsou','80 g rýže','brokolice (i mražená)','lžíce olivového oleje, sůl, paprika'],s:'Rýži uvař, kuře nakrájej na nudličky a orestuj s paprikou, brokolici povař 4 minuty v páře nebo ve vodě. Uvař rovnou dvě porce, druhá je zítřejší oběd.'},
+{n:'Tuňákový salát s těstovinami a vejci',p:48,m:15,k:600,i:['1 konzerva tuňáka ve vlastní šťávě','2 vejce natvrdo','70 g těstovin','rajče, okurka, kukuřice, lžíce jogurtu'],s:'Uvař těstoviny a vejce, nech zchladnout. Smíchej s tuňákem, zeleninou a jogurtem. Dobře se nosí do práce v krabičce.'},
+{n:'Kuřecí rizoto s parmazánem',p:47,m:25,k:640,i:['150 g kuřecího masa','70 g rýže','20 g parmazánu nebo eidamu','cibule, hrášek, vývar'],s:'Orestuj cibuli s masem, přidej rýži, postupně podlévej vývarem a míchej. Nakonec vmíchej hrášek a sýr.'},
+{n:'Šunkofleky po novu',p:47,m:20,k:690,i:['100 g fleků nebo těstovin','120 g kvalitní šunky','2 vejce','zelí nebo salát k tomu'],s:'Uvařené těstoviny smíchej se šunkou a rozšlehanými vejci, zapeč 15 minut na 200 °C. Ke klasice přidej zeleninu.'},
+{n:'Hovězí nudličky s rýží a paprikou',p:46,m:20,k:620,i:['180 g hovězího zadního','70 g rýže','paprika, cibule','sójová omáčka, česnek'],s:'Maso nakrájej na tenké nudličky a ve velmi rozpálené pánvi opeč 2 minuty. Přidej zeleninu a sójovou omáčku. Podávej s rýží.'},
+{n:'Chilli con carne',p:45,m:30,k:650,i:['150 g libového mletého hovězího','½ konzervy červených fazolí','konzerva rajčat, cibule, chilli','60 g rýže'],s:'Orestuj cibuli a maso, přidej rajčata, fazole a koření a duš 20 minut. Podávej s rýží. Ideální na vaření dopředu.'},
+{n:'Vepřová panenka s bramborovou kaší',p:43,m:30,k:620,i:['180 g vepřové panenky','300 g brambor','trochu mléka a másla','okurkový salát'],s:'Panenku osol, opeč dokola a dopeč 12 minut v troubě na 180 °C. Brambory uvař a rozšťouchej s mlékem.'},
+{n:'Krůtí wrap',p:42,m:10,k:560,i:['2 celozrnné tortilly','150 g krůtích prsou (pečených nebo šunky)','salát, rajče, okurka','2 lžíce bílého jogurtu s česnekem'],s:'Tortilly krátce ohřej na suché pánvi, potři jogurtem, naplň masem a zeleninou a zaroluj.'},
+{n:'Čočka s volským okem',p:39,m:20,k:620,i:['250 g vařené čočky (i z konzervy)','2 vejce','cibule, ocet, majoránka','krajíc chleba'],s:'Čočku prohřej s orestovanou cibulí, okořeň majoránkou a kapkou octa. Navrch dvě volská oka.'},
+{n:'Losos s bramborem a salátem',p:35,m:25,k:600,i:['150 g lososa (i mraženého)','250 g brambor','zeleninový salát','citron'],s:'Brambory uvař, lososa osol, pokapej citronem a peč 15 minut na 200 °C. Podávej se salátem.'}];
+const VEC=[
+{n:'Kuřecí souvlaki s tzatziki',p:47,m:20,k:520,i:['180 g kuřecího masa','150 g bílého jogurtu','okurka, česnek, kopr','rajčata, červená cibule'],s:'Kuře nakrájej na kostky, okořeň oreganem a opeč. Jogurt smíchej s nastrouhanou okurkou a česnekem. Podávej se zeleninou.'},
+{n:'Hovězí steak se salátem',p:45,m:15,k:520,i:['180 g hovězího steaku (roštěnec, zadní)','velký zeleninový salát','lžíce olivového oleje','sůl, pepř'],s:'Maso nech 20 minut v pokojové teplotě, opeč 2–3 minuty z každé strany a 5 minut nech odpočinout.'},
+{n:'Šopský salát s kuřecím',p:42,m:15,k:470,i:['150 g kuřecích prsou','40 g balkánského sýra','rajčata, okurka, paprika, cibule','olej, ocet'],s:'Opečené kuře nakrájej do salátu ze zeleniny a navrch nastrouhej balkánský sýr.'},
+{n:'Kuřecí stehna z trouby se zeleninou',p:40,m:40,k:560,i:['2 kuřecí stehna bez kůže','kořenová zelenina, cibule, paprika','olej, rozmarýn, česnek'],s:'Všechno dej na plech, pokapej olejem, okořeň a peč 35 minut na 200 °C. Práce je na 5 minut, zbytek udělá trouba.'},
+{n:'Hustá kuřecí polévka s vejcem',p:40,m:30,k:450,i:['150 g kuřecího masa','mrkev, celer, petržel','hrst nudlí','1 vejce'],s:'Maso a zeleninu vař 20 minut, přidej nudle a na konci vlij rozšlehané vejce. Zahřeje a zasytí bez těžkého břicha.'},
+{n:'Pečený losos se zeleninou',p:36,m:20,k:480,i:['180 g lososa','cuketa, cherry rajčata, brokolice','citron, olivový olej'],s:'Lososa a zeleninu dej na plech, pokapej olejem a citronem a peč 15 minut na 200 °C.'},
+{n:'Tuňákový salát s fazolemi',p:36,m:5,k:420,i:['1 konzerva tuňáka','½ konzervy bílých fazolí','červená cibule, petržel','olej, citron'],s:'Všechno smíchej v misce a dochuť citronem. Rychlejší večeře neexistuje.'},
+{n:'Vaječné burrito s fazolemi',p:34,m:10,k:560,i:['3 vejce','100 g fazolí','30 g sýra','1 tortilla, salsa nebo rajče'],s:'Vejce usmaž jako míchaná, přidej fazole a sýr a zabal do tortilly se salsou.'},
+{n:'Večerní tvaroh s ořechy',p:33,m:2,k:380,i:['250 g polotučného tvarohu','hrst vlašských ořechů','skořice, lžička medu'],s:'Tvaroh obsahuje pomalu se vstřebávající bílkovinu (kasein), která živí svaly během spánku. Hodí se jako lehká večeře nebo jídlo před spaním.'},
+{n:'Omeleta s cottage a zeleninou',p:31,m:8,k:420,i:['3 vejce','100 g cottage sýra','paprika, špenát, cibulka'],s:'Zeleninu krátce orestuj, zalij rozšlehanými vejci a na hotovou omeletu dej cottage.'}];
+const ZT={b:[['Vitamín D','Zdravé tuky'],['Vápník','Probiotika'],['Vitamín D','Selen'],['Vitamín D','Selen'],['Vápník'],['Vitamín D'],['Vitamín D','Zinek'],['Hořčík','Zdravé tuky'],['Hořčík','Vitamín D'],['Hořčík','Zinek'],['Zinek','Hořčík']],
+o:[['Selen','Vitamín B6'],['Vitamín D','Selen'],['Selen','Vápník'],['Zinek','Vitamín D'],['Zinek','Železo'],['Zinek','Hořčík'],['Zinek','Vitamín B6'],['Zinek','Selen'],['Hořčík','Vitamín D'],['Omega-3','Vitamín D']],
+v:[['Selen','Probiotika'],['Zinek','Kreatin'],['Selen','Vápník'],['Zinek','Selen'],['Selen','Vitamín D'],['Omega-3','Vitamín D'],['Vitamín D','Hořčík'],['Vitamín D','Hořčík'],['Hořčík','Kasein'],['Vitamín D','Hořčík']]};
+[[FOOD,'b'],[OBED,'o'],[VEC,'v']].forEach(([L,k])=>L.forEach((f,i)=>f.z=ZT[k][i]||[]));
+const RS=q=>'https://www.recepty.cz/vyhledavani?text='+encodeURIComponent(q);
+const ML={b:[FOOD,'Snídaně','Rychlé snídaně z věcí, které bývají doma. Cíl je 30–40 g bílkovin hned ráno.'],o:[OBED,'Obědy','Jednoduché obědy s 35–50 g bílkovin. Většinu uvaříš rovnou na dva dny nebo do krabičky.'],v:[VEC,'Večeře','Lehčí večeře s dostatkem bílkovin, aby se svaly přes noc opravovaly a spánek byl klidný.']};
+function foodB(){const[L,t,d]=ML[fsub];V.innerHTML=`<div class="pg"><h1>${t}</h1><p class="intro">${d} Seřazené podle bílkovin.</p></div>
+  <div style="margin-top:14px">${L.slice().sort((a,b)=>b.p-a.p).map(f=>`<details class="food"><summary><div class="pr">${f.p} g<small>bílkovin</small></div><div><h3>${f.n}</h3><div class="sub">${f.m} min · cca ${f.k} kcal</div><div class="zt">${f.z.map(z=>`<span>${z}</span>`).join('')}</div></div></summary><div class="bd"><ul>${f.i.map(x=>`<li>${x}</li>`).join('')}</ul><p>${f.s}</p><a class="rl" href="${RS(f.n.replace(/ \(.*\)/,''))}" target="_blank" rel="noopener">Podrobné návody s fotkami na recepty.cz →</a></div></details>`).join('')}</div>
+  <div class="box2"><b>Jídlo pro přirozený testosteron</b>Tělo k tvorbě testosteronu potřebuje hlavně zinek (hovězí, vejce, semínka), vitamín D (ryby, vaječné žloutky, slunce), hořčík (ořechy, luštěniny, špenát) a dostatek zdravých tuků. Studie naznačují, že velmi nízkotučná strava hladinu testosteronu snižuje, tak se tuků nebojte. Štítky u jídel ukazují, čím které jídlo pomáhá.</div>
+  <p class="lbl">Kde hledat další recepty</p><div class="links"><a href="https://www.recepty.cz" target="_blank" rel="noopener"><b>Recepty.cz</b><span>Tisíce českých receptů s postupem a fotkami</span></a><a href="https://www.rohlik.cz/chef/recepty/fitness-recepty" target="_blank" rel="noopener"><b>Rohlík Chef · Fitness recepty</b><span>Zdravá jídla od kuchařů, nakoupíš rovnou suroviny</span></a><a href="https://www.myprotein.cz/blog/recepty/" target="_blank" rel="noopener"><b>Myprotein blog · Recepty</b><span>Jídla s vysokým obsahem bílkovin a meal prep</span></a></div>
+  <p class="note">Hodnoty bílkovin a kalorií jsou orientační, počítané z běžných potravin z obchodu. Pro budování svalů se obvykle doporučuje 1,6–2 g bílkovin na kilogram tělesné hmotnosti denně.</p>`}
 function supp(){const ev=t=>`<span class="ev" aria-label="Síla důkazů ${t} ze 3">${[1,2,3].map(i=>`<i class="${i<=t?'on':''}"></i>`).join('')}</span>`;
-  V.innerHTML=`<div class="pg"><h1>Testosteron přirozeně</h1><p class="intro">Žádná kapsle nenahradí spánek a trénink. Nejdřív základ, který je zdarma, potom doplňky, které mají smysl.</p></div>
+  V.innerHTML=`<div class="pg"><h1>Testosteron přirozeně</h1><p class="intro">Úbytek testosteronu dnes trápí i mladé muže. Žádná kapsle ale nenahradí spánek a trénink. Nejdřív základ zdarma, potom doplňky, které mají smysl.</p></div>
   <p class="lbl">Základ zdarma (největší efekt)</p><div class="free">${FREE.map((f,i)=>`<div><b>${i+1}</b><span><strong>${f[0]}.</strong> ${f[1]}</span></div>`).join('')}</div>
   <p class="lbl">Doplňky · modré pruhy = síla důkazů</p>${SUP.map(s=>`<article class="sup"><h3>${s.n}${ev(s.t)}</h3><p style="margin:6px 0 0;color:#c9ccd4">${s.why}</p><dl><dt>Dávka</dt><dd>${s.d}</dd><dt>Kdy</dt><dd>${s.w}</dd><dt>Pozor</dt><dd class="warn">${s.c}</dd></dl></article>`).join('')}
   <p class="lbl">Nevyplatí se</p>${NO.map(n=>`<div class="no"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}
-  <div class="doc"><b>Kdy k lékaři:</b> dlouhodobá únava, nízké libido, chybějící ranní erekce nebo výkyvy nálad. Požádej o ranní krevní odběr (7–10 h): celkový testosteron, SHBG a vitamín D. Pokud bereš léky, probereš s lékařem i doplňky.</div>
+  <div class="doc"><b>Kdy k lékaři:</b> dlouhodobá únava, nízké libido, chybějící ranní erekce nebo výkyvy nálad, a to v jakémkoli věku. Požádej o ranní krevní odběr (7–10 h): celkový testosteron, SHBG a vitamín D. Pokud bereš léky, probereš s lékařem i doplňky.</div>
   <p class="note">Informace jsou obecné a nejsou lékařskou radou.</p>`}
-const dropI='<svg width="26" height="26" viewBox="0 0 24 24" fill="#9fd2ff"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z"/></svg>';
-const TABS=[['today','Trénink','<path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/>'],['lib','Cviky','<circle cx="12" cy="5" r="2"/><path d="M12 7v7M8 22l4-8 4 8M7 10l5 2 5-2"/>'],['food','Snídaně','<path d="M4 11h16a8 8 0 0 1-16 0zM8 4c0 2 2 2 2 4M13 4c0 2 2 2 2 4"/>'],['supp','Suplementy','<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.5 8.6l4 5.8"/>']];
+function nutri(){(fsub=='s'?supp:foodB)();V.insertAdjacentHTML('afterbegin',`<div class="chips" style="margin-top:10px">${[['b','Snídaně'],['o','Obědy'],['v','Večeře'],['s','Suplementy']].map(([k,n])=>`<button class="chip" data-fs="${k}" aria-pressed="${k==fsub}">${n}</button>`).join('')}</div>`)}
+
+function rank(){const s=stats(),R1=RK[s.rank+1],E=earned(s);
+  V.innerHTML=`<div class="pg"><h1>Hodnost a nášivky</h1><p class="intro">Za každou misi dostáváš XP. Za vytrvalost hodnosti, za výkony nášivky, za operace žold.</p></div>
+  <section class="rkc">${insig(s.rank)}<div><div class="op sten" style="margin:0">TVOJE HODNOST</div><h2 class="sten">${RK[s.rank][0]}</h2><p>${s.xp.toLocaleString('cs-CZ')} XP${R1?` · další ${R1[0]} za ${(R1[1]-s.xp).toLocaleString('cs-CZ')} XP`:' · nejvyšší hodnost'}</p><div class="bar"><i style="width:${R1?((s.xp-RK[s.rank][1])/(R1[1]-RK[s.rank][1])*100).toFixed(1):100}%"></i></div></div></section>
+  <div class="kpi">${[['Ranní',s.cm],['Hlavní',s.cw],['Večerní',s.ce],['Plné mise',s.full],['Série',s.streak],['Rekord série',s.best],['Propustky',s.pass],['Min. ve studené',Math.floor(s.ice/60)]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>
+  <p class="lbl">Nášivky · ${E.size} z ${BD.length}</p><div class="pts">${BD.map(b=>{const[v,gl]=b[3](s),on=v>=gl;return`<div class="pt">${patch(b,on)}<b>${b[1]}</b><span>${b[2]}</span>${on?'<em>Získáno</em>':`<span class="mb"><i style="width:${Math.min(100,v/gl*100).toFixed(0)}%"></i></span>`}</div>`}).join('')}</div>
+  <p class="lbl">Žold · odměny za operace</p><p class="intro" style="margin-top:0">Napiš si, čím se odměníš po každé dokončené operaci (20 hlavních tréninků ve fázi). Až nášivku operace získáš, žold je tvůj.</p>
+  ${OPS.map((o,i)=>{const on=s.ops[i]>=20;return`<div class="rw${on?' on':''}"><span class="sten">${RN[i]}</span><label><b>Operace ${o}</b><input id="rw${i}" data-rw="${i}" value="${esc(st.rw[i]||'')}" placeholder="${RWS[i]}" maxlength="60" autocomplete="off"></label><em>${on?'Vyplaceno':s.ops[i]+'/20'}</em></div>`}).join('')}
+  <p class="lbl">Hodnostní žebříček</p><div class="ladder">${RK.map((x,i)=>`<div class="${i<=s.rank?'on':''}">${insig(i)}<b>${x[0]}</b><span>${x[1].toLocaleString('cs-CZ')} XP</span></div>`).join('')}</div>
+  <div class="box2"><b>Jak se získávají XP</b>Ranní rutina 100 XP · hlavní trénink 200 XP · večerní rutina 80 XP · plná mise (všechny tři v jednom dni) +70 XP · série dní v řadě až +50 XP denně. Za každých 7 dní v řadě dostaneš propustku: jeden vynechaný den pak sérii nepřeruší (nejvýš 3 propustky).</div>`}
 function nav(){document.getElementById('nav').innerHTML=TABS.map(([k,n,i])=>`<button data-tab="${k}" ${k==tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${i}</svg>${n}</button>`).join('')}
-function render(){nav();({today,lib:library,food,supp})[tab]();}
+function render(){if(!TABS.some(t=>t[0]==tab))tab='day';nav();({day,prog,lib:library,food:nutri,rank})[tab]()}
 
 /* ---------- listy ---------- */
 const SH=document.getElementById('sheet'),SI=document.getElementById('sheetIn');
 const openSheet=h=>{SI.innerHTML='<button class="x" data-act="close" aria-label="Zavřít">✕</button>'+h;SH.hidden=false;SI.scrollTop=0};
 const closeSheet=()=>{SH.hidden=true;SI.innerHTML=''};
-function detail(id){const e=EX[id];openSheet(`<span class="tag">${EQN[e.eq||'']}</span><h2>${e.n}</h2><p style="margin:0;color:var(--mute)">${e.f}</p>${fig(id)}
+function detail(id){const e=EX[id];openSheet(`<span class="tag">${e.y?'Strečink':EQN[e.eq||'']}</span><h2>${e.n}</h2><p style="margin:0;color:var(--mute)">${e.f}</p>${fig(id)}
   <div class="box2"><b>Provedení</b><ol>${e.s.map(x=>`<li>${x}</li>`).join('')}</ol></div>
   <div class="box2"><b>Dýchání</b>${e.b}</div><div class="box2"><b>Na co si dát pozor</b>${e.m}</div>${e.u?'<div class="box2"><b>Strany</b>Polovinu času cvič na jednu stranu, polovinu na druhou.</div>':''}`)}
-function settings(){const ob=first;openSheet(`${ob?'<h2>Vítej v One-X-Day</h2><p style="color:var(--mute);margin:0 0 6px">Půl roku, 180 rán, 15 minut a pak studená sprcha. Zvol si výchozí úroveň, náročnost se bude zvyšovat sama. Změníš ji kdykoli přes ozubené kolečko.</p>':'<h2>Nastavení plánu</h2>'}
+function dayDetail(k,g){const p=planX(k,g),done=MP()[k][g];openSheet(`<span class="tag">${TRK[k][0]} · den ${g}</span><h2>${p.title}</h2><p style="margin:0;color:var(--mute)">${p.sub}</p>
+  <div class="pills"><span class="pill"><b>${mm(p.tot)} min</b></span>${p.pills.map(x=>`<span class="pill">${x}</span>`).join('')}${done?'<span class="pill done-badge">Splněno</span>':''}</div>
+  ${p.secs.map(([l,ids,t])=>`<p class="lbl">${l}</p>${ids.map(id=>exRow(id,t,EX[id].u?'Polovinu času na každou stranu':EX[id].f)).join('')}`).join('')}
+  ${k=='m'?`<div class="row shw" style="cursor:default"><div class="ic">${dropI}</div><div><b>Studená sprcha</b><span>${p.sh} s studené vody</span></div><span class="t">${p.sh} s</span></div>`:''}
+  <div style="margin-top:14px"><button class="go" data-start="${k}:${g}">${done?'Odcvičit znovu':'Začít'}</button></div>`)}
+let resetArm=false;
+function settings(){const ob=first;openSheet(`${ob?'<h2>Nastav si plán</h2><p style="color:var(--mute);margin:0 0 6px">Zvol výchozí úroveň a vybavení. Náročnost se bude zvyšovat sama. Změníš to kdykoli přes ozubené kolečko.</p>':'<h2>Nastavení plánu</h2>'}
   <p class="lbl">Tvoje úroveň</p>${LV.map((l,i)=>`<button class="opt" data-lvl="${i}" aria-pressed="${st.lvl==i}"><b>${l[0]}</b><span>${l[1]}</span></button>`).join('')}
   <p class="lbl">Cvičení</p><div class="two"><button class="opt" data-mode="none" aria-pressed="${st.mode=='none'}"><b>Bez vybavení</b><span>Jen vlastní váha</span></button><button class="opt" data-mode="eq" aria-pressed="${st.mode=='eq'}"><b>S vybavením</b><span>Vyber, co máš</span></button></div>
   ${st.mode=='eq'?`<div class="eqs">${[['bar','Hrazda'],['band','Odporové gumy'],['kb','Kettlebell']].map(([k,n])=>`<button class="opt" data-eq="${k}" aria-pressed="${st.eq[k]}">${n}</button>`).join('')}</div><p class="note">Pomůcky se zapojí tam, kde dávají smysl. Zbytek zůstává s vlastní vahou.</p>`:''}
+  <p class="lbl">Program</p><p style="margin:0;color:var(--mute)">Začátek ${pkey(st.start).toLocaleDateString('cs-CZ')}, dnes je den ${todayG()} ze ${DAYS}.</p>
   <div style="margin-top:18px"><button class="go" data-act="close">${ob?'Začít':'Hotovo'}</button></div>
-  ${ob?'':`<p style="text-align:center;margin:10px 0 0"><button class="link" data-act="reset">${resetArm?'Opravdu smazat postup? Klepni znovu':'Vynulovat měsíční postup'}</button></p>`}`)}
-let resetArm=false;
+  ${ob?'':`<p style="text-align:center;margin:10px 0 0"><button class="link" data-act="reset">${resetArm?'Opravdu smazat postup a začít od dneška? Klepni znovu':'Začít program znovu od dneška'}</button></p>`}`)}
 
 /* ---------- přehrávač ---------- */
 const PL=document.getElementById('pl'),PI=document.getElementById('plIn');
 let P=null,ac=null,wl=null;
 function beep(f,d){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.18;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-function start(d){const p=plan(d),q=[];p.warm.forEach(id=>q.push({id,t:40,k:'warm'}));
-  for(let r=1;r<=3;r++)p.main.forEach((id,i)=>{q.push({id,t:p.work,k:'work',r});const last=r==3&&i==p.main.length-1;if(!last)q.push({id:p.main[(i+1)%p.main.length],t:p.rest,k:'rest'})});
-  q.push({id:'breath',t:60,k:'cool'});q.push({id:null,t:p.sh,k:'shower'});
-  P={d,q,i:0,run:false,left:0,end:0,rem:0,lvl:p.lv,pl:p};
+function start(k,g){const p=planX(k,g);P={k,g,q:p.q,i:0,run:false,left:0,end:0,rem:0,lvl:p.lv,pl:p};
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{})}catch(e){}
   PL.hidden=false;document.body.style.overflow='hidden';go(0)}
 function go(i){P.i=i;const s=P.q[i];P.left=s.t;P.rem=s.t*1000;P.run=s.k!='shower';P.end=performance.now()+s.t*1000;draw()}
-const KL={warm:'Rozcvička',work:'',rest:'Pauza',cool:'Zklidnění',shower:'Studená sprcha'};
-function draw(){const s=P.q[P.i],tot=P.q.reduce((a,b)=>a+b.t,0),el=P.q.slice(0,P.i).reduce((a,b)=>a+b.t,0)+(s.t-P.left);
-  const head=`<div class="ph"><button data-act="quit" aria-label="Ukončit trénink">✕</button><div class="bar"><i style="width:${el/tot*100}%"></i></div><span style="font-size:13px;color:var(--mute)">${P.i+1}/${P.q.length}</span></div>`;
+const KL={warm:'Rozcvička',rest:'Pauza',cool:'Zklidnění',shower:'Studená sprcha'};
+function draw(){const s=P.q[P.i],tot=sumT(P.q),el=sumT(P.q.slice(0,P.i))+(s.t-P.left);
+  const head=`<div class="ph"><button data-act="quit" aria-label="Ukončit">✕</button><div class="bar"><i style="width:${el/tot*100}%"></i></div><span style="font-size:13px;color:var(--mute)">${P.i+1}/${P.q.length}</span></div>`;
   let body;
   if(s.k=='shower'){body=`<div class="stage"><div class="cold"><div class="k" style="color:#9fd2ff;font-family:'Exo 2'">Poslední krok</div><h2>Studená sprcha</h2><ol><li>Začni normální teplou sprchou a v klidu se umyj.</li><li>Přepni na studenou: nejdřív nohy a ruce, potom hrudník a záda, nakonec hlava.</li><li>Dýchej pomalu nosem a výdech prodluž. Nezadržuj dech a nehyperventiluj.</li><li>Pak se pořádně otři a obleč. Nezahřívej se hned horkou vodou.</li></ol>
     <div class="clock" id="clk">${P.left}</div><p class="note" style="margin:0">Máš nemoc srdce nebo vysoký tlak? Nejdřív se poraď s lékařem a začni vlažnou vodou.</p></div></div>
     <div class="ctl"><button data-act="prev">Zpět</button><button class="main" data-act="pause">${P.run?'Pauza':P.left==s.t?'Spustit studenou':'Pokračovat'}</button><button data-act="next">Hotovo</button></div>`}
-  else{const e=EX[s.id],rest=s.k=='rest';const tip=rest?`<b>Další:</b> ${e.n}${e.u?' · střídej strany':''}`:`<b>${e.s[e.s.length>3?2:1]}</b><br>${e.b}${s.k=='work'&&!/hang|plank|wallsit|hollow/.test(s.id)?(P.pl.M.tempo?'<br>Tempo: 3 s dolů, krátká pauza, nahoru.':P.pl.M.expl?'<br>Nahoru výbušně, dolů pod kontrolou.':P.lvl>=2?'<br>Pohyb dolů pomalu, 3 s.':''):''}${e.u?'<br>Polovinu času na každou stranu.':''}`;
-    body=`<div class="stage ${rest?'rest':''}"><div class="k">${s.k=='work'?'Kolo '+s.r+' / 3':KL[s.k]}</div><h2>${rest?'Vydýchej se':e.n}</h2>${fig(s.id)}<div class="clock" id="clk">${P.left}</div><p class="cue">${tip}</p>${rest?'':`<p style="margin:6px 0 0"><button class="link" data-ex="${s.id}">Jak na to</button></p>`}</div>
+  else{const e=EX[s.id],rest=s.k=='rest',iso=P.pl.W&&P.pl.W.iso;
+    const lab=s.k=='work'?(iso?'Výdrž ':'Kolo ')+s.r+' / '+s.R:s.k=='flow'?'Pozice '+s.r+' / '+s.R:KL[s.k];
+    const extra=s.k=='work'&&P.k=='m'&&!/hang|plank|wallsit|hollow/.test(s.id)?(P.pl.M.tempo?'<br>Tempo: 3 s dolů, krátká pauza, nahoru.':P.pl.M.expl?'<br>Nahoru výbušně, dolů pod kontrolou.':P.lvl>=2?'<br>Pohyb dolů pomalu, 3 s.':''):iso&&s.k=='work'?'<br>Drž pozici celou dobu, dýchej.':'';
+    const tip=rest?`<b>Další:</b> ${e.n}${e.u?' · střídej strany':''}`:`<b>${e.s[e.s.length>3?2:1]}</b><br>${e.b}${extra}${e.u?'<br>Polovinu času na každou stranu.':''}`;
+    body=`<div class="stage ${rest?'rest':''}"><div class="k">${lab}</div><h2>${rest?'Vydýchej se':e.n}</h2>${fig(s.id)}<div class="clock" id="clk">${P.left}</div><p class="cue">${tip}</p>${rest?'':`<p style="margin:6px 0 0"><button class="link" data-ex="${s.id}">Jak na to</button></p>`}</div>
     <div class="ctl"><button data-act="prev">Zpět</button><button class="main" data-act="pause">${P.run?'Pauza':'Pokračovat'}</button><button data-act="next">Další</button></div>`}
   PI.innerHTML=head+body}
-function finish(){st.done[P.d]=new Date().toLocaleDateString('cs-CZ');save();P.run=false;const n=Object.keys(st.done).filter(k=>k<=DAYS).length;
-  PI.innerHTML=`<div class="stage fin"><div class="big">DEN ${P.d}</div><h2>Hotovo. Den začíná vítězstvím.</h2><p class="cue">Splněno ${n} ze ${DAYS} dní půlročního programu. Teď bílkovinná snídaně a jdeš na to.</p><div style="margin-top:20px"><button class="go" data-act="quit">Zavřít</button></div><p><button class="link" data-act="tofood">Vybrat snídani</button></p></div>`;
-  beep(660,.12);setTimeout(()=>beep(990,.3),160);sel=nextDay()}
+function finish(){const b=stats(),be=earned(b);MP()[P.k][P.g]=Date.now();if(P.k=='m')st.ice=(st.ice||0)+(P.pl.sh||0);save();P.run=false;
+  const a=stats(),ea=earned(a),nb=BD.filter(x=>ea.has(x[0])&&!be.has(x[0])),up=a.rank>b.rank,xp=a.xp-b.xp;
+  PI.innerHTML=`<div class="stage fin"><div class="op sten">${TRK[P.k][0].toUpperCase()} · DEN ${P.g}</div><div class="big sten">MISE SPLNĚNA</div><p class="xp">+${xp} XP</p>
+  ${up?`<div class="promo">${insig(a.rank)}<div><b class="sten">POVÝŠENÍ</b><span>${RK[a.rank][0]}</span></div></div>`:''}
+  ${nb.length?`<p class="lbl" style="text-align:center">Nová nášivka</p><div class="nbs">${nb.map(x=>`<div>${patch(x,1)}<b>${x[1]}</b></div>`).join('')}</div>`:''}
+  <p class="cue">${P.k=='m'?'Teď bílkovinná snídaně. Hlavní úder čeká později během dne.':P.k=='w'?'Hlavní úder splněn. Večer nezapomeň na 10 minut protažení.':'Dobrou noc, vojáku. Spánek je nejsilnější regenerace, kterou máš.'}</p>
+  <div style="margin-top:18px"><button class="go" data-act="quitDay">Zpět na misi dne</button></div></div>`;
+  beep(660,.12);setTimeout(()=>beep(990,.3),160)}
 function quit(){P=null;PL.hidden=true;PI.innerHTML='';document.body.style.overflow='';try{wl&&wl.release()}catch(e){}render()}
 setInterval(()=>{if(!P||!P.run)return;const l=Math.max(0,Math.ceil((P.end-performance.now())/1000));if(l!==P.left){P.left=l;const c=document.getElementById('clk');if(c)c.textContent=l;
-  const b=PI.querySelector('.ph .bar i');if(b){const tot=P.q.reduce((a,x)=>a+x.t,0),el=P.q.slice(0,P.i).reduce((a,x)=>a+x.t,0)+(P.q[P.i].t-l);b.style.width=el/tot*100+'%'}
+  const b=PI.querySelector('.ph .bar i');if(b)b.style.width=(sumT(P.q.slice(0,P.i))+(P.q[P.i].t-l))/sumT(P.q)*100+'%';
   if(l<=3&&l>0)beep(660,.08);if(l==0){beep(990,.3);P.i<P.q.length-1?go(P.i+1):finish()}}},200);
 
 /* ---------- události ---------- */
-document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-ex]');if(!t)return;const d=t.dataset;
-  if(d.tab){tab=d.tab;render();scrollTo(0,0);return}
-  if(d.ex){detail(d.ex);if(P&&P.run){P.rem=P.end-performance.now();P.run=false;P.paused=1;draw()}return}
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-ex]');if(!t||t.closest('#itr'))return;const d=t.dataset;
+  if(d.tab){tab=d.tab;if(d.fs)fsub=d.fs;closeSheet();render();scrollTo(0,0);return}
+  if(d.start){const[k,g]=d.start.split(':');closeSheet();start(k,+g);return}
+  if(d.dd){const[k,g]=d.dd.split(':');dayDetail(k,+g);return}
+  if(d.ex){detail(d.ex);if(P&&P.run){P.rem=P.end-performance.now();P.run=false;draw()}return}
+  if(d.trk){trk=d.trk;render();return}
+  if(d.fs){fsub=d.fs;render();return}
   if(d.vm){vm=+d.vm;render();return}
-  if(d.day){sel=+d.day;vm=Math.floor((sel-1)/30);render();scrollTo({top:0,behavior:RM?'auto':'smooth'});return}
   if(d.lib){lib=d.lib;render();return}
   if(d.lvl!=null){st.lvl=d.lvl;save();settings();render();return}
   if(d.mode){st.mode=d.mode;if(d.mode=='eq'&&!Object.values(st.eq).some(Boolean))st.eq={bar:true,band:true,kb:true};save();settings();render();return}
@@ -551,14 +870,14 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-e
   if(a=='intro')openIntro();
   else if(a=='settings'){resetArm=false;settings()}
   else if(a=='close'){if(first){first=false;save()}closeSheet()}
-  else if(a=='reset'){if(resetArm){st.done={};save();sel=1;resetArm=false;closeSheet();render()}else{resetArm=true;settings()}}
-  else if(a=='start')start(sel);
+  else if(a=='reset'){if(resetArm){st.done={};st.dw={};st.de={};st.ice=0;st.start=dkey(new Date());save();resetArm=false;vm=0;closeSheet();render()}else{resetArm=true;settings()}}
   else if(a=='quit')quit();
-  else if(a=='tofood'){quit();tab='food';render()}
+  else if(a=='quitDay'){tab='day';quit();scrollTo(0,0)}
   else if(P&&a=='pause'){if(P.run){P.rem=P.end-performance.now();P.run=false}else{P.end=performance.now()+P.rem;P.run=true;try{ac&&ac.resume()}catch(e){}}draw()}
   else if(P&&a=='next'){P.i<P.q.length-1?go(P.i+1):finish()}
   else if(P&&a=='prev'){go(Math.max(0,P.i-1))}
 });
+document.addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.rw;if(i!=null){st.rw[i]=e.target.value.slice(0,60);save()}});
 SH.addEventListener('click',e=>{if(e.target===SH){if(first){first=false;save()}closeSheet()}});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!SH.hidden){if(first){first=false;save()}closeSheet()}});
 
@@ -568,13 +887,15 @@ const ico=i=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentCol
 const li=a=>`<div class="li">${a.map((x,i)=>`<div>${x[2]!=null?x[2]:`<span class="n">${i+1}</span>`}<div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')}</div>`;
 const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function slides(){return[
-`<div class="k">K čemu slouží</div><h2>15 minut ráno, které změní celý den</h2>${fig('jacks')}<p>One-X-Day je osobní ranní trenér pro táty a muže středního věku, kteří nemají čas na posilovnu. Každé ráno tě provede krátkým tréninkem s vlastní vahou, zakončí ho studenou sprchou a nabídne rychlou bílkovinnou snídani.</p>${li([['Bez dojíždění a bez čekání','Cvičíš doma, v obýváku, klidně když děti ještě spí.'],['Bez přemýšlení','Plán na každý den je připravený. Stačí zmáčknout Začít.'],['Za čtvrt hodiny hotovo','Nejvýš 15 minut čistého času včetně rozcvičky.']])}`,
-`<div class="k">Jak je postavená</div><h2>Půl roku, 6 fází, 180 rán</h2><div class="stairs">${MON.map((m,i)=>`<div style="height:${34+i*13}%">${i+1}</div>`).join('')}</div><div>${MON.map(m=>`<span>${m.n}</span>`).join('')}</div><p>Každá fáze trvá 30 dní a má vlastní cíl. Týdně přibude 5 s práce, každé dva měsíce se zvedne náročnost cviků a prodlouží se sprcha.</p><p><b>Každý trénink:</b></p><div class="flow"><span>Rozcvička 2 min</span><i>→</i><span>Hlavní část 3 kola</span><i>→</i><span>Zklidnění 1 min</span><i>→</i><span>Studená sprcha</span></div><p><b>Týden:</b> tlak a nohy, tah a střed těla, celé tělo a kondice, to celé dvakrát a 7. den mobilita. Den 29 je test síly, den 30 finále měsíce.</p>`,
-`<div class="k">Čeho chceme dosáhnout</div><h2>Silnější, svěžejší, s energií na rodinu</h2>${li([['Síla a postava','Víc svalů a méně tuku na břiše, postupně a bezpečně.','<span class="n">1</span>'],['Energie od rána','Pohyb a studená voda probudí líp než druhé kafe.','<span class="n">2</span>'],['Zdravá záda a klouby','Mobilita a správné držení těla proti sezení u stolu a v autě.','<span class="n">3</span>'],['Přirozený testosteron','Trénink, spánek, bílkoviny a jen doplňky, které dávají smysl.','<span class="n">4</span>'],['Návyk na celý život','Malý krok každý den. Po půl roce už to bude samozřejmost.','<span class="n">5</span>']])}<p class="note">Výsledky závisí i na spánku a jídle. Aplikace dá plán, zbytek je pravidelnost.</p>`,
-`<div class="k">Jak se ovládá</div><h2>Jedno tlačítko a jedeš</h2>${li([['Začít trénink','Na záložce Trénink klepni na velké modré tlačítko.'],['Řiď se časovačem','Cvič, dokud běží čas. V pauze se vydýchej a podívej se, co přijde. Tři pípnutí ohlásí konec.'],['Tlačítka dole','Zpět vrátí cvik, Pauza zastaví čas, Další přeskočí. Křížek nahoře trénink ukončí.'],['Jak na to','Pod časovačem otevře detail cviku: provedení, dýchání a chyby.'],['Studená sprcha','Na konci klepni Spustit studenou, po odpočtu Hotovo. Den se v kalendáři označí modře.']])}<div class="mock"><span>Zpět</span><span class="m">Pauza</span><span>Další</span></div>`,
-`<div class="k">Kde co najdeš</div><h2>Čtyři záložky dole</h2>${li([['Trénink','Dnešní trénink, přehled 6 fází a kalendář. Klepnutím na den otevřeš jiný trénink.',ico(0)],['Cviky','Všech '+Object.keys(EX).length+' cviků s animací. Filtr podle vybavení.',ico(1)],['Snídaně','Rychlá jídla s 30–45 g bílkovin z věcí, co bývají doma.',ico(2)],['Suplementy','Co opravdu funguje na přirozený testosteron, dávky a na co pozor.',ico(3)],['Nahoře vpravo','Ozubené kolečko: tvoje úroveň a vybavení. Otazník: tento úvod.','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg>']])}`,
+`<div class="k">K čemu slouží</div><h2>Tvůj denní bojový plán</h2>${fig('punches')}<p>One-X-Day je osobní trenér pro muže každého věku. Úbytek testosteronu dnes trápí i mladé muže a nejsilnější přirozené zbraně proti němu jsou pohyb, studená voda, spánek a dobré jídlo. Aplikace tě jimi provede každý den, krok za krokem.</p>${li([['Bez posilovny','Cvičíš doma s vlastní vahou, pomůcky jsou jen bonus.'],['Bez přemýšlení','Na každý den je připravený přesný plán. Stačí zmáčknout Start.'],['Jen 55 minut denně','Rozdělených do tří krátkých misí, které se vejdou do každého dne.']])}`,
+`<div class="k">Den ve třech misích</div><h2>Ráno, přes den, večer</h2>${li([['Ranní rutina · 15 min','Kalistenika na probuzení a studená sprcha. Nastartuje tělo i hlavu.','<span class="n sten">1</span>'],['Hlavní trénink · 30 min','Pořádný trénink: síla, agilita, bojové kardio, jóga a izometrie. Každý den jiný typ.','<span class="n sten">2</span>'],['Večerní rutina · 10 min','Protažení a dech podle toho, co jsi ten den trénoval. Lepší spánek a regenerace.','<span class="n sten">3</span>']])}<p>K tomu tři bílkovinná jídla (snídaně, oběd, večeře) a večerka 7–8 hodin. Záložka Den tě provede celým dnem v tomhle pořadí.</p>`,
+`<div class="k">Jak je postavená</div><h2>Půl roku, 6 operací, 180 dní</h2><div class="stairs">${OPS.map((o,i)=>`<div style="height:${34+i*13}%">${RN[i]}</div>`).join('')}</div><div>${OPS.map(o=>`<span>${o[0]+o.slice(1).toLowerCase()}</span>`).join('')}</div><p>Každá operace trvá 30 dní: 3 týdny nabírání, 4. týden regenerační (izometrie, core, jóga), den 29 test a den 30 regenerace. Typy hlavních tréninků se během týdne střídají, takže tělo nestagnuje.</p><div class="flow"><span>Útok</span><i>→</i><span>Průzkum</span><i>→</i><span>Tichý pohyb</span><i>→</i><span>Výsadek</span><i>→</i><span>Pochod</span><i>→</i><span>Boj zblízka</span><i>→</i><span>Regenerace</span></div><p>Každé dva měsíce se zvedne náročnost cviků. Ranní i večerní rutina mají vlastních 6 fází.</p>`,
+`<div class="k">Čeho chceme dosáhnout</div><h2>Silnější, svěžejší, plný energie</h2>${li([['Síla a postava','Víc svalů a méně tuku na břiše, postupně a bezpečně.'],['Energie po celý den','Ranní pohyb a studená voda probudí líp než druhé kafe.'],['Pohyblivost a zdravá záda','Jóga, mobilita a večerní protažení proti sezení u stolu.'],['Přirozený testosteron','Trénink, spánek, bílkoviny a jen doplňky, které dávají smysl.'],['Disciplína na celý život','Malý krok každý den. Po půl roce to bude samozřejmost.']])}<p class="note">Výsledky závisí i na spánku a jídle. Aplikace dá plán, zbytek je pravidelnost.</p>`,
+`<div class="k">Hodnosti a nášivky</div><h2>Od Rekruta po Generála</h2><div class="rkrow">${[0,2,5,10,12,15].map(r=>insig(r)).join('')}</div><p>Za každou splněnou misi dostaneš XP: ranní 100, hlavní 200, večerní 80. Za plnou misi (všechny tři v jednom dni) a sérii dní v řadě dostaneš bonus. XP tě posouvají v 16 hodnostech.</p><div class="nbs">${['first','st7','ice10','op0'].map(i=>{const b=BD.find(x=>x[0]==i);return`<div>${patch(b,1)}<b>${b[1]}</b></div>`}).join('')}</div><p>Za výkony sbíráš nášivky a za každou dokončenou operaci si vyplatíš žold, tedy odměnu, kterou si sám nastavíš. Každých 7 dní v řadě získáš propustku, která ochrání sérii, když jeden den vynecháš.</p>`,
+`<div class="k">Jak se ovládá</div><h2>Jedno tlačítko a jedeš</h2>${li([['Start','Na záložce Den klepni na Start u mise, která je na řadě.'],['Řiď se časovačem','Cvič, dokud běží čas. V pauze se vydýchej a podívej, co přijde. Tři pípnutí ohlásí konec.'],['Tlačítka dole','Zpět vrátí cvik, Pauza zastaví čas, Další přeskočí. Křížek nahoře misi ukončí.'],['Jak na to','Pod časovačem otevře detail cviku: provedení, dýchání a chyby.'],['Mise splněna','Na konci dostaneš XP, případně povýšení nebo novou nášivku.']])}<div class="mock"><span>Zpět</span><span class="m">Pauza</span><span>Další</span></div>`,
+`<div class="k">Kde co najdeš</div><h2>Pět záložek dole</h2>${li([['Den','Mise dne, časová osa od rána do večerky, hodnost a série.',ico(0)],['Program','Celý půlrok pro ranní, hlavní i večerní rutinu. Klepni na den pro detail.',ico(1)],['Cviky','Všech '+Object.keys(EX).length+' cviků a pozic s animací. Filtr podle vybavení i strečink.',ico(2)],['Výživa','Snídaně, obědy a večeře s vysokým obsahem bílkovin a suplementy pro přirozený testosteron.',ico(3)],['Hodnost','XP, hodnosti, nášivky, žold a statistiky.',ico(4)],['Nahoře vpravo','Ozubené kolečko: úroveň a vybavení. Otazník: tento úvod.','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg>']])}`,
 `<div class="k">Instalace</div><h2>${isApp()?'Aplikaci už máš nainstalovanou':'Přidej si ji na plochu'}</h2>${isApp()?'<p>Spouštěj ji ikonou 1-X-D na ploše. Nové verze se načtou samy.</p>':`<p>Otevři v telefonu tuto adresu:</p><span class="url">janbroucek.github.io/one-x-day</span>${li([['Android (Chrome)','Klepni na modré tlačítko Nainstalovat vpravo nahoře, nebo v menu ⋮ zvol Nainstalovat aplikaci.'],['iPhone (Safari)','Klepni na Sdílet (čtvereček se šipkou) a zvol Přidat na plochu.'],['Hotovo','Na ploše se objeví ikona 1-X-D a aplikace se spouští na celou obrazovku.']])}${window.oxDP?'<button class="go" data-act="install">Nainstalovat teď</button>':''}`}<p class="note">Nic se nestahuje z obchodu, aplikace zabere minimum místa, funguje i bez internetu a aktualizuje se sama. Tvůj postup se ukládá v telefonu.</p>`]}
-function openIntro(){const S=slides();ii=0;
+function openIntro(){const S=slides();ii=0;closeSheet();
   IT.innerHTML=`<div class="ih"><div class="brand">${document.querySelector('.top .brand svg').outerHTML}</div><button data-act="introEnd">Přeskočit</button></div>
   <div class="slides" id="sl" tabindex="0" aria-label="Úvod">${S.map((h,i)=>`<section class="slide" aria-label="Krok ${i+1} z ${S.length}"><div>${h}</div></section>`).join('')}</div>
   <div class="if"><button data-act="introPrev">Zpět</button><div class="dots">${S.map((_,i)=>`<button data-go="${i}" aria-label="Krok ${i+1}"></button>`).join('')}</div><button class="nx" data-act="introNext">Další</button></div>`;
@@ -582,16 +903,16 @@ function openIntro(){const S=slides();ii=0;
   const sl=document.getElementById('sl');sl.addEventListener('scroll',()=>{const n=Math.round(sl.scrollLeft/sl.clientWidth);if(n!==ii){ii=n;dots()}},{passive:true});
   sl.addEventListener('keydown',e=>{if(e.key=='ArrowRight')goSlide(ii+1);if(e.key=='ArrowLeft')goSlide(ii-1)});dots()}
 function dots(){const n=IT.querySelectorAll('.slide').length;IT.querySelectorAll('.dots button').forEach((b,i)=>b.setAttribute('aria-current',i==ii));
-  const p=IT.querySelector('[data-act=introPrev]'),x=IT.querySelector('.if .nx');p.style.visibility=ii?'visible':'hidden';x.textContent=ii==n-1?(st.intro?'Zavřít':'Nastavit plán'):'Další'}
+  const p=IT.querySelector('[data-act=introPrev]'),x=IT.querySelector('.if .nx');p.style.visibility=ii?'visible':'hidden';x.textContent=ii==n-1?((st.iv|0)>=2?'Zavřít':'Nastavit plán'):'Další'}
 function goSlide(i){const sl=document.getElementById('sl'),n=sl.children.length;i=Math.max(0,Math.min(n-1,i));sl.children[i].scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest',inline:'start'});ii=i;dots()}
-function endIntro(){const was=st.intro;st.intro=true;save();IT.hidden=true;IT.innerHTML='';document.body.style.overflow='';if(!was&&first)settings()}
+function endIntro(){const was=(st.iv|0)>=2;st.iv=2;st.intro=true;save();IT.hidden=true;IT.innerHTML='';document.body.style.overflow='';if(!was&&first)settings()}
 IT.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;
   if(b.dataset.go!=null)goSlide(+b.dataset.go);
   else if(a=='introEnd')endIntro();
   else if(a=='introPrev')goSlide(ii-1);
   else if(a=='introNext'){if(ii>=IT.querySelectorAll('.slide').length-1)endIntro();else goSlide(ii+1)}
   else if(a=='install'&&window.oxDP){window.oxDP.prompt();window.oxDP=null;b.remove()}});
-const boot=d=>{if(d&&d.tab)tab=d.tab;render();if(!st.intro)openIntro();else if(first)settings()};
+const boot=d=>{if(d&&d.tab)tab=d.tab;render();if((st.iv|0)<2)openIntro();else if(first)settings()};
 const H=window.claude&&window.claude.hot;
 if(H&&H.snapshot)H.snapshot(()=>({tab}));
 H&&H.ready?H.ready(boot):boot((H&&H.data)||{});
