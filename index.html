@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One-X-Day</title>
+<meta name="claude:search" content="Mobilní tréninková aplikace One-X-Day pro zaneprázdněné muže středního věku: půlroční ranní kalistenický program (6 měsíčních fází, 180 tréninků) do 15 minut zakončený studenou sprchou, s volbou úrovně a vybavení (vlastní váha, hrazda, gumy, kettlebell). Každý cvik má animovanou ukázku, časovač, provedení a dýchání. Dále bílkovinné snídaně a přehled suplementů. Tmavý vzhled s modrým akcentem, podobně jako BetterMe nebo fitness coach.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="One-X-Day">
+<link rel="icon" type="image/png" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Orbitron:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0d;--ink:#f3f4f7;--mute:#8d909c;--line:#26272e;--card:#141519;--card2:#1b1c22;--blue:#2491ff;--grad:linear-gradient(135deg,#55b4ff,#1e7bff 55%,#0a55f0)}
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Exo 2",Inter,sans-serif;font-weight:800;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;padding:0 16px 110px}
+.lbl{font-family:"Exo 2",Inter,sans-serif;font-weight:600;font-size:13px;color:var(--mute);margin:26px 0 10px}
+.go{background:var(--grad);border:0;color:#fff;font-weight:700;font-size:17px;min-height:54px;width:100%;border-radius:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 0 8px}
+.inst{background:var(--grad);border:0;color:#fff;font-weight:700;font-size:14px;margin-left:auto}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:78px;height:auto;flex:none}
+.wm{font-family:Orbitron,"Exo 2",sans-serif;font-weight:800;font-size:22px;letter-spacing:.02em;line-height:1}
+.wm .x{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:26px}
+.by{font-size:12px;color:var(--mute);margin-top:3px}
+.gear{width:44px;padding:0;display:grid;place-items:center}
+</style>
+<div class="app">
+<header class="top">
+  <div class="brand">
+    <svg viewBox="-2 -2 172 72" role="img" aria-label="Logo One-X-Day"><defs><linearGradient id="oxS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e6ea"/><stop offset="1" stop-color="#a7abb4"/></linearGradient><linearGradient id="oxB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cb3ff"/><stop offset=".55" stop-color="#1f86ff"/><stop offset="1" stop-color="#0a55f0"/></linearGradient></defs><path fill="url(#oxS)" d="M0,14 L18,0 H30 V68 H18 V16 L6,24 Z"/>
+<path fill="url(#oxB)" d="M35,30 H45 V38 H35 Z M103,30 H113 V38 H103 Z"/>
+<path fill="url(#oxB)" d="M50,0 H63 L74,20 L85,0 H98 L80.5,34 L98,68 H85 L74,48 L63,68 H50 L67.5,34 Z"/>
+<path fill="url(#oxS)" fill-rule="evenodd" d="M118,0 H143 C159,0 168,13 168,34 C168,55 159,68 143,68 H118 Z M130,12 H143 C151,12 156,20 156,34 C156,48 151,56 143,56 H130 Z"/>
+</svg>
+    <div><div class="wm">ONE-<span class="x">X</span>-DAY</div><div class="by">by Definitive Solution</div></div>
+  </div>
+  <button class="inst" id="inst" hidden>Nainstalovat</button><button class="gear" data-act="settings" aria-label="Nastavení plánu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+
+<style>
+.hero{position:relative;border-radius:22px;padding:20px;background:radial-gradient(ellipse 90% 70% at 70% 30%,rgba(36,145,255,.28),transparent 70%),var(--card);border:1px solid var(--line);overflow:hidden}
+.dn{font-family:Orbitron,sans-serif;font-weight:800;font-size:15px;color:var(--blue)}
+.dn small{color:var(--mute);font-weight:600}
+.hero h1{font-size:clamp(30px,8vw,40px);margin:6px 0 4px}
+.hero p{margin:0;color:var(--mute)}
+.hero .fig{width:100%;height:auto;max-height:230px;display:block;margin:6px 0 10px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.pill b{color:var(--blue)}
+.done-badge{background:rgba(36,145,255,.15);border-color:var(--blue);color:#cfe6ff}
+.blk{margin-top:4px}
+.row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;min-height:64px}
+.row:focus-visible{outline:2px solid var(--blue)}
+.row .fig{width:64px;height:52px;flex:none;background:var(--card2);border-radius:10px}
+.row b{display:block;font-weight:600}
+.row span{font-size:13px;color:var(--mute)}
+.row .t{margin-left:auto;font-family:"Exo 2",sans-serif;font-weight:800;color:var(--blue);white-space:nowrap}
+.shw .ic{width:64px;height:52px;flex:none;border-radius:10px;display:grid;place-items:center;background:linear-gradient(160deg,#103a6b,#0a1c33)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal button{min-height:52px;padding:4px 0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:"Exo 2",sans-serif;font-weight:800;font-size:17px}
+.cal button small{font-family:Inter,sans-serif;font-weight:500;font-size:10px;color:var(--mute)}
+.cal .ok{background:var(--grad);border-color:transparent;color:#fff}
+.cal .ok small{color:#e6f1ff}
+.cal [aria-pressed=true]{outline:2px solid var(--blue);outline-offset:1px}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--card2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grad)}
+.phs{display:grid;gap:8px;margin-top:12px}
+.ph2{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.ph2:focus-visible{outline:2px solid var(--blue)}
+.ph2[aria-pressed=true]{border-color:var(--blue);background:rgba(36,145,255,.1)}
+.ph2 .no2{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--grad);font-family:Orbitron,sans-serif;font-weight:800}
+.ph2 .tx{flex:1;display:grid;gap:2px}
+.ph2 b{font-weight:600}
+.ph2 em{font-style:normal;font-size:11px;color:#fff;background:var(--blue);border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:2px}
+.ph2 .tx>span{font-size:13px;color:var(--mute)}
+.ph2 .mb{display:block;height:4px;border-radius:4px;background:var(--card2);overflow:hidden;margin-top:4px}
+.ph2 .mb i{display:block;height:100%;background:var(--grad)}
+.ph2 .cn{font-family:"Exo 2",sans-serif;font-weight:800;color:var(--blue);font-size:14px;white-space:nowrap}
+</style>
+<main id="view"></main>
+</div>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(11,11,13,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nav button{border:0;background:none;border-radius:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--mute)}
+.nav button[aria-current=page]{color:var(--blue)}
+.nav svg{width:24px;height:24px}
+</style>
+<nav class="nav" aria-label="Hlavní menu"><div id="nav"></div></nav>
+
+<style>
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{flex:none;min-height:38px;border-radius:999px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.card:focus-visible{outline:2px solid var(--blue)}
+.card .fig{width:100%;height:auto;background:var(--card2);border-radius:12px}
+.card b{font-weight:600;font-size:15px;line-height:1.25}
+.card span{font-size:12px;color:var(--mute)}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(36,145,255,.15);color:#8cc8ff;width:max-content}
+.intro{color:var(--mute);margin:8px 0 0}
+.pg h1{font-size:34px;margin-top:10px}
+.food{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.food summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:14px}
+.food summary::-webkit-details-marker{display:none}
+.food .pr{flex:none;width:64px;text-align:center;font-family:"Exo 2",sans-serif;font-weight:800;font-size:26px;line-height:1;color:var(--blue)}
+.food .pr small{display:block;font-size:11px;color:var(--mute);font-family:Inter,sans-serif;font-weight:500;margin-top:4px}
+.food h3{font-size:18px}
+.food .sub{font-size:13px;color:var(--mute);margin-top:3px}
+.food .bd{padding:0 14px 14px 92px;font-size:15px}
+.food ul{margin:0 0 8px;padding-left:18px}
+.food p{margin:0;color:#c9ccd4}
+@media(max-width:420px){.food .bd{padding-left:14px}}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.sup{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.sup h3{font-size:19px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ev{display:flex;gap:3px;flex:none}
+.ev i{width:16px;height:6px;border-radius:3px;background:var(--card2)}
+.ev i.on{background:var(--blue)}
+.sup dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;margin:10px 0 0;font-size:15px}
+.sup dt{color:var(--mute);font-size:13px;padding-top:2px}
+.sup dd{margin:0}
+.sup .warn{color:#ffc2a8}
+.free{display:grid;gap:8px}
+.free div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.free b{font-family:"Exo 2",sans-serif;font-weight:800;color:var(--blue);font-size:20px;line-height:1.2;flex:none;width:1.4em}
+.no{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.no b{display:block}
+.no span{font-size:14px;color:var(--mute)}
+.doc{border-left:3px solid var(--blue);padding:10px 14px;background:var(--card);border-radius:0 14px 14px 0;margin-top:10px}
+</style>
+
+<style>
+.fig polyline{fill:none;stroke:#f3f4f7;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.fig .tr{stroke-width:9}
+.fig .bk{stroke:#5d6270}
+.fig .hd{fill:#f3f4f7}
+.fig .gd{stroke:#2c2e36;stroke-width:3}
+.fig .pr{stroke:#9aa0ad;stroke-width:5;stroke-linecap:round}
+.fig .box{fill:#2a2c34}
+.fig .bd{stroke:#2491ff;stroke-width:3;stroke-dasharray:5 4}
+.fig .kb{fill:#2491ff}
+.fig .kbh{fill:none;stroke:#2491ff;stroke-width:3}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;width:min(560px,100%);max-height:92vh;overflow:auto;padding:18px 18px calc(24px + env(safe-area-inset-bottom))}
+.sheet .x{float:right;width:44px;padding:0}
+.sheet h2{font-size:28px;margin:6px 0 4px}
+.sheet .fig{width:100%;height:auto;max-height:260px;background:radial-gradient(ellipse at 50% 60%,rgba(36,145,255,.18),transparent 70%),var(--card);border-radius:18px;margin:12px 0}
+.sheet ol{padding-left:22px;margin:6px 0}
+.sheet li{margin-bottom:6px}
+.box2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.box2 b{display:block;font-family:"Exo 2",sans-serif;color:var(--blue);margin-bottom:2px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:8px}
+.opt:focus-visible{outline:2px solid var(--blue)}
+.opt b{display:block}
+.opt span{font-size:14px;color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--blue);background:rgba(36,145,255,.14)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two .opt{text-align:center;margin:0}
+.eqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.eqs .opt{text-align:center;margin:0;padding:12px 6px;font-weight:600}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;padding:0;min-height:44px}
+</style>
+
+<style>
+.pl{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.pl .in{max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;flex:1;min-height:0}
+.ph{display:flex;align-items:center;gap:10px}
+.ph .bar{height:6px}
+.ph button{width:44px;padding:0;flex:none}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:auto}
+.stage .k{font-family:"Exo 2",sans-serif;font-weight:600;color:var(--blue);font-size:15px}
+.stage h2{font-size:clamp(26px,7vw,36px);margin:4px 0}
+.stage .fig{width:100%;max-height:34vh;height:auto;margin:4px auto}
+.clock{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(60px,20vw,96px);line-height:1;font-variant-numeric:tabular-nums}
+.rest .clock{color:var(--blue)}
+.cue{font-size:15px;color:#c9ccd4;margin:10px auto 0;max-width:42ch}
+.cue b{color:var(--ink)}
+.ctl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;margin-top:12px}
+.ctl button{min-height:56px;font-weight:600}
+.ctl .main{background:var(--grad);border:0;color:#fff}
+.cold{background:linear-gradient(170deg,#0d2c52,#0b0b0d 70%);border-radius:20px;padding:18px;text-align:left}
+.cold ol{margin:8px 0;padding-left:20px}
+.cold li{margin-bottom:6px}
+.cold .clock{text-align:center;color:#9fd2ff;margin:10px 0}
+.fin{text-align:center}
+.fin .big{font-family:Orbitron,sans-serif;font-weight:800;font-size:64px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+<div id="sheet" class="sheet" hidden><div id="sheetIn" role="dialog" aria-modal="true"></div></div>
+<div id="pl" class="pl" hidden><div class="in" id="plIn"></div></div>
+
+<script>
+{
+/* ---------- póza: H N E W e w P K F k f (x,y) ---------- */
+const NM='HNEWewPKFkf';
+const pz=(b,o)=>{const r=b.slice();for(const k in o){const i=NM.indexOf(k);r[2*i]=o[k][0];r[2*i+1]=o[k][1]}
+  const au={E:'e',W:'w',K:'k',F:'f'};for(const k in au){if(o[k]&&!o[au[k]]){const i=NM.indexOf(au[k]);r[2*i]=o[k][0]-2;r[2*i+1]=o[k][1]+(k=='E'||k=='W'?1:0)}}return r};
+const sh=(b,dx,dy)=>b.map((v,i)=>v+(i%2?dy:dx));
+const S=[100,30,100,42,101,64,102,86,99,64,98,86,100,86,101,116,101,148,99,116,99,148];
+const SQ=pz(S,{H:[106,61],N:[100,73],E:[121,72],W:[142,70],P:[82,112],K:[112,114],F:[104,148]});
+const PU=[152,104,140,112,141,130,142,148,139,130,140,148,96,128,68,138,40,148,68,139,40,147];
+const PA=[95,32,100,44,104,22,104,2,102,22,102,2,100,88,107,116,97,140,105,117,95,140];
+const LZ=[97,52,96,64,110,86,100,104,108,87,98,105,96,108,124,110,124,148,84,146,62,146];
+const IA=[99,121,92,110,94,130,96,148,93,130,95,148,64,85,62,116,60,148,63,116,59,148];
+const BR=pz(S,{E:[110,68],W:[103,78]});
+const PZ=[153,127,140,132,124,136,142,148,123,137,140,148,96,138,68,143,40,148,68,144,40,147];
+
+const EX={
+jacks:{n:'Jumping jacks',fr:1,sp:1,f:'Zahřátí, tep, koordinace',s:['Stoupni si, nohy u sebe, ruce podél těla.','Výskokem roznož a ruce zvedni nad hlavu.','Výskokem se vrať zpět. Dopadej měkce na špičky.'],b:'Rytmicky nosem: dvě doby nádech, dvě výdech.',m:'Dopad na paty a propnutá kolena. Tišší varianta, když děti spí: jen krok do strany.',
+ a:[100,30,100,42,92,63,90,85,108,63,110,85,100,86,96,116,95,148,104,116,105,148],z:[100,30,100,42,82,26,76,6,118,26,124,6,100,86,88,115,78,148,112,115,122,148]},
+armcircle:{n:'Kroužení pažemi',fr:1,sp:1.4,f:'Ramena, hrudní páteř',s:['Upaž do výšky ramen, nohy na šířku boků.','Kruž malé kruhy dopředu a postupně je zvětšuj.','V polovině času změň směr dozadu.'],b:'Klidně: nádech nosem, dlouhý výdech.',m:'Zvedání ramen k uším. Drž je dole.',
+ a:[100,30,100,42,78,44,56,46,122,44,144,46,100,86,94,116,92,148,106,116,108,148],z:[100,30,100,42,80,34,62,24,120,34,138,24,100,86,94,116,92,148,106,116,108,148]},
+inchworm:{n:'Housenka (inchworm)',sp:3.2,f:'Zadní strana stehen, ramena, core',s:['Z postoje se předkloň a polož dlaně na zem. Kolena mohou být pokrčená.','Rukama „přejdi“ dopředu do polohy kliku.','Rukama se vrať zpět k chodidlům a narovnej se.'],b:'Výdech při předklonu, nádech v kliku.',m:'Prohnutá bedra v kliku. Zpevni břicho.',
+ a:IA,z:[168,104,156,112,157,130,158,148,155,130,156,148,112,128,86,138,60,148,86,139,60,147]},
+squat:{n:'Dřep',f:'Stehna, hýždě, mobilita kyčlí',s:['Chodidla na šířku ramen, špičky mírně ven.','Pánev posílej dozadu a dolů, jako by sis sedal na židli.','Kolena jdou ve směru špiček, paty zůstávají na zemi.','Dole krátce zastav a tlakem přes celé chodidlo se zvedni.'],b:'Nádech cestou dolů, výdech při zvedání.',m:'Kolena padající dovnitř, odlepené paty, kulatá záda.',
+ a:pz(S,{E:[121,46],W:[142,47]}),z:SQ},
+gobletsquat:{n:'Goblet dřep s kettlebellem',eq:'kb',p:'kb',f:'Stehna, hýždě, core',s:['Drž kettlebell za rohy u hrudníku, lokty míří dolů.','Sedni do hlubokého dřepu mezi kolena, hrudník drž nahoře.','Lokty se dole mohou dotknout vnitřní strany kolen.','Vstaň tlakem přes paty.'],b:'Nádech a zpevnění před sestupem, výdech nahoře.',m:'Kettlebell daleko od těla, pak tě táhne dopředu.',
+ a:pz(S,{E:[106,62],W:[113,50]}),z:pz(SQ,{E:[106,92],W:[113,80]})},
+squatjump:{n:'Dřep s výskokem',sp:1.4,f:'Výbušnost, nohy, tep',s:['Sejdi do polodřepu, ruce za tělo.','Švihem paží vyskoč nahoru.','Dopadni měkce na špičky a plynule přejdi do dalšího dřepu.'],b:'Výdech při výskoku, nádech při dopadu.',m:'Tvrdý dopad na propnutá kolena.',
+ a:pz(SQ,{E:[90,92],W:[82,106]}),z:pz(sh(S,0,-10),{E:[103,12],W:[105,-8],P:[100,76],K:[101,106],F:[101,138]})},
+pushup:{n:'Klik',f:'Hrudník, ramena, triceps, core',s:['Dlaně pod rameny, tělo v jedné linii od hlavy po paty.','Zpevni hýždě a břicho.','Spouštěj se, lokty míří šikmo dozadu (asi 45°).','Hrudník těsně nad zem, pak se odtlač.'],b:'Nádech dolů, výdech při odtlačení.',m:'Propadlá bedra a lokty roztažené do tvaru T.',
+ a:PU,z:[153,127,140,132,124,136,142,148,123,137,140,148,96,138,68,143,40,148,68,144,40,147]},
+kneepush:{n:'Klik z kolen',f:'Hrudník, triceps (lehčí varianta)',s:['Klekni, dlaně pod rameny, kolena za boky.','Linie kolena–boky–hlava zůstává rovná.','Spouštěj hrudník k zemi a odtlač se.'],b:'Nádech dolů, výdech nahoru.',m:'Zadek vystrčený nahoru.',
+ a:[152,102,140,110,141,129,142,148,139,129,140,148,100,128,72,146,50,132,72,146,50,133],z:[153,125,140,130,124,134,142,148,123,135,140,148,100,137,72,146,50,132,72,146,50,133]},
+inclinepush:{n:'Klik o židli',p:'box',bx:[128,116,46,32],f:'Hrudník, ramena (začátečnická varianta)',s:['Opři dlaně o stabilní židli, postel nebo linku.','Tělo rovně jako prkno, ustup nohama dozadu.','Hrudník k hraně a zpět.'],b:'Nádech dolů, výdech nahoru.',m:'Židle, která může ujet. Opři ji o zeď.',
+ a:[148,84,136,92,140,104,145,116,138,104,143,116,92,116,66,132,40,148,66,133,40,147],z:[151,103,138,108,126,110,145,116,125,111,143,116,92,124,66,136,40,148,66,137,40,147]},
+pikepush:{n:'Pike klik (ramena)',f:'Ramena, triceps',s:['Z polohy kliku zvedni pánev, tělo tvoří obrácené V.','Pokrč lokty a spouštěj hlavu k zemi před dlaněmi.','Odtlač se zpět nahoru.'],b:'Nádech dolů, výdech nahoru.',m:'Lokty roztažené do stran a hlava padá mezi ruce.',
+ a:[128,128,122,118,126,133,130,148,124,133,128,148,86,88,72,118,60,148,73,118,61,148],z:[132,140,126,128,116,134,130,148,115,135,128,148,88,92,72,118,60,148,73,118,61,148]},
+lunge:{n:'Výpad vzad',u:1,f:'Stehna, hýždě, stabilita',s:['Ruce v bok, postav se rovně.','Udělej velký krok dozadu a pokrč obě kolena do 90°.','Zadní koleno těsně nad zem, přední koleno nad kotníkem.','Odraz se přední nohou zpět a střídej strany.'],b:'Nádech při kroku dozadu, výdech při návratu.',m:'Přední koleno uhýbá dovnitř.',
+ a:pz(S,{E:[113,68],W:[104,86]}),z:LZ},
+glutebridge:{n:'Hýžďový most',f:'Hýždě, bedra, zadní stehna',s:['Lehni na záda, kolena pokrčená, chodidla na šířku boků.','Zatlač paty do země a zvedni pánev.','Nahoře zatni hýždě, tělo v linii kolena–ramena.','Pomalu dolů. Pokročilí střídají jednu nohu.'],b:'Výdech při zvednutí, nádech při spuštění.',m:'Prohýbání v bedrech místo práce hýždí.',
+ a:[40,140,52,144,72,147,92,148,72,147,92,148,96,146,118,124,128,148,117,125,127,148],z:[40,139,52,142,72,146,92,148,72,146,92,148,98,122,122,118,128,148,121,119,127,148]},
+plank:{n:'Prkno na předloktích',sp:6,f:'Hluboký stabilizační systém, břicho',s:['Lokty pod rameny, předloktí na zemi.','Tělo rovně, hýždě a břicho zpevněné.','Tlač lokty do země a drž.'],b:'Klidně do boků a zad, nezadržuj dech.',m:'Zadek nahoře nebo propadlá bedra.',
+ a:[150,113,138,120,136,146,158,146,134,146,156,146,96,132,68,140,40,148,68,141,40,147],z:[150,111,138,118,136,146,158,146,134,146,156,146,96,129,68,140,40,148,68,141,40,147]},
+mountain:{n:'Horolezec',sp:1,f:'Core, ramena, tep',s:['Poloha vysokého kliku, dlaně pod rameny.','Rychle přitahuj střídavě kolena k hrudníku.','Boky drž nízko a stabilně.'],b:'Rychlý rytmický dech, výdech při každém přitažení.',m:'Pánev skáče nahoru.',
+ a:[152,104,140,112,141,130,142,148,139,130,140,148,96,128,122,132,106,146,68,139,40,147],z:[152,104,140,112,141,130,142,148,139,130,140,148,96,128,68,138,40,148,120,133,104,146]},
+superman:{n:'Superman',f:'Záda, hýždě, zadní ramena',s:['Lehni na břicho, ruce natažené před hlavou.','Zvedni současně ruce, hrudník a nohy pár cm nad zem.','Vydrž 2 s a pomalu polož.'],b:'Výdech při zvednutí, nádech dole.',m:'Záklon hlavy. Dívej se do země.',
+ a:[152,144,140,146,160,146,180,146,160,147,180,147,98,146,68,146,40,146,68,147,40,147],z:[150,131,138,138,158,130,178,122,158,131,178,123,98,146,70,142,44,134,70,143,44,135]},
+swim:{n:'Plavání na břiše',f:'Lopatky, horní záda, držení těla',s:['Lehni na břicho, hrudník lehce nad zemí, ruce před hlavou.','Opiš rukama oblouk přes strany až k bokům.','Vrať se stejnou cestou, ruce stále nad zemí.'],b:'Výdech při pohybu k bokům, nádech zpět.',m:'Záklon krční páteře.',
+ a:[150,136,138,140,158,134,178,130,158,135,178,131,98,146,68,146,40,146,68,147,40,147],z:[150,136,138,140,122,136,104,134,121,137,103,135,98,146,68,146,40,146,68,147,40,147]},
+deadbug:{n:'Dead bug',u:1,sp:3,f:'Hluboké břicho, koordinace',s:['Lehni na záda, ruce nahoru, kolena nad boky v 90°.','Bedra přitiskni k zemi.','Pomalu spusť jednu ruku za hlavu a opačnou nohu natáhni nad zem.','Vrať a vyměň strany.'],b:'Dlouhý výdech při natažení, nádech při návratu.',m:'Bedra se odlepují od země.',
+ a:[40,140,52,144,52,122,52,100,54,122,54,100,96,146,96,116,126,116,98,117,127,117],z:[40,140,52,144,32,140,12,142,54,122,54,100,96,146,96,116,126,116,124,142,152,144]},
+burpee:{n:'Angličák (burpee)',sp:1.8,f:'Celé tělo, kondice',s:['Z postoje se podřepem opři o dlaně.','Vyskoč nohama do kliku (klik volitelně).','Skokem přitáhni nohy zpět k dlaním.','Vyskoč nahoru s rukama nad hlavou.'],b:'Výdech při výskoku i kliku, nádech v přechodech.',m:'Propadlá bedra při doskoku do kliku.',
+ a:pz(S,{E:[103,24],W:[105,4]}),z:PU},
+chairdips:{n:'Kliky o židli (dipy)',p:'box',bx:[54,116,44,32],f:'Triceps, ramena',s:['Sedni na kraj stabilní židle, dlaně vedle boků.','Posuň pánev před židli, nohy natažené nebo pokrčené.','Pokrč lokty do 90°, míří dozadu.','Vytlač se nahoru.'],b:'Nádech dolů, výdech nahoru.',m:'Ramena u uší a lokty do stran.',
+ a:[103,65,100,77,98,96,96,116,97,96,95,116,106,118,134,128,162,146,133,129,160,146],z:[105,84,102,96,82,104,96,116,81,105,95,116,106,138,134,140,162,147,133,141,160,147]},
+wallsit:{n:'Sed u zdi',p:'wall',sp:6,f:'Stehna, vytrvalost',s:['Opři záda o zeď a sjeď do sedu, kolena v 90°.','Kolena nad kotníky, celá záda na zdi.','Vydrž.'],b:'Klidný dech nosem, nezadržuj.',m:'Kolena před špičkami. Posuň chodidla dál od zdi.',
+ a:[78,58,76,70,90,84,98,78,88,85,96,79,76,112,106,112,106,148,104,113,104,148],z:[78,56,76,68,90,82,98,76,88,83,96,77,76,112,106,112,106,148,104,113,104,148]},
+calfraise:{n:'Výpony na špičky',sp:1.8,f:'Lýtka, kotníky',s:['Stoupni si rovně, případně se přidrž zdi.','Vytáhni se co nejvýš na špičky.','Nahoře 1 s pauza, pomalu dolů.'],b:'Výdech nahoru, nádech dolů.',m:'Rychlé houpání bez kontroly.',
+ a:S,z:pz(sh(S,0,-7),{F:[104,148]})},
+breath:{n:'Dechové zklidnění 4-4-4-4',sp:8,f:'Nervový systém, zklidnění před sprchou',s:['Stůj nebo seď rovně, ruku na břicho.','Nádech nosem 4 s, zadrž 4 s.','Výdech ústy 4 s, zadrž 4 s. Opakuj.'],b:'Dýchej do břicha, ramena zůstávají v klidu.',m:'Mělký dech do hrudníku.',
+ a:BR,z:pz(BR,{H:[100,28],N:[100,40],E:[112,68],W:[105,78]})},
+hipstretch:{n:'Protažení flexorů kyčle',u:1,sp:5,f:'Přední strana kyčle (po sezení v práci a v autě)',s:['Klekni do nízkého výpadu, zadní koleno na zemi (podlož ručník).','Zatni hýždi zadní nohy a posuň pánev mírně dopředu.','Ruce nad hlavu, vytáhni se. Polovinu času na každé straně.'],b:'Dlouhé výdechy. S každým se uvolni o kousek hlouběji.',m:'Prohnutá bedra místo posunu pánve.',
+ a:pz(LZ,{E:[98,44],W:[100,24]}),z:pz(LZ,{P:[102,110],N:[100,66],H:[101,54],E:[102,44],W:[104,24]})},
+fold:{n:'Předklon v postoji',sp:5,f:'Zadní strana stehen, záda',s:['Stoupni si, kolena lehce povolená.','Pomalu se předkloň, hlava a ruce volně visí.','S každým výdechem klesni o kousek níž.'],b:'Pomalý dech, výdech delší než nádech.',m:'Pérování. Drž klidně.',
+ a:pz(IA,{N:[90,106],H:[95,117],E:[92,126],W:[94,142]}),z:IA},
+pullup:{n:'Shyb nadhmatem',eq:'bar',p:'bar',sp:2.6,f:'Široký sval zádový, biceps, úchop',s:['Chyť hrazdu nadhmatem o něco šířeji než ramena.','Stáhni lopatky dolů a k sobě.','Přitahuj se, dokud brada nepřejde hrazdu.','Spouštěj se pomalu až do natažení paží.'],b:'Výdech při přitahování, nádech dolů.',m:'Houpání a švihání nohama.',
+ a:PA,z:[96,-6,100,14,116,18,104,2,114,19,102,2,100,58,107,86,97,110,105,87,95,110]},
+negpull:{n:'Negativní shyb',eq:'bar',p:'bar',sp:4.5,f:'Záda, biceps (cesta k prvnímu shybu)',s:['Ze židle vyskoč nebo vylez do horní polohy, brada nad hrazdou.','Spouštěj se co nejpomaleji, ideálně 4–5 s.','Dole se postav na židli a opakuj.'],b:'Pomalý výdech během celého spouštění.',m:'Rychlý pád v poslední třetině.',
+ a:[96,-6,100,14,116,18,104,2,114,19,102,2,100,58,107,86,97,110,105,87,95,110],z:PA},
+scappull:{n:'Aktivace lopatek ve visu',eq:'bar',p:'bar',f:'Lopatky, ramena, úchop',s:['Zavěs se na hrazdu, paže natažené.','Bez pokrčení loktů stáhni ramena dolů od uší, tělo se zvedne o pár cm.','Pomalu povol zpět.'],b:'Výdech při stažení, nádech při povolení.',m:'Pokrčování loktů.',
+ a:PA,z:pz(PA,{H:[95,26],N:[100,38],E:[104,19],P:[100,82],K:[107,110],F:[97,134]})},
+deadhang:{n:'Vis na hrazdě',eq:'bar',p:'bar',sp:6,f:'Úchop, protažení páteře a ramen',s:['Chyť hrazdu a zavěs se. Nohy mohou zůstat lehce na zemi.','Ramena drž lehce aktivní, ne úplně „vyvěšená“.','Vydrž.'],b:'Klidný hluboký dech.',m:'Zadržování dechu.',
+ a:PA,z:pz(PA,{H:[95,30],N:[100,42]})},
+kneeraise:{n:'Přitahování kolen ve visu',eq:'bar',p:'bar',f:'Spodní břicho, flexory kyčle, úchop',s:['Zavěs se na hrazdu.','Bez houpání přitáhni kolena k hrudníku.','Pomalu spusť dolů.'],b:'Výdech při přitažení, nádech dolů.',m:'Švih místo kontroly.',
+ a:pz(PA,{K:[101,118],F:[100,146]}),z:pz(PA,{K:[124,84],F:[122,114]})},
+bandrow:{n:'Přítahy s gumou',eq:'band',p:'band',f:'Střed zad, zadní ramena, držení těla',s:['Uchyť gumu ve výšce hrudníku (klika, zábradlí).','Ustup, aby byla guma napnutá, kolena lehce pokrčená.','Přitáhni lokty podél těla dozadu a stáhni lopatky.','Pomalu povol.'],b:'Výdech při přitažení, nádech při povolení.',m:'Zvedání ramen k uším.',
+ a:[101,30,100,42,121,58,142,62,119,59,140,63,98,86,104,116,100,148,102,117,98,148],z:[99,30,99,42,82,58,104,62,80,59,102,63,98,86,104,116,100,148,102,117,98,148]},
+bandpullapart:{n:'Roztahování gumy',eq:'band',p:'bandH',fr:1,f:'Zadní ramena, lopatky (proti „počítačovým“ ramenům)',s:['Drž gumu před tělem ve výšce ramen, paže natažené.','Roztáhni ruce do stran, dokud se guma nedotkne hrudníku.','Pomalu zpět.'],b:'Výdech při roztažení, nádech zpět.',m:'Prohýbání v bedrech.',
+ a:[100,30,100,42,84,46,94,44,116,46,106,44,100,86,95,116,93,148,105,116,107,148],z:[100,30,100,42,76,44,54,44,124,44,146,44,100,86,95,116,93,148,105,116,107,148]},
+bandpress:{n:'Tlak nad hlavu s gumou',eq:'band',p:'bandF',f:'Ramena, triceps, core',s:['Stoupni si na gumu, konce drž u ramen.','Zpevni břicho a hýždě.','Vytlač ruce nad hlavu a pomalu zpět k ramenům.'],b:'Výdech při tlaku nahoru.',m:'Záklon v bedrech.',
+ a:pz(S,{E:[106,62],W:[106,42]}),z:pz(S,{E:[102,20],W:[103,0]})},
+diamondpush:{n:'Diamantový klik',f:'Triceps, vnitřní hrudník',s:['Dlaně k sobě pod hrudník, palce a ukazováčky tvoří kosočtverec.','Tělo drž v jedné linii, lokty podél těla.','Spouštěj hrudník k dlaním a odtlač se.'],b:'Nádech dolů, výdech při odtlačení.',m:'Lokty utíkají do stran.',a:PU,z:PZ},
+declinepush:{n:'Klik s nohama na židli',p:'box',bx:[18,116,44,32],f:'Horní hrudník, ramena, core',s:['Nohy polož na židli nebo postel, dlaně pod rameny.','Zpevni břicho a hýždě, tělo je rovné.','Spouštěj hrudník k zemi a odtlač se.'],b:'Nádech dolů, výdech nahoru.',m:'Propadlá bedra.',
+ a:[152,104,140,112,141,130,142,148,139,130,140,148,92,114,66,115,40,116,66,116,40,116],z:[153,128,140,132,124,136,142,148,123,137,140,148,92,124,66,120,40,116,66,121,40,116]},
+bulgarian:{n:'Bulharský dřep',u:1,p:'box',bx:[28,118,44,30],f:'Stehna, hýždě, rovnováha',s:['Postav se zády k židli a polož na ni nárt zadní nohy.','Přední chodidlo je asi metr před židlí.','Klesej rovně dolů, dokud přední stehno není vodorovně.','Odtlač se přes patu přední nohy. Polovinu času na každé straně.'],b:'Nádech dolů, výdech nahoru.',m:'Přední koleno padá dovnitř.',
+ a:[98,32,98,44,110,66,102,84,108,67,100,85,100,88,106,118,108,148,82,112,54,118],z:[96,58,96,70,108,92,100,108,106,93,98,109,94,112,122,114,118,148,80,138,54,118]},
+hollow:{n:'Lodička (hollow hold)',sp:6,f:'Celé břicho, kontrola trupu',s:['Lehni na záda a bedra přitiskni k zemi.','Zvedni ramena, ruce natáhni za hlavu a nohy pár cm nad zem.','Drž tvar lodičky. Lehčí varianta: pokrčená kolena nebo ruce u boků.'],b:'Krátké klidné nádechy do boků, bedra stále u země.',m:'Bedra se odlepí od země.',
+ a:[52,132,62,138,44,130,26,124,45,131,27,125,100,146,128,140,156,132,128,141,156,133],z:[52,130,62,136,44,128,26,122,45,129,27,123,100,146,128,138,156,128,128,139,156,129]},
+thruster:{n:'Thruster s kettlebellem',eq:'kb',p:'kb',sp:2,f:'Celé tělo, nohy, ramena, kondice',s:['Drž kettlebell oběma rukama u hrudníku.','Sedni do dřepu.','Výbušně vstaň a plynule vytlač kettlebell nad hlavu.','Vrať ho k hrudníku a pokračuj do dalšího dřepu.'],b:'Výdech při tlaku nahoru, nádech při dřepu.',m:'Prohnutá bedra v horní poloze.',
+ a:pz(SQ,{E:[106,92],W:[113,80]}),z:pz(S,{E:[103,20],W:[104,-2]})},
+legraise:{n:'Zvedání nohou ve visu',eq:'bar',p:'bar',f:'Břicho, flexory kyčle, úchop',s:['Zavěs se na hrazdu, ramena aktivní.','Natažené nohy zvedni do vodorovné polohy nebo výš.','Pomalu spusť bez houpání.'],b:'Výdech při zvednutí, nádech dolů.',m:'Švih a houpání.',
+ a:pz(PA,{K:[101,118],F:[100,146]}),z:pz(PA,{K:[128,88],F:[158,90]})},
+kbswing:{n:'Kettlebell swing',eq:'kb',p:'kb',sp:1.6,f:'Hýždě, zadní stehna, kondice',s:['Kettlebell na zemi před tebou, chodidla na šířku ramen.','Předklonem z kyčlí (ne dřepem) ho chyť a švihni mezi nohy.','Výbušně zatni hýždě a vytlač boky dopředu, kettlebell vyletí do výšky hrudníku.','Nech ho padat zpět a plynule opakuj.'],b:'Ostrý výdech nahoře, nádech při zpětném švihu.',m:'Zvedání rukama nebo kulatá záda.',
+ a:[128,56,118,62,114,84,106,102,112,85,104,103,84,90,102,116,100,148,100,117,98,148],z:pz(S,{E:[121,48],W:[142,52]})},
+kbpress:{n:'Tlak kettlebellu nad hlavu',eq:'kb',p:'kb',u:1,f:'Ramena, triceps, stabilita',s:['Kettlebell v jedné ruce u ramene, loket pod ním.','Zpevni celé tělo.','Vytlač ho nad hlavu do natažení, biceps u ucha.','Pomalu zpět. Polovinu času na každé straně.'],b:'Výdech při tlaku, nádech dolů.',m:'Úklon nebo záklon trupu.',
+ a:pz(S,{E:[106,62],W:[108,44],e:[99,64],w:[98,86]}),z:pz(S,{E:[103,20],W:[104,-2],e:[99,64],w:[98,86]})},
+kbrow:{n:'Přítah kettlebellu v předklonu',eq:'kb',p:'kb',u:1,f:'Záda, zadní ramena, biceps',s:['Předkloň se z kyčlí, volnou rukou se opři o stehno.','Kettlebell visí pod ramenem.','Přitáhni ho loktem k boku, lopatku zasuň „do kapsy“.','Pomalu spusť. Polovinu času na každé straně.'],b:'Výdech při přitažení, nádech dolů.',m:'Rotace trupu a kulatá záda.',
+ a:[138,70,126,74,126,96,126,118,118,84,108,100,84,88,104,114,100,148,102,115,98,148],z:[138,70,126,74,112,66,120,90,118,84,108,100,84,88,104,114,100,148,102,115,98,148]}
+};
+
+const PAT={
+push:[['declinepush','','3'],['pushup','','12'],['kneepush','','0']],
+push2:[['diamondpush','','3'],['pikepush','','12'],['inclinepush','','0']],
+squat:[['thruster','kb','3'],['gobletsquat','kb','012'],['bulgarian','','3'],['squatjump','','2'],['squat','','01']],
+hinge:[['kbswing','kb','123'],['glutebridge','','0123']],
+pull:[['pullup','bar','23'],['negpull','bar','1'],['scappull','bar','0'],['bandrow','band','0123'],['kbrow','kb','0123'],['superman','','0123']],
+pull2:[['bandpullapart','band','0123'],['deadhang','bar','0123'],['kbrow','kb','0123'],['swim','','0123'],['superman','','0123']],
+press:[['kbpress','kb','123'],['bandpress','band','0123'],['pikepush','','123'],['inclinepush','','0']],
+lunge:[['lunge','','0123']],
+dips:[['chairdips','','0123']],
+core:[['legraise','bar','3'],['kneeraise','bar','12'],['hollow','','3'],['plank','','0123']],
+core2:[['hollow','','3'],['deadbug','','0123']],
+cardio:[['burpee','','23'],['mountain','','12'],['jacks','','0']]
+};
+const TY={
+A:{n:'Tlak a nohy',s:'Tlak',f:'Hrudník, ramena, triceps a stehna',w:['jacks','armcircle','inchworm'],m:[['push','squat','press','core','dips'],['push','lunge','dips','core2','push2']]},
+B:{n:'Tah a střed těla',s:'Tah',f:'Záda, držení těla, hýždě a core',w:['armcircle','inchworm','glutebridge'],m:[['pull','hinge','pull2','core2','lunge'],['pull','lunge','hinge','core','pull2']]},
+C:{n:'Celé tělo a kondice',s:'Kondice',f:'Srdce, plíce a síla celého těla',w:['jacks','inchworm','armcircle'],m:[['squat','push','pull','cardio','core'],['lunge','push2','hinge','cardio','core2']]},
+D:{n:'Mobilita a regenerace',s:'Mobilita',f:'Kyčle, záda a dech. Lehčí den, kvalita pohybu před tempem',w:['armcircle','inchworm','calfraise'],m:[['hipstretch','fold','deadbug','glutebridge'],['hipstretch','swim','deadbug','fold']]},
+T:{n:'Test síly',s:'Test',f:'Počítej opakování v každém kole a porovnej s minulým testem',w:['jacks','armcircle','inchworm'],m:[['push','squat','pull','core']]},
+F:{n:'Finále měsíce',s:'Finále',f:'Poslední den měsíce naplno. Zítra začíná další fáze',w:['jacks','inchworm','armcircle'],m:[['cardio','push','squat','pull','core']]}
+};
+const MON=[
+{n:'Základ',g:'Naučit se techniku a vytvořit ranní návyk',ex:4},
+{n:'Síla',g:'Pomalé tempo dolů, víc času pod napětím',ex:4,tempo:1},
+{n:'Objem',g:'Pět cviků v kole, víc práce za stejný čas',ex:5},
+{n:'Výbušnost',g:'Rychlé a silné zdvihy, kontrolovaný návrat',ex:4,expl:1},
+{n:'Hustota',g:'Pět cviků a kratší pauzy',ex:5},
+{n:'Vrchol',g:'Nejtěžší varianty a závěrečný test půlroku',ex:4,tempo:1}
+];
+const DAYS=180;
+const EQN={'':'Vlastní váha',bar:'Hrazda',band:'Guma',kb:'Kettlebell'};
+const LV=[['Začátečník','Pár let bez pravidelného cvičení'],['Mírně pokročilý','Zvládneš zhruba 15 kliků a 20 dřepů'],['Pokročilý','Cvičíš pravidelně, 25+ kliků v kuse']];
+const LVN=['Začátečník','Mírně pokročilý','Pokročilý','Elitní'];
+
+const FOOD=[
+{n:'Vaječná míchanice se šunkou',p:38,m:7,k:480,i:['4 vejce','60 g šunky od kosti','1 krajíc žitného chleba','pažitka nebo jarní cibulka'],s:'Rozšlehej vejce, na kapce másla je na mírném ohni míchej s nakrájenou šunkou, dokud jsou ještě krémová. Podávej s chlebem.'},
+{n:'Skyr s vločkami a ovocem',p:37,m:2,k:360,i:['300 g skyru nebo bílkovinného jogurtu','30 g ovesných vloček','hrst borůvek nebo mraženého ovoce','lžička medu'],s:'Všechno smíchej v misce. Mražené ovoce stačí večer vytáhnout do lednice.'},
+{n:'Cottage talíř s vejci',p:38,m:3,k:430,i:['200 g cottage sýra','2 vejce natvrdo (uvařená dopředu)','rajče, okurka','1 krajíc chleba'],s:'Vejce vař na tři dny dopředu, ráno už jen nakrájíš zeleninu a máš hotovo.'},
+{n:'Tuňákový toast s vejcem',p:38,m:5,k:430,i:['1 konzerva tuňáka ve vlastní šťávě','2 toasty nebo krajíce chleba','1 vejce natvrdo','lžíce bílého jogurtu, hořčice'],s:'Sceď tuňáka, smíchej s jogurtem, hořčicí a nakrájeným vejcem. Namaž na opečený chléb.'},
+{n:'Tvarohové lívance',p:45,m:12,k:560,i:['250 g polotučného tvarohu','2 vejce','40 g jemných ovesných vloček','špetka prášku do pečiva a skořice'],s:'Vidličkou smíchej na hustší těsto. Na rozpálené pánvi s kapkou oleje peč malé lívance z obou stran asi 2 minuty.'},
+{n:'Chléb s tvarohovou pomazánkou a vejci',p:36,m:5,k:470,i:['150 g tvarohu','pažitka, sůl, pepř','2 krajíce chleba','2 vejce natvrdo'],s:'Tvaroh rozmíchej s pažitkou a solí, namaž a oblož plátky vajec.'},
+{n:'Vaječné muffiny na tři dny',p:35,m:25,k:400,i:['9 vajec','150 g šunky','80 g strouhaného sýra','zelenina: paprika, špenát, cibulka'],s:'Rozšlehej vejce, přidej ostatní, rozlij do 12 košíčků a peč 18–20 minut na 180 °C. Porce jsou 4 muffiny. Ráno minuta v mikrovlnce.'},
+{n:'Tvarohová miska s banánem',p:33,m:3,k:450,i:['250 g polotučného tvarohu','1 banán','hrst vlašských ořechů','skořice, lžička medu'],s:'Tvaroh rozmíchej s trochou mléka do krémova, navrch banán a ořechy.'},
+{n:'Omeleta se sýrem a špenátem',p:32,m:8,k:470,i:['3 vejce','40 g eidamu','hrst špenátu (i mraženého)','1 krajíc chleba'],s:'Na pánvi krátce povař špenát, zalij rozšlehanými vejci, posyp sýrem, přelož a dej pod pokličku na minutu.'},
+{n:'Shake na cestu',p:32,m:2,k:520,i:['300 ml mléka','150 g tvarohu nebo skyru','1 banán','lžíce arašídového másla'],s:'Všechno rozmixuj. Když nestíháš snídat doma, vypij ho cestou. S odměrkou proteinu přidáš dalších zhruba 20 g bílkovin.'},
+{n:'Proteinová ovesná kaše',p:30,m:6,k:530,i:['50 g ovesných vloček','250 ml mléka','100 g tvarohu','lžíce arašídového másla'],s:'Vločky uvař v mléce, stáhni z plotny a vmíchej tvaroh a arašídové máslo.'}
+];
+
+const SUP=[
+{n:'Vitamín D3',t:3,d:'1 000–2 000 IU denně, hlavně říjen až duben',w:'Ráno k jídlu, které obsahuje tuk',why:'V zimě má nedostatek „déčka“ velká část lidí ve střední Evropě a nedostatek souvisí s nižším testosteronem. Pokud hladinu máš v pořádku, testosteron samotný doplněk nezvýší.',c:'Nad 4 000 IU dlouhodobě jen po krevním testu.'},
+{n:'Hořčík',t:3,d:'200–400 mg (bisglycinát nebo citrát)',w:'Večer',why:'Lepší spánek a regenerace. Spánek je jeden z nejsilnějších přirozených faktorů testosteronu.',c:'Oxid hořečnatý se vstřebává špatně a může dráždit střeva.'},
+{n:'Kreatin monohydrát',t:3,d:'3–5 g denně',w:'Kdykoli, každý den',why:'Testosteron přímo nezvyšuje, ale je to nejlépe prozkoumaný doplněk pro sílu a svaly. S tréninkem dává smysl.',c:'Pij dost vody. Při onemocnění ledvin nejdřív lékař.'},
+{n:'Zinek',t:2,d:'10–15 mg denně',w:'K večeři',why:'Nedostatek zinku testosteron snižuje, nad normální hladinu ho ale nezvedne. Hodí se, když jíš málo masa, vajec a semínek.',c:'Dlouhodobě ne víc než 25 mg denně. Snižuje vstřebávání některých antibiotik, drž odstup 2–3 hodiny.'},
+{n:'Ashwagandha (KSM-66)',t:2,d:'300 mg 2× denně',w:'8 týdnů užívání, pak pauza',why:'V menších studiích mírně zvýšila testosteron a snížila stres. Většina studií je ale na mladších mužích.',c:'Ne při nemocech štítné žlázy, autoimunitě a se sedativy. Vzácně byla hlášena poškození jater. V některých zemích EU je prodej omezený.'},
+{n:'Omega-3 (EPA + DHA)',t:2,d:'1–2 g EPA+DHA denně, nebo ryba 2× týdně',w:'K jídlu',why:'Srdce, cévy a záněty. Vliv na testosteron je slabý, pro muže po čtyřicítce je to ale užitečný základ.',c:'Opatrně s léky na ředění krve.'},
+{n:'Pískavice řecké seno',t:1,d:'500–600 mg standardizovaného extraktu',w:'Ráno',why:'Několik studií ukázalo mírné zvýšení testosteronu a libida. Kvalita důkazů je zatím omezená.',c:'Snižuje cukr v krvi, pozor u léků na cukrovku.'},
+{n:'Tongkat ali',t:1,d:'200–400 mg standardizovaného extraktu',w:'Ráno',why:'Souhrnná analýza několika malých studií našla pozitivní efekt, výsledky se ale hodně liší.',c:'Kvalita výrobků kolísá. Kupuj jen s certifikátem čistoty.'}
+];
+const FREE=[['Spánek 7–8 hodin','Jedna noc s pěti hodinami spánku viditelně sníží testosteron. Je to nejlevnější „booster“.'],['Silový trénink','Přesně to, co děláš každé ráno v této aplikaci.'],['Méně břišního tuku','Tuk na břiše přeměňuje testosteron na estrogen. Každý centimetr pasu se počítá.'],['Ranní denní světlo','10 minut venku hned ráno srovná vnitřní hodiny a zlepší spánek.'],['Alkohol jen výjimečně','Pravidelné večerní pivo nebo víno spánek i hormony zhoršuje.'],['Bílkoviny a zdravé tuky','Vejce, ryby a ořechy. Proto jsou snídaně tady postavené na bílkovinách.']];
+const NO=[['Tribulus terrestris','Studie zvýšení testosteronu nepotvrdily.'],['„Testo boostery“ s 15 složkami','Většinou malé dávky všeho a vysoká cena. Platíš za etiketu.'],['D-asparagová kyselina (DAA)','Krátkodobé výkyvy, žádný trvalý efekt.'],['DHEA a „prohormony“ bez lékaře','Zasahují do hormonů, nepatří do samoléčby.']];
+
+/* ---------- stav ---------- */
+let st,first=false;
+try{st=JSON.parse(localStorage.getItem('oxd1'))}catch(e){st=null}
+if(!st){first=true;st={}}
+st=Object.assign({lvl:'0',mode:'none',eq:{bar:false,band:false,kb:false},done:{}},st);
+const save=()=>{try{localStorage.setItem('oxd1',JSON.stringify(st))}catch(e){}};
+const has=r=>!r||(st.mode=='eq'&&st.eq[r]);
+const pick=(p,used,lv)=>{const L=PAT[p];if(!L)return p;lv=String(lv);
+  for(const[id,r,l]of L)if(has(r)&&l.includes(lv)&&!used.has(id))return id;
+  for(const[id,r,l]of L)if(has(r)&&l.includes(lv))return id;return L[L.length-1][0]};
+const typeOf=g=>{const dm=(g-1)%30+1;return dm==29?'T':dm==30?'F':'ABCABCD'[(dm-1)%7]};
+function plan(g){const m=Math.floor((g-1)/30),dm=(g-1)%30+1,k=typeOf(g),T=TY[k],w=Math.floor((dm-1)/7),M=MON[m];
+  const lv=Math.min(3,+st.lvl+Math.floor(m/2)),ex=k=='D'||k=='T'?4:M.ex,warm=ex==5?T.w.slice(0,2):T.w;
+  const v=T.m[(w+m)%T.m.length],used=new Set();
+  const main=v.slice(0,ex).map(p=>{const id=pick(p,used,lv);used.add(id);return id});
+  let work=[30,35,40,45][lv]+5*Math.min(w,2),rest=Math.max(10,[20,15,10,10][lv]-(m>=4?5:0));if(k=='D'){work=40;rest=10}
+  work=Math.min(work,Math.floor((Math.floor((900-warm.length*40-60+rest)/(3*ex))-rest)/5)*5);
+  const tot=warm.length*40+3*main.length*(work+rest)-rest+60;
+  return{g,m,dm,M,k,T,w,lv,warm,main,work,rest,sh:m==0?[30,60,90,120,120][w]:Math.min(180,120+15*m),tot}}
+const nextDay=()=>{for(let d=1;d<=DAYS;d++)if(!st.done[d])return d;return DAYS};
+let sel=nextDay(),tab='today',lib='all',vm=Math.floor((sel-1)/30);
+
+/* ---------- postavička ---------- */
+const kbS='<g data-k="kb"><path class="kbh" d="M-4,0 Q0,-7 4,0"/><circle class="kb" cx="0" cy="6" r="7"/></g>';
+function fig(id){const e=EX[id];let pr='';
+  if(e.p=='bar')pr='<line class="pr" x1="48" y1="0" x2="152" y2="0"/>';
+  if(e.p=='box')pr=`<rect class="box" x="${e.bx[0]}" y="${e.bx[1]}" width="${e.bx[2]}" height="${e.bx[3]}" rx="3"/>`;
+  if(e.p=='wall')pr='<line class="pr" x1="66" y1="-10" x2="66" y2="150"/>';
+  if(e.p=='band')pr='<line class="pr" x1="186" y1="56" x2="186" y2="150"/>';
+  const bk=e.fr?'':' bk';
+  return `<svg class="fig" viewBox="0 -18 200 172" data-x="${id}" aria-hidden="true"><line class="gd" x1="6" y1="151" x2="194" y2="151"/>${pr}<polyline data-k="a2" class="${bk}"/><polyline data-k="l2" class="${bk}"/><polyline data-k="t" class="tr"/><polyline data-k="l1"/><polyline data-k="a1"/><circle class="hd" data-k="h" r="9"/>${/band/.test(e.p||'')?'<line class="bd" data-k="bd"/>':''}${e.p=='kb'?kbS:''}</svg>`}
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function anim(ts){for(const s of document.querySelectorAll('svg.fig')){const e=EX[s.dataset.x];if(!e)continue;
+  const k=s._k||(s._k=Object.fromEntries([...s.querySelectorAll('[data-k]')].map(n=>[n.dataset.k,n])));
+  const ph=RM?1:(1-Math.cos(ts/((e.sp||2.4)*1000)*2*Math.PI))/2;
+  const P=e.a.map((v,i)=>v+(e.z[i]-v)*ph);const q=i=>P[2*i].toFixed(1)+','+P[2*i+1].toFixed(1);
+  k.h.setAttribute('cx',P[0]);k.h.setAttribute('cy',P[1]);
+  k.t.setAttribute('points',q(1)+' '+q(6));
+  k.a1.setAttribute('points',q(1)+' '+q(2)+' '+q(3));k.a2.setAttribute('points',q(1)+' '+q(4)+' '+q(5));
+  k.l1.setAttribute('points',q(6)+' '+q(7)+' '+q(8));k.l2.setAttribute('points',q(6)+' '+q(9)+' '+q(10));
+  if(k.bd){const t=e.p=='band'?[186,66]:e.p=='bandH'?[P[10],P[11]]:[P[16],P[17]];k.bd.setAttribute('x1',P[6]);k.bd.setAttribute('y1',P[7]);k.bd.setAttribute('x2',t[0]);k.bd.setAttribute('y2',t[1])}
+  if(k.kb){const x=e.p=='kb'&&s.dataset.x=='kbrow'||s.dataset.x=='kbswing'?P[6]:P[6];k.kb.setAttribute('transform',`translate(${x},${P[7]+4})`)}}
+  requestAnimationFrame(anim)}
+requestAnimationFrame(anim);
+
+/* ---------- pohledy ---------- */
+const V=document.getElementById('view');
+const mm=s=>Math.round(s/60);
+const exRow=(id,t,sub)=>`<button class="row" data-ex="${id}">${fig(id)}<div><b>${EX[id].n}</b><span>${sub||EX[id].f}</span></div><span class="t">${t}</span></button>`;
+function today(){const p=plan(sel),done=st.done[sel],cnt=Object.keys(st.done).filter(k=>k<=DAYS).length;
+  const eqTxt=st.mode=='eq'?Object.keys(st.eq).filter(k=>st.eq[k]).map(k=>EQN[k]).join(', ')||'Vlastní váha':'Bez vybavení';
+  let h=`<section class="hero"><div class="dn">MĚSÍC ${p.m+1} · ${p.M.n.toUpperCase()}<small> · den ${sel} / ${DAYS}</small></div><h1>${p.T.n}</h1><p>${p.T.f}</p>${fig(p.main[0])}
+  <div class="pills"><span class="pill"><b>${mm(p.tot)} min</b> čistý čas</span><span class="pill">${p.main.length} cviky × 3 kola</span><span class="pill">${p.work} s práce / ${p.rest} s pauza</span><span class="pill">sprcha ${p.sh} s</span><span class="pill">Náročnost: ${LVN[p.lv]}</span><span class="pill">${eqTxt}</span>${p.M.tempo?'<span class="pill">Tempo 3 s dolů</span>':''}${p.M.expl?'<span class="pill">Výbušně nahoru</span>':''}${done?'<span class="pill done-badge">Splněno</span>':''}</div>
+  <div style="margin-top:16px"><button class="go" data-act="start">${done?'Odcvičit znovu':'Začít trénink'}</button></div></section>`;
+  h+=`<p class="lbl">Rozcvička · ${Math.round(p.warm.length*40/6)/10} min</p><div class="blk">${p.warm.map(id=>exRow(id,'40 s')).join('')}</div>`;
+  h+=`<p class="lbl">Hlavní část · 3 kola${p.k=='D'?' · pomalu a do hloubky':''}</p><div class="blk">${p.main.map(id=>exRow(id,p.work+' s',EX[id].u?'Polovinu času na každou stranu':EX[id].f)).join('')}</div>`;
+  h+=`<p class="lbl">Zklidnění a sprcha</p><div class="blk">${exRow('breath','60 s')}<div class="row shw" style="cursor:default"><div class="ic">${dropI}</div><div><b>Studená sprcha</b><span>${p.m?'Měsíc '+(p.m+1):'Týden '+Math.min(p.w+1,5)}: ${p.sh} s studené vody</span></div><span class="t">${p.sh} s</span></div></div>`;
+  const mc=i=>{let c=0;for(let d=i*30+1;d<=i*30+30;d++)if(st.done[d])c++;return c};
+  h+=`<p class="lbl">Půlroční program · ${cnt}/${DAYS} dní</p><div class="prog"><div class="bar"><i style="width:${cnt/DAYS*100}%"></i></div>${Math.round(cnt/DAYS*100)} %</div>
+  <div class="phs">${MON.map((M,i)=>{const c=mc(i),cur=i==p.m;return`<button class="ph2" data-vm="${i}" aria-pressed="${i==vm}"><span class="no2">${i+1}</span><span class="tx"><b>${M.n}${cur?' <em>teď</em>':''}</b><span>${M.g}</span><span class="mb"><i style="width:${c/30*100}%"></i></span></span><span class="cn">${c==30?'Hotovo':c+'/30'}</span></button>`}).join('')}</div>
+  <p class="lbl">Měsíc ${vm+1}: ${MON[vm].n}</p><div class="cal">${Array.from({length:30},(_,i)=>{const d=vm*30+i+1,t=TY[typeOf(d)];return`<button data-day="${d}" class="${st.done[d]?'ok':''}" aria-pressed="${d==sel}" aria-label="Den ${d}, ${t.n}">${i+1}<small>${t.s}</small></button>`}).join('')}</div>
+  <p class="note">Každý měsíc má vlastní cíl. Uvnitř měsíce přibývá týdně 5 s práce, každé dva měsíce se zvedne náročnost cviků a sprcha se prodlužuje až na 3 minuty. Den 29 je test, den 30 finále.</p>`;
+  V.innerHTML=h}
+function library(){const f=lib;const ids=Object.keys(EX).filter(id=>f=='all'||(EX[id].eq||'')==(f=='bw'?'':f));
+  V.innerHTML=`<div class="pg"><h1>Cviky</h1><p class="intro">${Object.keys(EX).length} cviků s ukázkou, provedením a dýcháním. Klepni na cvik pro detail.</p></div>
+  <div class="chips" style="margin-top:14px">${[['all','Vše'],['bw','Vlastní váha'],['bar','Hrazda'],['band','Gumy'],['kb','Kettlebell']].map(([k,n])=>`<button class="chip" data-lib="${k}" aria-pressed="${k==f}">${n}</button>`).join('')}</div>
+  <div class="grid">${ids.map(id=>`<button class="card" data-ex="${id}">${fig(id)}<span class="tag">${EQN[EX[id].eq||'']}</span><b>${EX[id].n}</b><span>${EX[id].f}</span></button>`).join('')}</div>`}
+function food(){V.innerHTML=`<div class="pg"><h1>Snídaně</h1><p class="intro">Rychlé snídaně z věcí, které bývají doma. Seřazené podle bílkovin. Cíl je 30–40 g bílkovin hned ráno.</p></div>
+  <div style="margin-top:14px">${FOOD.slice().sort((a,b)=>b.p-a.p).map(f=>`<details class="food"><summary><div class="pr">${f.p} g<small>bílkovin</small></div><div><h3>${f.n}</h3><div class="sub">${f.m} min · cca ${f.k} kcal</div></div></summary><div class="bd"><ul>${f.i.map(x=>`<li>${x}</li>`).join('')}</ul><p>${f.s}</p></div></details>`).join('')}</div>
+  <p class="note">Hodnoty bílkovin a kalorií jsou orientační, počítané z běžných potravin z obchodu.</p>`}
+function supp(){const ev=t=>`<span class="ev" aria-label="Síla důkazů ${t} ze 3">${[1,2,3].map(i=>`<i class="${i<=t?'on':''}"></i>`).join('')}</span>`;
+  V.innerHTML=`<div class="pg"><h1>Testosteron přirozeně</h1><p class="intro">Žádná kapsle nenahradí spánek a trénink. Nejdřív základ, který je zdarma, potom doplňky, které mají smysl.</p></div>
+  <p class="lbl">Základ zdarma (největší efekt)</p><div class="free">${FREE.map((f,i)=>`<div><b>${i+1}</b><span><strong>${f[0]}.</strong> ${f[1]}</span></div>`).join('')}</div>
+  <p class="lbl">Doplňky · modré pruhy = síla důkazů</p>${SUP.map(s=>`<article class="sup"><h3>${s.n}${ev(s.t)}</h3><p style="margin:6px 0 0;color:#c9ccd4">${s.why}</p><dl><dt>Dávka</dt><dd>${s.d}</dd><dt>Kdy</dt><dd>${s.w}</dd><dt>Pozor</dt><dd class="warn">${s.c}</dd></dl></article>`).join('')}
+  <p class="lbl">Nevyplatí se</p>${NO.map(n=>`<div class="no"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}
+  <div class="doc"><b>Kdy k lékaři:</b> dlouhodobá únava, nízké libido, chybějící ranní erekce nebo výkyvy nálad. Požádej o ranní krevní odběr (7–10 h): celkový testosteron, SHBG a vitamín D. Pokud bereš léky, probereš s lékařem i doplňky.</div>
+  <p class="note">Informace jsou obecné a nejsou lékařskou radou.</p>`}
+const dropI='<svg width="26" height="26" viewBox="0 0 24 24" fill="#9fd2ff"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z"/></svg>';
+const TABS=[['today','Trénink','<path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/>'],['lib','Cviky','<circle cx="12" cy="5" r="2"/><path d="M12 7v7M8 22l4-8 4 8M7 10l5 2 5-2"/>'],['food','Snídaně','<path d="M4 11h16a8 8 0 0 1-16 0zM8 4c0 2 2 2 2 4M13 4c0 2 2 2 2 4"/>'],['supp','Suplementy','<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.5 8.6l4 5.8"/>']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(([k,n,i])=>`<button data-tab="${k}" ${k==tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${i}</svg>${n}</button>`).join('')}
+function render(){nav();({today,lib:library,food,supp})[tab]();}
+
+/* ---------- listy ---------- */
+const SH=document.getElementById('sheet'),SI=document.getElementById('sheetIn');
+const openSheet=h=>{SI.innerHTML='<button class="x" data-act="close" aria-label="Zavřít">✕</button>'+h;SH.hidden=false;SI.scrollTop=0};
+const closeSheet=()=>{SH.hidden=true;SI.innerHTML=''};
+function detail(id){const e=EX[id];openSheet(`<span class="tag">${EQN[e.eq||'']}</span><h2>${e.n}</h2><p style="margin:0;color:var(--mute)">${e.f}</p>${fig(id)}
+  <div class="box2"><b>Provedení</b><ol>${e.s.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+  <div class="box2"><b>Dýchání</b>${e.b}</div><div class="box2"><b>Na co si dát pozor</b>${e.m}</div>${e.u?'<div class="box2"><b>Strany</b>Polovinu času cvič na jednu stranu, polovinu na druhou.</div>':''}`)}
+function settings(){const ob=first;openSheet(`${ob?'<h2>Vítej v One-X-Day</h2><p style="color:var(--mute);margin:0 0 6px">Půl roku, 180 rán, 15 minut a pak studená sprcha. Zvol si výchozí úroveň, náročnost se bude zvyšovat sama. Změníš ji kdykoli přes ozubené kolečko.</p>':'<h2>Nastavení plánu</h2>'}
+  <p class="lbl">Tvoje úroveň</p>${LV.map((l,i)=>`<button class="opt" data-lvl="${i}" aria-pressed="${st.lvl==i}"><b>${l[0]}</b><span>${l[1]}</span></button>`).join('')}
+  <p class="lbl">Cvičení</p><div class="two"><button class="opt" data-mode="none" aria-pressed="${st.mode=='none'}"><b>Bez vybavení</b><span>Jen vlastní váha</span></button><button class="opt" data-mode="eq" aria-pressed="${st.mode=='eq'}"><b>S vybavením</b><span>Vyber, co máš</span></button></div>
+  ${st.mode=='eq'?`<div class="eqs">${[['bar','Hrazda'],['band','Odporové gumy'],['kb','Kettlebell']].map(([k,n])=>`<button class="opt" data-eq="${k}" aria-pressed="${st.eq[k]}">${n}</button>`).join('')}</div><p class="note">Pomůcky se zapojí tam, kde dávají smysl. Zbytek zůstává s vlastní vahou.</p>`:''}
+  <div style="margin-top:18px"><button class="go" data-act="close">${ob?'Začít':'Hotovo'}</button></div>
+  ${ob?'':`<p style="text-align:center;margin:10px 0 0"><button class="link" data-act="reset">${resetArm?'Opravdu smazat postup? Klepni znovu':'Vynulovat měsíční postup'}</button></p>`}`)}
+let resetArm=false;
+
+/* ---------- přehrávač ---------- */
+const PL=document.getElementById('pl'),PI=document.getElementById('plIn');
+let P=null,ac=null,wl=null;
+function beep(f,d){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.18;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function start(d){const p=plan(d),q=[];p.warm.forEach(id=>q.push({id,t:40,k:'warm'}));
+  for(let r=1;r<=3;r++)p.main.forEach((id,i)=>{q.push({id,t:p.work,k:'work',r});const last=r==3&&i==p.main.length-1;if(!last)q.push({id:p.main[(i+1)%p.main.length],t:p.rest,k:'rest'})});
+  q.push({id:'breath',t:60,k:'cool'});q.push({id:null,t:p.sh,k:'shower'});
+  P={d,q,i:0,run:false,left:0,end:0,rem:0,lvl:p.lv,pl:p};
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{})}catch(e){}
+  PL.hidden=false;document.body.style.overflow='hidden';go(0)}
+function go(i){P.i=i;const s=P.q[i];P.left=s.t;P.rem=s.t*1000;P.run=s.k!='shower';P.end=performance.now()+s.t*1000;draw()}
+const KL={warm:'Rozcvička',work:'',rest:'Pauza',cool:'Zklidnění',shower:'Studená sprcha'};
+function draw(){const s=P.q[P.i],tot=P.q.reduce((a,b)=>a+b.t,0),el=P.q.slice(0,P.i).reduce((a,b)=>a+b.t,0)+(s.t-P.left);
+  const head=`<div class="ph"><button data-act="quit" aria-label="Ukončit trénink">✕</button><div class="bar"><i style="width:${el/tot*100}%"></i></div><span style="font-size:13px;color:var(--mute)">${P.i+1}/${P.q.length}</span></div>`;
+  let body;
+  if(s.k=='shower'){body=`<div class="stage"><div class="cold"><div class="k" style="color:#9fd2ff;font-family:'Exo 2'">Poslední krok</div><h2>Studená sprcha</h2><ol><li>Začni normální teplou sprchou a v klidu se umyj.</li><li>Přepni na studenou: nejdřív nohy a ruce, potom hrudník a záda, nakonec hlava.</li><li>Dýchej pomalu nosem a výdech prodluž. Nezadržuj dech a nehyperventiluj.</li><li>Pak se pořádně otři a obleč. Nezahřívej se hned horkou vodou.</li></ol>
+    <div class="clock" id="clk">${P.left}</div><p class="note" style="margin:0">Máš nemoc srdce nebo vysoký tlak? Nejdřív se poraď s lékařem a začni vlažnou vodou.</p></div></div>
+    <div class="ctl"><button data-act="prev">Zpět</button><button class="main" data-act="pause">${P.run?'Pauza':P.left==s.t?'Spustit studenou':'Pokračovat'}</button><button data-act="next">Hotovo</button></div>`}
+  else{const e=EX[s.id],rest=s.k=='rest';const tip=rest?`<b>Další:</b> ${e.n}${e.u?' · střídej strany':''}`:`<b>${e.s[e.s.length>3?2:1]}</b><br>${e.b}${s.k=='work'&&!/hang|plank|wallsit|hollow/.test(s.id)?(P.pl.M.tempo?'<br>Tempo: 3 s dolů, krátká pauza, nahoru.':P.pl.M.expl?'<br>Nahoru výbušně, dolů pod kontrolou.':P.lvl>=2?'<br>Pohyb dolů pomalu, 3 s.':''):''}${e.u?'<br>Polovinu času na každou stranu.':''}`;
+    body=`<div class="stage ${rest?'rest':''}"><div class="k">${s.k=='work'?'Kolo '+s.r+' / 3':KL[s.k]}</div><h2>${rest?'Vydýchej se':e.n}</h2>${fig(s.id)}<div class="clock" id="clk">${P.left}</div><p class="cue">${tip}</p>${rest?'':`<p style="margin:6px 0 0"><button class="link" data-ex="${s.id}">Jak na to</button></p>`}</div>
+    <div class="ctl"><button data-act="prev">Zpět</button><button class="main" data-act="pause">${P.run?'Pauza':'Pokračovat'}</button><button data-act="next">Další</button></div>`}
+  PI.innerHTML=head+body}
+function finish(){st.done[P.d]=new Date().toLocaleDateString('cs-CZ');save();P.run=false;const n=Object.keys(st.done).filter(k=>k<=DAYS).length;
+  PI.innerHTML=`<div class="stage fin"><div class="big">DEN ${P.d}</div><h2>Hotovo. Den začíná vítězstvím.</h2><p class="cue">Splněno ${n} ze ${DAYS} dní půlročního programu. Teď bílkovinná snídaně a jdeš na to.</p><div style="margin-top:20px"><button class="go" data-act="quit">Zavřít</button></div><p><button class="link" data-act="tofood">Vybrat snídani</button></p></div>`;
+  beep(660,.12);setTimeout(()=>beep(990,.3),160);sel=nextDay()}
+function quit(){P=null;PL.hidden=true;PI.innerHTML='';document.body.style.overflow='';try{wl&&wl.release()}catch(e){}render()}
+setInterval(()=>{if(!P||!P.run)return;const l=Math.max(0,Math.ceil((P.end-performance.now())/1000));if(l!==P.left){P.left=l;const c=document.getElementById('clk');if(c)c.textContent=l;
+  const b=PI.querySelector('.ph .bar i');if(b){const tot=P.q.reduce((a,x)=>a+x.t,0),el=P.q.slice(0,P.i).reduce((a,x)=>a+x.t,0)+(P.q[P.i].t-l);b.style.width=el/tot*100+'%'}
+  if(l<=3&&l>0)beep(660,.08);if(l==0){beep(990,.3);P.i<P.q.length-1?go(P.i+1):finish()}}},200);
+
+/* ---------- události ---------- */
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-ex]');if(!t)return;const d=t.dataset;
+  if(d.tab){tab=d.tab;render();scrollTo(0,0);return}
+  if(d.ex){detail(d.ex);if(P&&P.run){P.rem=P.end-performance.now();P.run=false;P.paused=1;draw()}return}
+  if(d.vm){vm=+d.vm;render();return}
+  if(d.day){sel=+d.day;vm=Math.floor((sel-1)/30);render();scrollTo({top:0,behavior:RM?'auto':'smooth'});return}
+  if(d.lib){lib=d.lib;render();return}
+  if(d.lvl!=null){st.lvl=d.lvl;save();settings();render();return}
+  if(d.mode){st.mode=d.mode;if(d.mode=='eq'&&!Object.values(st.eq).some(Boolean))st.eq={bar:true,band:true,kb:true};save();settings();render();return}
+  if(d.eq){st.eq[d.eq]=!st.eq[d.eq];save();settings();render();return}
+  const a=d.act;if(!a)return;
+  if(a=='settings'){resetArm=false;settings()}
+  else if(a=='close'){if(first){first=false;save()}closeSheet()}
+  else if(a=='reset'){if(resetArm){st.done={};save();sel=1;resetArm=false;closeSheet();render()}else{resetArm=true;settings()}}
+  else if(a=='start')start(sel);
+  else if(a=='quit')quit();
+  else if(a=='tofood'){quit();tab='food';render()}
+  else if(P&&a=='pause'){if(P.run){P.rem=P.end-performance.now();P.run=false}else{P.end=performance.now()+P.rem;P.run=true;try{ac&&ac.resume()}catch(e){}}draw()}
+  else if(P&&a=='next'){P.i<P.q.length-1?go(P.i+1):finish()}
+  else if(P&&a=='prev'){go(Math.max(0,P.i-1))}
+});
+SH.addEventListener('click',e=>{if(e.target===SH){if(first){first=false;save()}closeSheet()}});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!SH.hidden){if(first){first=false;save()}closeSheet()}});
+
+const boot=d=>{if(d&&d.tab)tab=d.tab;render();if(first)settings()};
+const H=window.claude&&window.claude.hot;
+if(H&&H.snapshot)H.snapshot(()=>({tab}));
+H&&H.ready?H.ready(boot):boot((H&&H.data)||{});
+}
+</script>
+<script>
+{let dp=null;const b=document.getElementById('inst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;b.hidden=true});
+addEventListener('appinstalled',()=>{b.hidden=true});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
