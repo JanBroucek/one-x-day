@@ -108,9 +108,11 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline
 .nav svg{width:24px;height:24px}
 </style>
 <nav class="nav" aria-label="Hlavní menu"><div id="nav"></div></nav>
+<button id="dh" class="dh" data-act="drw" aria-label="Vysunout výběr mise"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>MISE</span></button>
+<div id="drw" class="drw" aria-hidden="true"><div class="dbk" data-act="drwx"></div><aside class="dp" id="dp" role="dialog" aria-label="Výběr mise"></aside></div>
 
 <style>
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{flex:none;min-height:38px;border-radius:999px;font-size:14px}
 .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
@@ -414,6 +416,55 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
 .wl>span>span{font-size:12px;color:var(--mute)}
 .warn2{color:#ffc2a8;font-size:14px}
 .fin .wf{max-width:440px;margin:0 auto}
+.dh{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:12;width:26px;min-height:96px;padding:8px 0;border-radius:14px 0 0 14px;border:0;background:var(--grad);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:-4px 0 18px rgba(36,145,255,.35)}
+.dh span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Saira Stencil One","Exo 2",sans-serif;font-size:12px;letter-spacing:.12em}
+.drw{position:fixed;inset:0;z-index:35;pointer-events:none}
+.drw.on{pointer-events:auto}
+.dbk{position:absolute;inset:0;background:rgba(0,0,0,.62);opacity:0;transition:opacity .25s}
+.drw.on .dbk{opacity:1}
+.dp{position:absolute;top:0;right:0;bottom:0;width:min(90vw,420px);background:radial-gradient(ellipse 120% 40% at 100% 0%,rgba(36,145,255,.14),transparent 70%),var(--bg);border-left:2px solid var(--blue);transform:translateX(102%);transition:transform .3s ease;overflow-y:auto;padding:max(14px,env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));box-shadow:-14px 0 34px rgba(0,0,0,.55)}
+.drw.on .dp{transform:none}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dtop .sten{color:var(--blue);font-size:16px}
+.dclose{display:flex;align-items:center;gap:4px;padding:0 12px 0 6px}
+.dm{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.dm.ok{border-color:rgba(36,145,255,.6)}
+.dmi{all:unset;box-sizing:border-box;cursor:pointer;flex:1;display:grid;gap:2px;min-height:44px}
+.dmi:focus-visible{outline:2px solid var(--blue)}
+.dmi b{font-weight:600}
+.dmi span{font-size:13px;color:var(--mute)}
+.dlib{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dlib .opt{margin:0;text-align:center;font-weight:600}
+.selb{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;text-align:left;border-color:var(--blue);background:rgba(36,145,255,.08);min-height:48px}
+.selb span{flex:1}
+.selb em{font-style:normal;font-size:13px;color:#9fd2ff}
+.drt{display:flex;gap:14px;align-items:center;margin-top:10px;padding:12px 14px;border-radius:16px;background:radial-gradient(ellipse at 10% 50%,rgba(242,193,78,.12),transparent 60%),var(--card);border:1px solid var(--line)}
+.drt>div{display:grid;gap:2px}
+.drt b.sten{font-size:20px}
+.drt span{font-size:13px;color:var(--mute)}
+.drt p{margin:2px 0 0;font-size:14px;color:#c9ccd4}
+.drt .star{flex:none}
+.drt.mini{margin:0 0 4px}
+.drt.fin2{justify-content:center;width:max-content;max-width:100%;margin:4px auto 8px;text-align:left}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
+.wkd{display:grid;justify-items:center;gap:2px;padding:6px 0;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.wkd.now{border-color:var(--blue)}
+.wkd.off{opacity:.25}
+.wkd em{font-style:normal;font-size:10px;color:var(--mute)}
+.trs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trs div{display:grid;justify-items:center;gap:2px;padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.trs b{font-family:"Exo 2",sans-serif;font-weight:800;font-size:22px}
+.trs span{font-size:12px;color:var(--mute)}
+.drl{display:grid;gap:4px;margin-top:8px}
+.drl span{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.drl b{color:var(--ink);font-weight:600}
+.wal{display:grid;gap:6px}
+.wal div{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.wal b{grid-column:1/-1;font-size:14px}
+.wal span{color:var(--mute)}
+.wal em{font-style:normal;color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){.dp,.dbk{transition:none}}
+@media (max-width:640px){.app{padding-right:32px}}
 .stage .wf .lbl{text-align:left}
 
 .sheet .row .fig{width:64px;height:52px;max-height:none;margin:0;background:var(--card2);border-radius:10px}
@@ -659,6 +710,8 @@ const QT=['Disciplína je dělat, co je potřeba, i když se ti nechce.','Každ�
 const RK=[['Rekrut',0],['Vojín',500],['Svobodník',1500],['Desátník',3000],['Četař',5000],['Rotný',8000],['Rotmistr',12000],['Nadrotmistr',17000],['Štábní rotmistr',23000],['Praporčík',30000],['Poručík',38000],['Nadporučík',47000],['Kapitán',56000],['Major',64000],['Plukovník',72000],['Generál',80000]];
 const RWS=['Nové tréninkové boty','Masáž nebo sauna','Vlastní kettlebell nebo hrazda','Den jen pro sebe na horách','Sportovní hodinky','Víkendový výlet s partou'];
 const RN=['I','II','III','IV','V','VI'];
+const DR={'':['Den v záloze','I záloha patří k armádě. Každá mise, kterou dnes stihneš, se počítá.'],m:['Úsvitová hlídka','Ranní ptáče roty. Den jsi otevřel vítězstvím.'],w:['Úderná akce','Hlavní úder splněn. To je jádro celého dne.'],e:['Večerní hlídka','I večerní protažení je splněný úkol. Tělo ti poděkuje spánkem.'],mw:['Denní směna','Ráno i hlavní úder. Silný den.'],me:['Od budíčku do večerky','Den otevřený i uzavřený. Skvělá disciplína.'],we:['Odpolední výsadek','Hlavní úder i večerní péče. Silný den.'],mwe:['Plné nasazení','Všechny tři mise. Vzorný voják.']};
+const TIER=['Bez hvězdy','Bronzová hvězda','Stříbrná hvězda','Zlatá hvězda'],TXP=[0,20,40,70],TCOL=['#3a3d48','#c98a4b','#d6dae2','#f2c14e'];
 
 let st,first=false;
 try{st=JSON.parse(localStorage.getItem('oxd1'))}catch(e){st=null}
@@ -706,10 +759,10 @@ function stats(){const s={cm:0,cw:0,ce:0,early:0,full:0,ice:st.ice||0,ops:[0,0,0
     if((g-1)%30+1==29&&k!='e')s.test=1}
   const ds=Object.keys(by).sort();let run=0,best=0,pass=0,prev=null,xb=0;
   for(const d of ds){if(prev){const df=dayDiff(prev,d);if(df==1)run++;else if(df==2&&pass>0){pass--;run++}else run=1}else run=1;
-    if(run%7==0)pass=Math.min(3,pass+1);best=Math.max(best,run);xb+=Math.min(50,5*(run-1));if(by[d].size==3)s.full++;prev=d}
+    if(run%7==0)pass=Math.min(3,pass+1);best=Math.max(best,run);xb+=Math.min(50,5*(run-1));prev=d}
   let cur=0;if(prev){const df=dayDiff(prev,dkey(new Date()));cur=df<=1||(df==2&&pass>0)?run:0}
   s.ph=Object.keys(st.ph||{}).filter(k=>k.endsWith('f')).length;
-  s.streak=cur;s.best=best;s.pass=pass;s.xp=100*s.cm+200*s.cw+80*s.ce+70*s.full+xb;
+  s.streak=cur;s.best=best;s.pass=pass;const dc={};for(const[k,mp]of[['m',st.done],['w',st.dw],['e',st.de]])for(const g in mp)if(+g>=1&&+g<=DAYS)dc[g]=(dc[g]||0)+1;s.d1=s.d2=s.d3=0;let tb=0;for(const g in dc){s['d'+dc[g]]++;tb+=TXP[dc[g]]}s.full=s.d3;s.xp=100*s.cm+200*s.cw+80*s.ce+tb+xb;
   let r=0;RK.forEach((x,i)=>{if(s.xp>=x[1])r=i});s.rank=r;return s}
 const BD=[
 ['first','První nástup','Dokonči první misi',s=>[s.cm+s.cw+s.ce,1],'star','hex'],
@@ -726,6 +779,7 @@ const BD=[
 ['ice60','Arktická jednotka','60 minut studené sprchy',s=>[Math.floor(s.ice/60),60],'snow','hex'],
 ['test','Zkouška ohněm','Absolvuj den 29, test síly',s=>[s.test,1],'bolt','hex'],
 ...OPS.map((o,i)=>['op'+i,'Operace '+o,'20 hlavních tréninků ve fázi '+(i+1),s=>[s.ops[i],20],null,'tab',RN[i]]),
+['two10','Dvojitý úder','10 dní se stříbrnou nebo zlatou hvězdou',s=>[s.d2+s.d3,10],'chev','hex'],
 ['photo','Fotokronika','Startovní fotka a fotka po 1. operaci',s=>[s.ph,2],'cam','circle'],
 ['legend','Legenda 1-X-D','150 hlavních tréninků',s=>[s.cw,150],'x','shield']];
 const earned=s=>new Set(BD.filter(b=>{const[v,gl]=b[3](s);return v>=gl}).map(b=>b[0]));
@@ -754,6 +808,9 @@ function insig(r){let h='';const sv='url(#rs)',gd='url(#rg)',ch=(y,c)=>`<path fi
   return `<svg viewBox="0 0 60 60" class="ins" aria-hidden="true"><defs><linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#a7abb4"/></linearGradient><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#c99a2e"/></linearGradient></defs>${h}</svg>`}
 let tab='day',lib='all',trk='w',vm=Math.floor((todayG()-1)/30),fsub='b';
 const TRK={m:['Ranní rutina','15 min'],w:['Hlavní trénink','30 min'],e:['Večerní rutina','10 min']};
+const dayKey=g=>{const mp={m:st.done,w:st.dw,e:st.de};return ['m','w','e'].filter(k=>mp[k][g]).join('')};
+const starSvg=(t,sz)=>`<svg viewBox="0 0 40 40" width="${sz||40}" height="${sz||40}" class="star" aria-hidden="true"><path d="${stp(20,21,18,7.5)}" fill="${t?TCOL[t]:'none'}" stroke="${t?TCOL[t]:'#3a3d48'}" stroke-width="2"/></svg>`;
+const LIBF=[['all','Vše'],['bw','Vlastní váha'],['y','Strečink a jóga'],['bar','Hrazda'],['band','Gumy'],['kb','Kettlebell']];
 
 /* ---------- postavička ---------- */
 const kbS='<g data-k="kb"><path class="kbh" d="M-4,0 Q0,-7 4,0"/><circle class="kb" cx="0" cy="6" r="7"/></g>';
@@ -791,8 +848,9 @@ const bowlP='<path d="M4 11h16a8 8 0 0 1-16 0zM8 4c0 2 2 2 2 4M13 4c0 2 2 2 2 4"
 const TABS=[['day','Den','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],['prog','Program','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],['lib','Cviky','<circle cx="12" cy="5" r="2"/><path d="M12 7v7M8 22l4-8 4 8M7 10l5 2 5-2"/>'],['food','Výživa',bowlP],['log','Deník','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 8h6M9 12h6"/>'],['rank','Hodnost','<path d="M5 9l7-4 7 4M5 14l7-4 7 4M5 19l7-4 7 4"/>']];
 
 function day(){const g=todayG(),s=stats(),mp=MP(),pm=planX('m',g),pw=planX('w',g),pe=planX('e',g),dn={m:!!mp.m[g],w:!!mp.w[g],e:!!mp.e[g]},n=dn.m+dn.w+dn.e;
-  const nx=!dn.m?pm:!dn.w?pw:!dn.e?pe:null,f=FOOD[(g-1)%FOOD.length],fo=OBED[(g+2)%OBED.length],fv=VEC[(g+5)%VEC.length],R1=RK[s.rank+1];
-  const mot=n==3?'Plná mise splněna. Odpočívej, vojáku. Zítra nový nástup.':n==0?'Rozkaz dne: ranní nástup. 15 minut a studená sprcha, pak to celé pojede samo.':dn.m&&!dn.w?`Ranní nástup splněn. Hlavní úder ${pw.code} čeká, najdi si 30 minut.`:dn.w&&!dn.e?'Hlavní úder za tebou. Večer 10 minut protažení a den je tvůj.':'Každá splněná mise se počítá. Dotáhni zbytek dne.';
+  const hr=new Date().getHours(),nx=hr>=19&&!dn.e?pe:hr>=11&&!dn.m&&!dn.w?pw:!dn.m?pm:!dn.w?pw:!dn.e?pe:null,f=FOOD[(g-1)%FOOD.length],fo=OBED[(g+2)%OBED.length],fv=VEC[(g+5)%VEC.length],R1=RK[s.rank+1];
+  const dkk=dayKey(g),tier=dkk.length,miss=['m','w','e'].filter(k=>!dn[k]);
+  const mot=n==3?'Plné nasazení. Odpočívej, vojáku, zítra nový nástup.':n==0?(hr<11?'Rozkaz dne: ranní nástup. 15 minut a studená sprcha, pak to celé pojede samo.':hr<19?'Ráno nevyšlo? Žádný problém. Hlavní úder má 30 minut a počítá se stejně jako ranní nástup.':'Den byl náročný? Nevadí. Večerní rutina má jen 10 minut a i ta je splněný úkol s bronzovou hvězdou.'):DR[dkk][1]+' '+(nx?`Teď je na řadě ${TRK[nx.k][0].toLowerCase()}.`:'');
   const ps=phDueSlot(),needPh=!(st.ph||{})[ps+'f'];
   let h=needPh?`<button class="phc" data-tab="log" data-ls="ph"><span class="ic2">${svgI(camP)}</span><span><b>${ps==0?'Fotokontrola: startovní fotka':ps==6?'Fotokontrola: finální fotka':'Fotokontrola po operaci '+OPS[ps-1]}</b><span>${ps==0?'Vyfoť se před prvním tréninkem zepředu a z boku. Za 30 dní uvidíš rozdíl.':'Operace je za tebou. Vyfoť se a porovnej se startem.'}</span></span></button>`:'';
   h+=`<section class="ms"><span class="tape sten">MISE DNE · DEN ${g}/${DAYS}</span><div class="op sten">OPERACE ${OPS[pm.m]} · ${pw.w==3?'REGENERAČNÍ TÝDEN':'TÝDEN '+Math.min(pw.w+1,4)}</div>
@@ -800,6 +858,8 @@ function day(){const g=todayG(),s=stats(),mp=MP(),pm=planX('m',g),pw=planX('w',g
   <div class="seg3">${['m','w','e'].map(k=>`<span class="${dn[k]?'on':''}">${dn[k]?'✓ ':''}${TRK[k][0]}</span>`).join('')}</div>
   ${nx?`<button class="go" data-start="${nx.k}:${g}">Start: ${TRK[nx.k][0].toLowerCase()} · ${nx.mins} min</button>${watchBox(nx.k,g)}`:''}
   <blockquote>„${QT[(g-1)%QT.length]}“</blockquote></section>`;
+  h+=`<section class="drt">${starSvg(tier,54)}<div><div class="op sten" style="margin:0">DNEŠNÍ HODNOCENÍ</div><b class="sten">${DR[dkk][0]}</b><span>${TIER[tier]}${tier?' · +'+TXP[tier]+' XP bonus':''}</span><p>${tier==3?'Maximum dne. Zlatá hvězda je tvoje.':tier==0?'Jakákoli jedna mise ti dá bronzovou hvězdu.':`Přidej ${miss.map(k=>TRK[k][0].toLowerCase()).join(' nebo ')} a hvězda bude ${TIER[tier+1].split(' ')[0].toLowerCase()}.`}</p></div></section>
+  <div class="wk" aria-label="Posledních 7 dní">${[...Array(7)].map((_,i)=>{const d=g-6+i;if(d<1)return'<span class="wkd off"></span>';const t=dayKey(d).length;return`<span class="wkd${d==g?' now':''}">${starSvg(t,26)}<em>${d==g?'dnes':'den '+d}</em></span>`}).join('')}</div>`;
   h+=`<button class="rkb" data-tab="rank">${insig(s.rank)}<span><b class="sten">${RK[s.rank][0]}</b><span>${s.xp.toLocaleString('cs-CZ')} XP${R1?' · do povýšení '+(R1[1]-s.xp).toLocaleString('cs-CZ'):''}</span><span class="mb"><i style="width:${R1?((s.xp-RK[s.rank][1])/(R1[1]-RK[s.rank][1])*100).toFixed(1):100}%"></i></span></span><span class="sk"><b>${s.streak}</b>dní v řadě</span></button>`;
   const it=(tm,k,ttl,sub,ic,at)=>{const ok=k&&dn[k];return `<div class="tli"><div class="tm sten">${tm}</div><div class="tcard${ok?' ok':''}">${k?`<button class="tc" data-dd="${k}:${g}">${ic}<span><b>${ttl}</b><span>${sub}</span></span></button>${ok?`<span class="okb">${chkI}Splněno</span>`:`<button class="sb" data-start="${k}:${g}">Start</button>`}`:`<button class="tc" ${at||''}>${ic}<span><b>${ttl}</b><span>${sub}</span></span></button>`}</div></div>`};
   h+=`<p class="lbl">Denní postup</p><div class="tl">
@@ -818,7 +878,7 @@ function prog(){const g0=todayG(),mp=MP()[trk];
   const lab=g=>trk=='m'?TY[typeOf(g)].s:trk=='w'?WK[wT(g)].s:EVN[EVF[wT(g)]].split(' ')[0];
   const mc=i=>{let c=0;for(let d=i*30+1;d<=i*30+30;d++)if(mp[d])c++;return c},cur=Math.floor((g0-1)/30);
   V.innerHTML=`<div class="pg"><h1>Program</h1><p class="intro">Půl roku, 6 operací, tři mise denně. Dnes je den ${g0} ze ${DAYS}. Klepni na den pro detail a start.</p></div>
-  <div class="chips" style="margin-top:14px">${['m','w','e'].map(k=>`<button class="chip" data-trk="${k}" aria-pressed="${k==trk}">${TRK[k][0]} · ${TRK[k][1]}</button>`).join('')}</div>
+  <button class="selb" data-act="drw">${svgI('<path d="M15 6l-6 6 6 6"/>')}<span>Zobrazeno: <b>${TRK[trk][0]}</b> · ${TRK[trk][1]}</span><em>změnit</em></button>
   <p class="lbl">${trk=='m'?'Fáze ranní rutiny':trk=='w'?'Operace hlavních tréninků':'Fáze večerní rutiny'}</p>
   <div class="phs">${MON.map((M,i)=>{const c=mc(i);return`<button class="ph2" data-vm="${i}" aria-pressed="${i==vm}"><span class="no2">${i+1}</span><span class="tx"><b>${trk=='w'?'Operace '+OPS[i]:trk=='e'?EVM[i].n:M.n}${i==cur?' <em>teď</em>':''}</b><span>${trk=='w'?WG[i]:trk=='e'?EVM[i].t:M.g}</span><span class="mb"><i style="width:${c/30*100}%"></i></span></span><span class="cn">${c==30?'Hotovo':c+'/30'}</span></button>`}).join('')}</div>
   <p class="lbl">${trk=='w'?'Operace '+OPS[vm]:'Měsíc '+(vm+1)}</p><div class="cal">${Array.from({length:30},(_,i)=>{const d=vm*30+i+1;return`<button data-dd="${trk}:${d}" class="${mp[d]?'ok':''}" aria-pressed="${d==g0}" aria-label="Den ${d}">${i+1}<small>${lab(d)}</small></button>`}).join('')}</div>
@@ -826,7 +886,7 @@ function prog(){const g0=todayG(),mp=MP()[trk];
 
 function library(){const f=lib;const ids=Object.keys(EX).filter(id=>f=='all'||(f=='y'?EX[id].y:!EX[id].y&&(EX[id].eq||'')==(f=='bw'?'':f)));
   V.innerHTML=`<div class="pg"><h1>Cviky</h1><p class="intro">${Object.keys(EX).length} cviků a pozic s ukázkou, provedením a dýcháním. Klepni na cvik pro detail.</p></div>
-  <div class="chips" style="margin-top:14px">${[['all','Vše'],['bw','Vlastní váha'],['y','Strečink a jóga'],['bar','Hrazda'],['band','Gumy'],['kb','Kettlebell']].map(([k,n])=>`<button class="chip" data-lib="${k}" aria-pressed="${k==f}">${n}</button>`).join('')}</div>
+  <button class="selb" data-act="drw">${svgI('<path d="M15 6l-6 6 6 6"/>')}<span>Filtr: <b>${LIBF.find(x=>x[0]==f)[1]}</b> · ${ids.length} cviků</span><em>změnit</em></button>
   <div class="grid">${ids.map(id=>`<button class="card" data-ex="${id}">${fig(id)}<span class="tag">${EX[id].y?'Strečink':EQN[EX[id].eq||'']}</span><b>${EX[id].n}</b><span>${EX[id].f}</span></button>`).join('')}</div>`}
 const OBED=[
 {n:'Kuřecí prsa s rýží a brokolicí',p:52,m:25,k:620,i:['200 g kuřecích prsou','80 g rýže','brokolice (i mražená)','lžíce olivového oleje, sůl, paprika'],s:'Rýži uvař, kuře nakrájej na nudličky a orestuj s paprikou, brokolici povař 4 minuty v páře nebo ve vodě. Uvař rovnou dvě porce, druhá je zítřejší oběd.'},
@@ -874,11 +934,13 @@ function rank(){const s=stats(),R1=RK[s.rank+1],E=earned(s);
   V.innerHTML=`<div class="pg"><h1>Hodnost a nášivky</h1><p class="intro">Za každou misi dostáváš XP. Za vytrvalost hodnosti, za výkony nášivky, za operace žold.</p></div>
   <section class="rkc">${insig(s.rank)}<div><div class="op sten" style="margin:0">TVOJE HODNOST</div><h2 class="sten">${RK[s.rank][0]}</h2><p>${s.xp.toLocaleString('cs-CZ')} XP${R1?` · další ${R1[0]} za ${(R1[1]-s.xp).toLocaleString('cs-CZ')} XP`:' · nejvyšší hodnost'}</p><div class="bar"><i style="width:${R1?((s.xp-RK[s.rank][1])/(R1[1]-RK[s.rank][1])*100).toFixed(1):100}%"></i></div></div></section>
   <div class="kpi">${[['Ranní',s.cm],['Hlavní',s.cw],['Večerní',s.ce],['Plné mise',s.full],['Série',s.streak],['Rekord série',s.best],['Propustky',s.pass],['Min. ve studené',Math.floor(s.ice/60)]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>
+  <p class="lbl">Denní hodnocení</p><div class="trs">${[3,2,1].map(t=>`<div>${starSvg(t,34)}<b>${s['d'+t]}</b><span>${TIER[t].replace(' hvězda','')}</span></div>`).join('')}</div>
+  <div class="box2"><b>Žádný den se netrestá</b>Každá splněná mise se počítá a drží tvoji sérii. Jedna mise dává bronzovou hvězdu (+20 XP), dvě stříbrnou (+40 XP), všechny tři zlatou (+70 XP).<div class="drl">${Object.entries(DR).filter(([k])=>k).map(([k,v])=>`<span>${starSvg(k.length,18)}<b>${v[0]}</b> ${k.split('').map(x=>({m:'ráno',w:'hlavní',e:'večer'})[x]).join(' + ')}</span>`).join('')}</div></div>
   <p class="lbl">Nášivky · ${E.size} z ${BD.length}</p><div class="pts">${BD.map(b=>{const[v,gl]=b[3](s),on=v>=gl;return`<div class="pt">${patch(b,on)}<b>${b[1]}</b><span>${b[2]}</span>${on?'<em>Získáno</em>':`<span class="mb"><i style="width:${Math.min(100,v/gl*100).toFixed(0)}%"></i></span>`}</div>`}).join('')}</div>
   <p class="lbl">Žold · odměny za operace</p><p class="intro" style="margin-top:0">Napiš si, čím se odměníš po každé dokončené operaci (20 hlavních tréninků ve fázi). Až nášivku operace získáš, žold je tvůj.</p>
   ${OPS.map((o,i)=>{const on=s.ops[i]>=20;return`<div class="rw${on?' on':''}"><span class="sten">${RN[i]}</span><label><b>Operace ${o}</b><input id="rw${i}" data-rw="${i}" value="${esc(st.rw[i]||'')}" placeholder="${RWS[i]}" maxlength="60" autocomplete="off"></label><em>${on?'Vyplaceno':s.ops[i]+'/20'}</em></div>`}).join('')}
   <p class="lbl">Hodnostní žebříček</p><div class="ladder">${RK.map((x,i)=>`<div class="${i<=s.rank?'on':''}">${insig(i)}<b>${x[0]}</b><span>${x[1].toLocaleString('cs-CZ')} XP</span></div>`).join('')}</div>
-  <div class="box2"><b>Jak se získávají XP</b>Ranní rutina 100 XP · hlavní trénink 200 XP · večerní rutina 80 XP · plná mise (všechny tři v jednom dni) +70 XP · série dní v řadě až +50 XP denně. Za každých 7 dní v řadě dostaneš propustku: jeden vynechaný den pak sérii nepřeruší (nejvýš 3 propustky).</div>`}
+  <div class="box2"><b>Jak se získávají XP</b>Ranní rutina 100 XP · hlavní trénink 200 XP · večerní rutina 80 XP · bonus za hodnocení dne +20, +40 nebo +70 XP · série dní v řadě až +50 XP denně. Za každých 7 dní v řadě dostaneš propustku: jeden vynechaný den pak sérii nepřeruší (nejvýš 3 propustky).</div>`}
 function nav(){document.getElementById('nav').innerHTML=TABS.map(([k,n,i])=>`<button data-tab="${k}" ${k==tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${i}</svg>${n}</button>`).join('')}
 function render(){if(!TABS.some(t=>t[0]==tab))tab='day';nav();({day,prog,lib:library,food:nutri,log:logv,rank})[tab]()}
 
@@ -930,7 +992,7 @@ function draw(){const s=P.q[P.i],tot=sumT(P.q),el=sumT(P.q.slice(0,P.i))+(s.t-P.
   PI.innerHTML=head+body}
 function finish(){const b=stats(),be=earned(b);MP()[P.k][P.g]=Date.now();if(P.k=='m')st.ice=(st.ice||0)+(P.pl.sh||0);save();P.run=false;
   const a=stats(),ea=earned(a),nb=BD.filter(x=>ea.has(x[0])&&!be.has(x[0])),up=a.rank>b.rank,xp=a.xp-b.xp;
-  PI.innerHTML=`<div class="stage fin"><div class="op sten">${TRK[P.k][0].toUpperCase()} · DEN ${P.g}</div><div class="big sten">MISE SPLNĚNA</div><p class="xp">+${xp} XP</p>
+  PI.innerHTML=`<div class="stage fin"><div class="op sten">${TRK[P.k][0].toUpperCase()} · DEN ${P.g}</div><div class="big sten">MISE SPLNĚNA</div><p class="xp">+${xp} XP</p>${(()=>{const dk2=dayKey(P.g),t=dk2.length;return`<div class="drt fin2">${starSvg(t,48)}<div><b class="sten">${DR[dk2][0]}</b><span>${TIER[t]} za den ${P.g}</span></div></div>`})()}
   ${up?`<div class="promo">${insig(a.rank)}<div><b class="sten">POVÝŠENÍ</b><span>${RK[a.rank][0]}</span></div></div>`:''}
   ${nb.length?`<p class="lbl" style="text-align:center">Nová nášivka</p><div class="nbs">${nb.map(x=>`<div>${patch(x,1)}<b>${x[1]}</b></div>`).join('')}</div>`:''}
   ${wform(P.k,P.g)}
@@ -979,7 +1041,7 @@ function logv(){const t=tdy(),g=todayG(),wa=(st.water||{})[t]||0,wg=waterGoal(),
     const fld=[['w','Váha','kg','0.1'],['waist','Obvod pasu','cm','0.5'],['bf','Tělesný tuk','%','0.1'],['rhr','Klidový tep','/min','1'],['sl','Spánek','h','0.5']];
     h+=`<p class="lbl">Dnešní měření · ${new Date().toLocaleDateString('cs-CZ')}</p><form class="mf" id="mfm">${fld.map(([k,n,u,s])=>`<label><span>${n}</span><span class="iu"><input id="m_${k}" type="number" inputmode="decimal" step="${s}" min="0" value="${tm[k]??''}"><em>${u}</em></span></label>`).join('')}<button class="go">Uložit měření</button></form>`;
     if(M.length){h+=`<p class="lbl">Vývoj od startu</p><div class="spk">${['w','waist','bf','rhr'].map(k=>{const pts=M.filter(x=>x[k]!=null&&x[k]!=='');if(!pts.length)return'';const f=fld.find(x=>x[0]==k),a=+pts[0][k],b=+pts[pts.length-1][k],df=b-a;return`<div><span>${f[1]}</span><b>${String(b).replace('.',',')} ${f[2]}</b><em class="${df<0?'dn':df>0?'up':''}">${df?(df>0?'+':'')+df.toFixed(1).replace('.',','):'beze změny'}</em>${spark(pts.map(x=>+x[k]))}</div>`}).join('')}</div>
-      <p class="lbl">Historie</p><div class="scroll"><table class="mt"><thead><tr><th>Datum</th><th>Váha</th><th>Pas</th><th>Tuk</th><th>Tep</th><th>Spánek</th><th></th></tr></thead><tbody>${M.slice().reverse().map(x=>`<tr><td>${pkey(x.d).toLocaleDateString('cs-CZ')}</td>${['w','waist','bf','rhr','sl'].map(k=>`<td>${x[k]??''}</td>`).join('')}<td><button class="link" data-mdel="${x.d}" aria-label="Smazat záznam">✕</button></td></tr>`).join('')}</tbody></table></div>`}
+      <p class="lbl">Historie</p><div class="fl">${M.slice().reverse().map(x=>`<div><span><b>${pkey(x.d).toLocaleDateString('cs-CZ')}</b><span>${[x.w!=null?x.w+' kg':'',x.waist!=null?'pas '+x.waist+' cm':'',x.bf!=null?'tuk '+x.bf+' %':'',x.rhr!=null?'tep '+x.rhr:'',x.sl!=null?'spánek '+x.sl+' h':''].filter(Boolean).join(' · ').replace(/\./g,',')}</span></span><button data-mdel="${x.d}" aria-label="Smazat záznam">✕</button></div>`).join('')}</div>`}
     h+=`<p class="note">Měř se jednou týdně ráno nalačno, ve stejném čase. Obvod pasu měř v úrovni pupku. Klidový tep a spánek ti ukážou hodinky.</p>`}
   if(lsec=='ph'){const g0=todayG(),ph=st.ph||{};
     h+=`<p class="intro">Fotka na startu, po každé operaci a finální po 180 dnech. Fotky zůstávají jen v tomto zařízení.</p>${phMsg?`<p class="warn2">${phMsg}</p>`:''}<div class="box2"><b>Jak fotit, aby šlo porovnávat</b>Ráno nalačno, stejné místo, stejné světlo, stejné oblečení. Jedna fotka zepředu, jedna z boku, ruce volně podél těla.</div>
@@ -989,22 +1051,35 @@ function logv(){const t=tdy(),g=todayG(),wa=(st.water||{})[t]||0,wg=waterGoal(),
   if(lsec=='w'){const L=Object.entries(st.wlog||{}).sort((a,b)=>b[1].ts-a[1].ts),tk=L.reduce((a,[,v])=>a+(+v.kcal||0),0),hr=L.filter(([,v])=>v.hr).map(([,v])=>+v.hr),rp=L.filter(([,v])=>v.rpe).map(([,v])=>+v.rpe),avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:'–';
     h+=`<p class="lbl">Tvoje hodinky</p><div class="three">${[['garmin','Garmin','Garmin Connect'],['zepp','Amazfit','Zepp OS'],['none','Žádné','bez hodinek']].map(([k,n,s])=>`<button class="opt" data-watch="${k}" aria-pressed="${(st.watch||'none')==k}"><b>${n}</b><span>${s}</span></button>`).join('')}</div>
     <div class="box2"><b>Jak propojení funguje</b>Garmin Connect ani Zepp nenabízejí propojení, které by tato aplikace mohla použít bez vlastního serveru. Proto ti One-X-Day před každou misí řekne, kterou aktivitu na hodinkách spustit (odpočet dá 15 s na start). Trénink se uloží do Garmin Connect nebo Zepp se vším, co hodinky měří, a kalorie s tepem si sem po tréninku zapíšeš.</div>
-    <p class="lbl">Kterou aktivitu spustit</p><div class="scroll"><table class="mt"><thead><tr><th>Mise</th><th>Garmin</th><th>Amazfit (Zepp)</th></tr></thead><tbody>${[['Ranní rutina','m'],...'UPTVCBRHJ'.split('').map(k=>[WK[k].c[0]+WK[k].c.slice(1).toLowerCase(),k]),['Večerní rutina','e']].map(([n,k])=>`<tr><td>${n}</td><td>${WA[k][0]}</td><td>${WA[k][1]}</td></tr>`).join('')}</tbody></table></div>
+    <p class="lbl">Kterou aktivitu spustit</p><div class="wal">${[['Ranní rutina','m'],...'UPTVCBRHJ'.split('').map(k=>[WK[k].c[0]+WK[k].c.slice(1).toLowerCase()+' · '+WK[k].n.toLowerCase(),k]),['Večerní rutina','e']].map(([n,k])=>`<div><b>${n}</b><span>Garmin: <em>${WA[k][0]}</em></span><span>Amazfit: <em>${WA[k][1]}</em></span></div>`).join('')}</div>
     <p class="note">Názvy jsou anglické, jak je mají hodinky v nabídce aktivit. V české verzi mohou být přeložené (Silový trénink, Jóga, Volný trénink, Strečink). Starší modely nemusí mít Mobility nebo Boxing, pak použij náhradu v závorce.</p>
     <p class="lbl">Záznamy</p><div class="kpi">${[['Záznamů',L.length],['kcal celkem',tk.toLocaleString('cs-CZ')],['Ø tep',avg(hr)],['Ø úsilí',avg(rp)]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>
     <div style="margin-top:8px">${L.length?L.slice(0,30).map(([key,v])=>{const[k,g]=key.split(':');return`<button class="wl" data-dd="${k}:${g}"><span><b>${TRK[k][0]} · den ${g}</b><span>${new Date(v.ts).toLocaleDateString('cs-CZ')}</span></span><span>${[v.kcal?v.kcal+' kcal':'',v.hr?'Ø '+v.hr+' tep':'',v.rpe?'úsilí '+v.rpe+'/10':''].filter(Boolean).join(' · ')}</span></button>`}).join(''):'<p class="note">Po každé misi se objeví formulář na kalorie, tep a úsilí.</p>'}</div>`}
   V.innerHTML=h;loadImgs()}
 
+/* ---------- roleta ---------- */
+const DRW=document.getElementById('drw'),DP=document.getElementById('dp');
+function drwHtml(){const g=todayG(),mp=MP(),t=dayKey(g).length;return `<div class="dtop"><button class="dclose" data-act="drwx" aria-label="Zarolovat výběr">${svgI('<path d="M9 6l6 6-6 6"/>')}Zarolovat</button><b class="sten">VÝBĚR MISE</b></div>
+  <div class="drt mini">${starSvg(t,36)}<div><b class="sten">${DR[dayKey(g)][0]}</b><span>Den ${g} · ${TIER[t]}</span></div></div>
+  <p class="lbl">Odcvičit dnes</p>${['m','w','e'].map(k=>{const p=planX(k,g),ok=!!mp[k][g];return `<div class="dm${ok?' ok':''}"><button class="dmi" data-dd="${k}:${g}"><b>${TRK[k][0]} · ${p.mins} min</b><span>${p.title}</span></button>${ok?`<span class="okb">${chkI}Hotovo</span>`:`<button class="sb" data-start="${k}:${g}">Start</button>`}</div>`}).join('')}
+  <p class="lbl">Program na 180 dní</p>${['m','w','e'].map(k=>`<button class="opt" data-trk="${k}" data-to="prog" aria-pressed="${tab=='prog'&&trk==k}"><b>${TRK[k][0]}</b><span>Kalendář a fáze · ${TRK[k][1]} denně</span></button>`).join('')}
+  <p class="lbl">Cviky podle vybavení</p><div class="dlib">${LIBF.map(([k,n])=>`<button class="opt" data-lib="${k}" data-to="lib" aria-pressed="${tab=='lib'&&lib==k}">${n}</button>`).join('')}</div>`}
+function openDrw(){DP.innerHTML=drwHtml();DRW.classList.add('on');DRW.setAttribute('aria-hidden','false');document.getElementById('dh').hidden=true;setTimeout(()=>{const c=DP.querySelector('.dclose');c&&c.focus()},50)}
+function closeDrw(){if(!DRW.classList.contains('on'))return;DRW.classList.remove('on');DRW.setAttribute('aria-hidden','true');document.getElementById('dh').hidden=false}
+{let x0=null;DP.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});DP.addEventListener('touchend',e=>{if(x0!=null&&e.changedTouches[0].clientX-x0>70)closeDrw();x0=null},{passive:true})}
+
 /* ---------- události ---------- */
 document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-ex]');if(!t||t.closest('#itr'))return;const d=t.dataset;
-  if(d.tab){tab=d.tab;if(d.fs)fsub=d.fs;if(d.ls){lsec=d.ls;phMsg=''}closeSheet();render();scrollTo(0,0);return}
-  if(d.start){const[k,g]=d.start.split(':');closeSheet();start(k,+g);return}
-  if(d.dd){const[k,g]=d.dd.split(':');dayDetail(k,+g);return}
+  if(d.tab){closeDrw();tab=d.tab;if(d.fs)fsub=d.fs;if(d.ls){lsec=d.ls;phMsg=''}closeSheet();render();scrollTo(0,0);return}
+  if(d.act=='drw'){closeSheet();openDrw();return}
+  if(d.act=='drwx'){closeDrw();return}
+  if(d.start){const[k,g]=d.start.split(':');closeSheet();closeDrw();start(k,+g);return}
+  if(d.dd){const[k,g]=d.dd.split(':');closeDrw();dayDetail(k,+g);return}
   if(d.ex){detail(d.ex);if(P&&P.run){P.rem=P.end-performance.now();P.run=false;draw()}return}
-  if(d.trk){trk=d.trk;render();return}
+  if(d.trk){trk=d.trk;if(d.to){tab=d.to;vm=Math.floor((todayG()-1)/30);closeDrw();scrollTo(0,0)}render();return}
   if(d.fs){fsub=d.fs;render();return}
   if(d.vm){vm=+d.vm;render();return}
-  if(d.lib){lib=d.lib;render();return}
+  if(d.lib){lib=d.lib;if(d.to){tab=d.to;closeDrw();scrollTo(0,0)}render();return}
   if(d.lvl!=null){st.lvl=d.lvl;save();settings();render();return}
   if(d.mode){st.mode=d.mode;if(d.mode=='eq'&&!Object.values(st.eq).some(Boolean))st.eq={bar:true,band:true,kb:true};save();settings();render();return}
   if(d.eq){st.eq[d.eq]=!st.eq[d.eq];save();settings();render();return}
@@ -1037,8 +1112,9 @@ document.addEventListener('change',e=>{const el=e.target;
   if(el.id=='ca'||el.id=='cb'){const im=document.getElementById(el.id+'i'),cp=document.getElementById(el.id+'c');im.dataset.img=el.value+'f';im.removeAttribute('src');cp.textContent=PS[+el.value];loadImgs()}
 });
 document.addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.rw;if(i!=null){st.rw[i]=e.target.value.slice(0,60);save()}});
+DRW.querySelector('.dbk').addEventListener('click',closeDrw);
 SH.addEventListener('click',e=>{if(e.target===SH){if(first){first=false;save()}closeSheet()}});
-addEventListener('keydown',e=>{if(e.key=='Escape'&&!SH.hidden){if(first){first=false;save()}closeSheet()}});
+addEventListener('keydown',e=>{if(e.key=='Escape')closeDrw();if(e.key=='Escape'&&!SH.hidden){if(first){first=false;save()}closeSheet()}});
 
 /* ---------- úvod ---------- */
 const IT=document.getElementById('itr');let ii=0;
@@ -1050,8 +1126,8 @@ function slides(){return[
 `<div class="k">Den ve třech misích</div><h2>Ráno, přes den, večer</h2>${li([['Ranní rutina · 15 min','Kalistenika na probuzení a studená sprcha. Nastartuje tělo i hlavu.','<span class="n sten">1</span>'],['Hlavní trénink · 30 min','Pořádný trénink: síla, agilita, bojové kardio, jóga a izometrie. Každý den jiný typ.','<span class="n sten">2</span>'],['Večerní rutina · 10 min','Protažení a dech podle toho, co jsi ten den trénoval. Lepší spánek a regenerace.','<span class="n sten">3</span>']])}<p>K tomu tři bílkovinná jídla (snídaně, oběd, večeře) a večerka 7–8 hodin. Záložka Den tě provede celým dnem v tomhle pořadí.</p>`,
 `<div class="k">Jak je postavená</div><h2>Půl roku, 6 operací, 180 dní</h2><div class="stairs">${OPS.map((o,i)=>`<div style="height:${34+i*13}%">${RN[i]}</div>`).join('')}</div><div>${OPS.map(o=>`<span>${o[0]+o.slice(1).toLowerCase()}</span>`).join('')}</div><p>Každá operace trvá 30 dní: 3 týdny nabírání, 4. týden regenerační (izometrie, core, jóga), den 29 test a den 30 regenerace. Typy hlavních tréninků se během týdne střídají, takže tělo nestagnuje.</p><div class="flow"><span>Útok</span><i>→</i><span>Průzkum</span><i>→</i><span>Tichý pohyb</span><i>→</i><span>Výsadek</span><i>→</i><span>Pochod</span><i>→</i><span>Boj zblízka</span><i>→</i><span>Regenerace</span></div><p>Každé dva měsíce se zvedne náročnost cviků. Ranní i večerní rutina mají vlastních 6 fází.</p>`,
 `<div class="k">Čeho chceme dosáhnout</div><h2>Silnější, svěžejší, plný energie</h2>${li([['Síla a postava','Víc svalů a méně tuku na břiše, postupně a bezpečně.'],['Energie po celý den','Ranní pohyb a studená voda probudí líp než druhé kafe.'],['Pohyblivost a zdravá záda','Jóga, mobilita a večerní protažení proti sezení u stolu.'],['Přirozený testosteron','Trénink, spánek, bílkoviny a jen doplňky, které dávají smysl.'],['Disciplína na celý život','Malý krok každý den. Po půl roce to bude samozřejmost.']])}<p class="note">Výsledky závisí i na spánku a jídle. Aplikace dá plán, zbytek je pravidelnost.</p>`,
-`<div class="k">Hodnosti a nášivky</div><h2>Od Rekruta po Generála</h2><div class="rkrow">${[0,2,5,10,12,15].map(r=>insig(r)).join('')}</div><p>Za každou splněnou misi dostaneš XP: ranní 100, hlavní 200, večerní 80. Za plnou misi (všechny tři v jednom dni) a sérii dní v řadě dostaneš bonus. XP tě posouvají v 16 hodnostech.</p><div class="nbs">${['first','st7','ice10','op0'].map(i=>{const b=BD.find(x=>x[0]==i);return`<div>${patch(b,1)}<b>${b[1]}</b></div>`}).join('')}</div><p>Za výkony sbíráš nášivky a za každou dokončenou operaci si vyplatíš žold, tedy odměnu, kterou si sám nastavíš. Každých 7 dní v řadě získáš propustku, která ochrání sérii, když jeden den vynecháš.</p>`,
-`<div class="k">Jak se ovládá</div><h2>Jedno tlačítko a jedeš</h2>${li([['Start','Na záložce Den klepni na Start u mise, která je na řadě.'],['Řiď se časovačem','Cvič, dokud běží čas. V pauze se vydýchej a podívej, co přijde. Tři pípnutí ohlásí konec.'],['Tlačítka dole','Zpět vrátí cvik, Pauza zastaví čas, Další přeskočí. Křížek nahoře misi ukončí.'],['Jak na to','Pod časovačem otevře detail cviku: provedení, dýchání a chyby.'],['S hodinkami','Před misí ti aplikace řekne, jakou aktivitu na Garminu nebo Amazfitu spustit. Po tréninku zapíšeš kalorie a tep.'],['Mise splněna','Na konci dostaneš XP, případně povýšení nebo novou nášivku.']])}<div class="mock"><span>Zpět</span><span class="m">Pauza</span><span>Další</span></div>`,
+`<div class="k">Hodnosti a nášivky</div><h2>Od Rekruta po Generála</h2><div class="rkrow">${[0,2,5,10,12,15].map(r=>insig(r)).join('')}</div><p>Za každou splněnou misi dostaneš XP: ranní 100, hlavní 200, večerní 80. Každý den dostaneš hvězdu: bronzovou za jednu misi, stříbrnou za dvě, zlatou za všechny tři. Žádný den se netrestá, i samotné večerní protažení se počítá. XP tě posouvají v 16 hodnostech.</p><div class="nbs">${['first','st7','ice10','op0'].map(i=>{const b=BD.find(x=>x[0]==i);return`<div>${patch(b,1)}<b>${b[1]}</b></div>`}).join('')}</div><p>Za výkony sbíráš nášivky a za každou dokončenou operaci si vyplatíš žold, tedy odměnu, kterou si sám nastavíš. Každých 7 dní v řadě získáš propustku, která ochrání sérii, když jeden den vynecháš.</p>`,
+`<div class="k">Jak se ovládá</div><h2>Jedno tlačítko a jedeš</h2>${li([['Start','Na záložce Den klepni na Start u mise, která je na řadě, nebo vysuň roletu MISE šipkou na pravém okraji a vyber si, co chceš odcvičit.'],['Řiď se časovačem','Cvič, dokud běží čas. V pauze se vydýchej a podívej, co přijde. Tři pípnutí ohlásí konec.'],['Tlačítka dole','Zpět vrátí cvik, Pauza zastaví čas, Další přeskočí. Křížek nahoře misi ukončí.'],['Jak na to','Pod časovačem otevře detail cviku: provedení, dýchání a chyby.'],['S hodinkami','Před misí ti aplikace řekne, jakou aktivitu na Garminu nebo Amazfitu spustit. Po tréninku zapíšeš kalorie a tep.'],['Mise splněna','Na konci dostaneš XP, případně povýšení nebo novou nášivku.']])}<div class="mock"><span>Zpět</span><span class="m">Pauza</span><span>Další</span></div>`,
 `<div class="k">Kde co najdeš</div><h2>Šest záložek dole</h2>${li([['Den','Mise dne, časová osa od rána do večerky, hodnost a série.',ico(0)],['Program','Celý půlrok pro ranní, hlavní i večerní rutinu. Klepni na den pro detail.',ico(1)],['Cviky','Všech '+Object.keys(EX).length+' cviků a pozic s animací. Filtr podle vybavení i strečink.',ico(2)],['Výživa','Snídaně, obědy a večeře s vysokým obsahem bílkovin a suplementy pro přirozený testosteron.',ico(3)],['Deník','Pitný režim, jídelníček, váha a míry, fotky průběhu a data z hodinek.',ico(4)],['Hodnost','XP, hodnosti, nášivky, žold a statistiky.',ico(5)],['Nahoře vpravo','Ozubené kolečko: úroveň a vybavení. Otazník: tento úvod.','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg>']])}`,
 `<div class="k">Instalace</div><h2>${isApp()?'Aplikaci už máš nainstalovanou':'Přidej si ji na plochu'}</h2>${isApp()?'<p>Spouštěj ji ikonou 1-X-D na ploše. Nové verze se načtou samy.</p>':`<p>Otevři v telefonu tuto adresu:</p><span class="url">janbroucek.github.io/one-x-day</span>${li([['Android (Chrome)','Klepni na modré tlačítko Nainstalovat vpravo nahoře, nebo v menu ⋮ zvol Nainstalovat aplikaci.'],['iPhone (Safari)','Klepni na Sdílet (čtvereček se šipkou) a zvol Přidat na plochu.'],['Hotovo','Na ploše se objeví ikona 1-X-D a aplikace se spouští na celou obrazovku.']])}${window.oxDP?'<button class="go" data-act="install">Nainstalovat teď</button>':''}`}<p class="note">Nic se nestahuje z obchodu, aplikace zabere minimum místa, funguje i bez internetu a aktualizuje se sama. Tvůj postup se ukládá v telefonu.</p>`]}
 function openIntro(){const S=slides();ii=0;closeSheet();
