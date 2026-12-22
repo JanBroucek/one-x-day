@@ -53,7 +53,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline
 </svg>
     <div><div class="wm">ONE-<span class="x">X</span>-DAY</div><div class="by">by Definitive Solution</div></div>
   </div>
-  <div class="hbtn"><button class="inst" id="inst" hidden>Nainstalovat</button><button class="gear" data-act="intro" aria-label="Úvod a nápověda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg></button><button class="gear" data-act="settings" aria-label="Nastavení plánu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path data-g d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+  <div class="hbtn"><button class="inst" id="inst" hidden>Instalovat</button><button class="gear" data-act="cast" aria-label="Cvičit na televizi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16a5 5 0 0 1 5 5M2 12a9 9 0 0 1 9 9M2 20h.01"/><path d="M4 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/></svg></button><button class="gear" data-act="intro" aria-label="Úvod a nápověda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg></button><button class="gear" data-act="settings" aria-label="Nastavení plánu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path data-g d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </header>
 
 <style>
@@ -465,6 +465,33 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
 .wal em{font-style:normal;color:var(--ink);font-weight:600}
 @media (prefers-reduced-motion:reduce){.dp,.dbk{transition:none}}
 @media (max-width:640px){.app{padding-right:32px}}
+.how{text-align:left;margin:10px auto 0;max-width:46ch;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px;color:#c9ccd4}
+.how>b{display:block;color:#9fd2ff;font-family:"Exo 2",sans-serif;margin-bottom:4px}
+.how ol{margin:0 0 6px;padding-left:20px}
+.how li{margin-bottom:4px}
+.how p{margin:4px 0 0}
+.how p b{color:var(--ink)}
+.ph .tvon{background:var(--grad);border:0;color:#fff}
+.tvm .pl .in{max-width:none}
+.tvm .stage .fig{max-height:46vh}
+.tvm .clock{font-size:clamp(70px,16vh,170px)}
+@media (orientation:landscape){
+.tvm .stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:3vw;align-items:center;text-align:left;align-content:center}
+.tvm .stage>*{grid-column:2}
+.tvm .stage>.fig{grid-column:1;grid-row:1/span 8;max-height:78vh;width:100%}
+.tvm .stage h2{font-size:clamp(28px,6.5vh,56px)}
+.tvm .stage .k{font-size:clamp(15px,3vh,24px)}
+.tvm .clock{font-size:clamp(70px,24vh,200px)}
+.tvm .cue,.tvm .how{font-size:clamp(14px,2.8vh,22px);margin-left:0;max-width:none}
+.tvm .ctl{max-width:720px;margin-left:auto;margin-right:auto;width:100%}
+.tvm .cold{max-width:900px;margin:0 auto}
+.tvm .stage{align-content:start}
+.tvm .rest .clock{font-size:clamp(48px,15vh,130px)}
+.tvm .rest .how{font-size:clamp(13px,2.5vh,20px);padding:8px 12px;margin-top:4px}
+.tvm .rest .how p{display:none}
+.tvm .rest h2{font-size:clamp(22px,5vh,44px)}}
+.wm{white-space:nowrap}.by{white-space:nowrap}
+@media(max-width:430px){.wm{font-size:17px}.wm .x{font-size:20px}.brand svg{width:60px}.brand{gap:7px}.hbtn{gap:4px}.hbtn .gear{width:38px;min-height:38px}.by{font-size:10.5px}.inst{padding:0 8px;font-size:13px;min-height:38px}}
 .stage .wf .lbl{text-align:left}
 
 .sheet .row .fig{width:64px;height:52px;max-height:none;margin:0;background:var(--card2);border-radius:10px}
@@ -962,6 +989,7 @@ function settings(){const ob=first;openSheet(`${ob?'<h2>Nastav si plán</h2><p s
   <p class="lbl">Cvičení</p><div class="two"><button class="opt" data-mode="none" aria-pressed="${st.mode=='none'}"><b>Bez vybavení</b><span>Jen vlastní váha</span></button><button class="opt" data-mode="eq" aria-pressed="${st.mode=='eq'}"><b>S vybavením</b><span>Vyber, co máš</span></button></div>
   ${st.mode=='eq'?`<div class="eqs">${[['bar','Hrazda'],['band','Odporové gumy'],['kb','Kettlebell']].map(([k,n])=>`<button class="opt" data-eq="${k}" aria-pressed="${st.eq[k]}">${n}</button>`).join('')}</div><p class="note">Pomůcky se zapojí tam, kde dávají smysl. Zbytek zůstává s vlastní vahou.</p>`:''}
   <p class="lbl">Hodinky</p><div class="three">${[['garmin','Garmin'],['zepp','Amazfit'],['none','Žádné']].map(([k,n])=>`<button class="opt" data-watch="${k}" aria-pressed="${(st.watch||'none')==k}"><b>${n}</b></button>`).join('')}</div><p class="note">Před každou misí ti aplikace řekne, jakou aktivitu na hodinkách spustit.</p>
+  <p class="lbl">Obrazovka</p><div class="two"><button class="opt" data-act="awake" data-v="1" aria-pressed="${st.awake!==false}"><b>Nezhasínat</b><span>dokud je aplikace otevřená</span></button><button class="opt" data-act="awake" data-v="0" aria-pressed="${st.awake===false}"><b>Podle telefonu</b><span>běžné zhasínání</span></button></div>
   <p class="lbl">Program</p><p style="margin:0;color:var(--mute)">Začátek ${pkey(st.start).toLocaleDateString('cs-CZ')}, dnes je den ${todayG()} ze ${DAYS}.</p>
   <div style="margin-top:18px"><button class="go" data-act="close">${ob?'Začít':'Hotovo'}</button></div>
   ${ob?'':`<p style="text-align:center;margin:10px 0 0"><button class="link" data-act="reset">${resetArm?'Opravdu smazat postup a začít od dneška? Klepni znovu':'Začít program znovu od dneška'}</button></p>`}`)}
@@ -972,14 +1000,14 @@ let P=null,ac=null,wl=null;
 function beep(f,d){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.18;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 function start(k,g){const p=planX(k,g);P={k,g,q:hasW()?[{id:null,t:15,k:'prep'},...p.q]:p.q,i:0,run:false,left:0,end:0,rem:0,lvl:p.lv,pl:p};
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
-  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{})}catch(e){}
+  wakeOn();
   PL.hidden=false;document.body.style.overflow='hidden';go(0)}
 function go(i){P.i=i;const s=P.q[i];P.left=s.t;P.rem=s.t*1000;P.run=s.k!='shower';P.end=performance.now()+s.t*1000;draw()}
 const KL={warm:'Rozcvička',rest:'Pauza',cool:'Zklidnění',shower:'Studená sprcha'};
 function draw(){const s=P.q[P.i],tot=sumT(P.q),el=sumT(P.q.slice(0,P.i))+(s.t-P.left);
-  const head=`<div class="ph"><button data-act="quit" aria-label="Ukončit">✕</button><div class="bar"><i style="width:${el/tot*100}%"></i></div><span style="font-size:13px;color:var(--mute)">${P.i+1}/${P.q.length}</span></div>`;
+  const head=`<div class="ph"><button data-act="quit" aria-label="Ukončit">✕</button><button data-act="tv" class="${tvMode?'tvon':''}" aria-pressed="${tvMode}" aria-label="Režim TV"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 3l4 4 4-4M17 20v1M7 20v1"/></svg></button><div class="bar"><i style="width:${el/tot*100}%"></i></div><span style="font-size:13px;color:var(--mute)">${P.i+1}/${P.q.length}</span></div>`;
   let body;
-  if(s.k=='prep'){body=`<div class="stage"><div class="k">Příprava</div><h2>Spusť aktivitu na hodinkách</h2><div class="wbig">${svgI(watchP)}<b>${watchAct(P.k,P.g)}</b><span>${WN[st.watch]}</span></div><div class="clock" id="clk">${P.left}</div><p class="cue">Po odpočtu začne rozcvička. Potřebuješ víc času? Dej Pauza.</p></div><div class="ctl"><button data-act="prev">Zpět</button><button class="main" data-act="pause">${P.run?'Pauza':'Pokračovat'}</button><button data-act="next">Začít</button></div>`}
+  if(s.k=='prep'){body=`<div class="stage"><div class="k">Příprava</div><h2>Spusť aktivitu na hodinkách</h2><div class="wbig">${svgI(watchP)}<b>${watchAct(P.k,P.g)}</b><span>${WN[st.watch]}</span></div><div class="clock" id="clk">${P.left}</div><p class="cue">Po odpočtu začne rozcvička. Potřebuješ víc času? Dej Pauza.</p>${(()=>{const e=EX[P.q[1].id];return e?`<div class="how"><b>První cvik: ${e.n}</b><ol>${e.s.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''})()}</div><div class="ctl"><button data-act="prev">Zpět</button><button class="main" data-act="pause">${P.run?'Pauza':'Pokračovat'}</button><button data-act="next">Začít</button></div>`}
   else if(s.k=='shower'){body=`<div class="stage"><div class="cold"><div class="k" style="color:#9fd2ff;font-family:'Exo 2'">Poslední krok</div><h2>Studená sprcha</h2><ol><li>Začni normální teplou sprchou a v klidu se umyj.</li><li>Přepni na studenou: nejdřív nohy a ruce, potom hrudník a záda, nakonec hlava.</li><li>Dýchej pomalu nosem a výdech prodluž. Nezadržuj dech a nehyperventiluj.</li><li>Pak se pořádně otři a obleč. Nezahřívej se hned horkou vodou.</li></ol>
     <div class="clock" id="clk">${P.left}</div><p class="note" style="margin:0">Máš nemoc srdce nebo vysoký tlak? Nejdřív se poraď s lékařem a začni vlažnou vodou.</p></div></div>
     <div class="ctl"><button data-act="prev">Zpět</button><button class="main" data-act="pause">${P.run?'Pauza':P.left==s.t?'Spustit studenou':'Pokračovat'}</button><button data-act="next">Hotovo</button></div>`}
@@ -987,7 +1015,8 @@ function draw(){const s=P.q[P.i],tot=sumT(P.q),el=sumT(P.q.slice(0,P.i))+(s.t-P.
     const lab=s.k=='work'?(iso?'Výdrž ':'Kolo ')+s.r+' / '+s.R:s.k=='flow'?'Pozice '+s.r+' / '+s.R:KL[s.k];
     const extra=s.k=='work'&&P.k=='m'&&!/hang|plank|wallsit|hollow/.test(s.id)?(P.pl.M.tempo?'<br>Tempo: 3 s dolů, krátká pauza, nahoru.':P.pl.M.expl?'<br>Nahoru výbušně, dolů pod kontrolou.':P.lvl>=2?'<br>Pohyb dolů pomalu, 3 s.':''):iso&&s.k=='work'?'<br>Drž pozici celou dobu, dýchej.':'';
     const tip=rest?`<b>Další:</b> ${e.n}${e.u?' · střídej strany':''}`:`<b>${e.s[e.s.length>3?2:1]}</b><br>${e.b}${extra}${e.u?'<br>Polovinu času na každou stranu.':''}`;
-    body=`<div class="stage ${rest?'rest':''}"><div class="k">${lab}</div><h2>${rest?'Vydýchej se':e.n}</h2>${fig(s.id)}<div class="clock" id="clk">${P.left}</div><p class="cue">${tip}</p>${rest?'':`<p style="margin:6px 0 0"><button class="link" data-ex="${s.id}">Jak na to</button></p>`}</div>
+    const how=`<div class="how"><b>Jak na to: ${e.n}</b><ol>${e.s.map(x=>`<li>${x}</li>`).join('')}</ol><p><b>Dech:</b> ${e.b}</p><p><b>Pozor:</b> ${e.m}</p>${e.u?'<p>Polovinu času na každou stranu.</p>':''}</div>`;
+    body=`<div class="stage ${rest?'rest':''}"><div class="k">${lab}</div><h2>${rest?'Další: '+e.n:e.n}</h2>${fig(s.id)}<div class="clock" id="clk">${P.left}</div>${rest?how:`<p class="cue">${tip}</p>`}${rest?'':`<p style="margin:6px 0 0"><button class="link" data-ex="${s.id}">Jak na to</button></p>`}</div>
     <div class="ctl"><button data-act="prev">Zpět</button><button class="main" data-act="pause">${P.run?'Pauza':'Pokračovat'}</button><button data-act="next">Další</button></div>`}
   PI.innerHTML=head+body}
 function finish(){const b=stats(),be=earned(b);MP()[P.k][P.g]=Date.now();if(P.k=='m')st.ice=(st.ice||0)+(P.pl.sh||0);save();P.run=false;
@@ -999,7 +1028,7 @@ function finish(){const b=stats(),be=earned(b);MP()[P.k][P.g]=Date.now();if(P.k=
   <p class="cue">${P.k=='m'?'Teď bílkovinná snídaně. Hlavní úder čeká později během dne.':P.k=='w'?'Hlavní úder splněn. Večer nezapomeň na 10 minut protažení.':'Dobrou noc, vojáku. Spánek je nejsilnější regenerace, kterou máš.'}</p>
   <div style="margin-top:18px"><button class="go" data-act="quitDay">Zpět na misi dne</button></div></div>`;
   beep(660,.12);setTimeout(()=>beep(990,.3),160)}
-function quit(){P=null;PL.hidden=true;PI.innerHTML='';document.body.style.overflow='';try{wl&&wl.release()}catch(e){}render()}
+function quit(){P=null;PL.hidden=true;PI.innerHTML='';document.body.style.overflow='';render()}
 setInterval(()=>{if(!P||!P.run)return;const l=Math.max(0,Math.ceil((P.end-performance.now())/1000));if(l!==P.left){P.left=l;const c=document.getElementById('clk');if(c)c.textContent=l;
   const b=PI.querySelector('.ph .bar i');if(b)b.style.width=(sumT(P.q.slice(0,P.i))+(P.q[P.i].t-l))/sumT(P.q)*100+'%';
   if(l<=3&&l>0)beep(660,.08);if(l==0){beep(990,.3);P.i<P.q.length-1?go(P.i+1):finish()}}},200);
@@ -1057,6 +1086,24 @@ function logv(){const t=tdy(),g=todayG(),wa=(st.water||{})[t]||0,wg=waterGoal(),
     <div style="margin-top:8px">${L.length?L.slice(0,30).map(([key,v])=>{const[k,g]=key.split(':');return`<button class="wl" data-dd="${k}:${g}"><span><b>${TRK[k][0]} · den ${g}</b><span>${new Date(v.ts).toLocaleDateString('cs-CZ')}</span></span><span>${[v.kcal?v.kcal+' kcal':'',v.hr?'Ø '+v.hr+' tep':'',v.rpe?'úsilí '+v.rpe+'/10':''].filter(Boolean).join(' · ')}</span></button>`}).join(''):'<p class="note">Po každé misi se objeví formulář na kalorie, tep a úsilí.</p>'}</div>`}
   V.innerHTML=h;loadImgs()}
 
+/* ---------- obrazovka a televize ---------- */
+let tvMode=false,nsv=null;
+async function wakeOn(){if(st.awake===false)return;
+  try{if('wakeLock' in navigator){if(!wl||wl.released)wl=await navigator.wakeLock.request('screen');return}}catch(e){}
+  try{if(!nsv){nsv=document.createElement('video');nsv.setAttribute('playsinline','');nsv.muted=true;nsv.loop=true;nsv.src='data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMpbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAlN0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHLbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABdm1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAATZzdGJsAAAAtnN0c2QAAAAAAAAAAQAAAKZhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALGF2Y0MBQsAK/+EAFWdCwAraewEQAAADABAAAAMAIPEiagEABGjOPIAAAAAQcGFzcAAAAAEAAAABAAAAFGJ0cnQAAAAAAAAKZAAACmQAAAAYc3R0cwAAAAAAAAABAAAAAgAAQAAAAAAUc3RzcwAAAAAAAAABAAAAAQAAABxzdHNjAAAAAAAAAAEAAAABAAAAAgAAAAEAAAAcc3RzegAAAAAAAAAAAAAAAgAAApAAAAAJAAAAFHN0Y28AAAAAAAAAAQAAA1kAAABidWR0YQAAAFptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAC1pbHN0AAAAJal0b28AAAAdZGF0YQAAAAEAAAAATGF2ZjYwLjE2LjEwMAAAAAhmcmVlAAACoW1kYXQAAAJ6BgX//3bcRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY0IHIzMTA4IDMxZTE5ZjkgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDIzIC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MCByZWY9MSBkZWJsb2NrPTE6MDowIGFuYWx5c2U9MHgxOjB4MSBtZT1oZXggc3VibWU9MiBwc3k9MSBwc3lfcmQ9MS4wMDowLjAwIG1peGVkX3JlZj0wIG1lX3JhbmdlPTE2IGNocm9tYV9tZT0xIHRyZWxsaXM9MCA4eDhkY3Q9MCBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0wIHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgc3RpdGNoYWJsZT0xIGNvbnN0cmFpbmVkX2ludHJhPTAgYmZyYW1lcz0wIHdlaWdodHA9MCBrZXlpbnQ9MjUwIGtleWludF9taW49MSBzY2VuZWN1dD00MCBpbnRyYV9yZWZyZXNoPTAgcmNfbG9va2FoZWFkPTEwIHJjPWNyZiBtYnRyZWU9MSBjcmY9MjMuMCBxY29tcD0wLjYwIHFwbWluPTAgcXBtYXg9NjkgcXBzdGVwPTQgaXBfcmF0aW89MS40MCBhcT0xOjEuMDAAgAAAAA5liIQGf///D0UAAU9/gAAAAAVBmiAY9Q==';nsv.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;left:0';document.body.appendChild(nsv)}const pr=nsv.play();pr&&pr.catch(()=>{})}catch(e){}}
+function wakeOff(){try{wl&&wl.release()}catch(e){}wl=null;try{nsv&&nsv.pause()}catch(e){}}
+addEventListener('pointerdown',()=>{if(st.awake!==false&&(!wl||wl.released)&&(!nsv||nsv.paused))wakeOn()},true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&st.awake!==false){wl=null;wakeOn()}});
+async function setTv(on){tvMode=on;document.body.classList.toggle('tvm',on);
+  try{if(on){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen({navigationUI:'hide'});if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape').catch(()=>{})}else{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();if(document.fullscreenElement)await document.exitFullscreen()}}catch(e){}
+  if(P)draw()}
+function castSheet(){openSheet(`<h2>Cvičit na televizi</h2><p style="margin:0;color:var(--mute)">Nejjednodušší je zrcadlit telefon na televizi a cvičit podle velké obrazovky. Telefon i televize musí být ve stejné Wi-Fi.</p>
+  <div class="box2"><b>Android</b>Stáhni dvakrát horní lištu a klepni na <strong>Smart View</strong> (Samsung), <strong>Odeslat obrazovku</strong>, <strong>Screen Cast</strong> nebo <strong>Cast</strong>. Název se liší podle výrobce. Pak vyber televizi.</div>
+  <div class="box2"><b>iPhone</b>Otevři Ovládací centrum (táhni z pravého horního rohu dolů), klepni na <strong>Zrcadlení obrazovky</strong> a vyber Apple TV nebo televizi s AirPlay.</div>
+  <div class="box2"><b>Režim TV</b>Po spuštění zrcadlení zapni režim TV a otoč telefon na šířku. Postavička, čas a návod se rozloží přes celou obrazovku televize.</div>
+  <div style="margin-top:14px"><button class="go" data-act="tvgo">${tvMode?'Vypnout režim TV':'Zapnout režim TV'}</button></div>
+  <div class="box2"><b>Bez telefonu</b>Má-li televize webový prohlížeč, můžeš v něm otevřít janbroucek.github.io/one-x-day a cvičit přímo na ní. Postup a data se ale ukládají zvlášť v každém zařízení.</div>`)}
+
 /* ---------- roleta ---------- */
 const DRW=document.getElementById('drw'),DP=document.getElementById('dp');
 function drwHtml(){const g=todayG(),mp=MP(),t=dayKey(g).length;return `<div class="dtop"><button class="dclose" data-act="drwx" aria-label="Zarolovat výběr">${svgI('<path d="M9 6l6 6-6 6"/>')}Zarolovat</button><b class="sten">VÝBĚR MISE</b></div>
@@ -1093,6 +1140,10 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-e
   if(d.phdel!=null){const i=d.phdel;Promise.all(['f','s'].map(sd=>phDel(i+sd).catch(()=>{}))).then(()=>{['f','s'].forEach(sd=>delete st.ph[i+sd]);save();render()});return}
   const a=d.act;if(!a)return;
   if(a=='intro')openIntro();
+  else if(a=='cast'){closeDrw();castSheet()}
+  else if(a=='tvgo'){closeSheet();setTv(!tvMode)}
+  else if(a=='tv')setTv(!tvMode);
+  else if(a=='awake'){st.awake=d.v=='1';save();st.awake?wakeOn():wakeOff();settings()}
   else if(a=='settings'){resetArm=false;settings()}
   else if(a=='close'){if(first){first=false;save()}closeSheet()}
   else if(a=='reset'){if(resetArm){st.done={};st.dw={};st.de={};st.ice=0;st.start=dkey(new Date());save();resetArm=false;vm=0;closeSheet();render()}else{resetArm=true;settings()}}
