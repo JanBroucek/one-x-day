@@ -31,6 +31,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gsk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6cfac"/><stop offset=".55" stop-color="#e0a57c"/><stop offset="1" stop-color="#b47652"/></linearGradient><linearGradient id="gbl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cb3ff"/><stop offset="1" stop-color="#0a55f0"/></linearGradient></defs></svg>
 
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 0 8px}
@@ -156,21 +157,17 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline
 
 <style>
 .fig line{stroke-linecap:round;fill:none}
-.fig .sw{fill:rgba(36,145,255,.10)}
-.fig .tor{fill:#e9ecf2;stroke:#e9ecf2;stroke-width:5;stroke-linejoin:round}
-.fig .nk{stroke:#e9ecf2;stroke-width:8}
-.fig .hd{fill:#eef0f4}
-.fig .hip{fill:#2491ff}
-.fig .ua{stroke:#e9ecf2;stroke-width:10.5}
-.fig .fa{stroke:#e9ecf2;stroke-width:8.5}
-.fig .th{stroke:#e9ecf2;stroke-width:14}
-.fig .sn{stroke:#e9ecf2;stroke-width:10.5}
-.fig .bs{stroke:#8a909d}
-.fig .sht{stroke:#2491ff;stroke-width:17}
-.fig .shtb{stroke:#155fc4}
-.fig .shoe{stroke:#4cb3ff;stroke-width:8}
-.fig .shb{stroke:#1f6fd6}
-.fig .gd{stroke:#2c2e36;stroke-width:3}
+.fig .sw{fill:rgba(36,145,255,.12)}
+.fig .sk{fill:url(#gsk)}
+.fig .skb{fill:#9a6a4f}
+.fig .skd{fill:#b77c58}
+.fig .short{fill:url(#gbl)}
+.fig .shortb{fill:#1456b3}
+.fig .shoe{fill:#4cb3ff}
+.fig .shoeb{fill:#1d67cc}
+.fig .sole{fill:none;stroke:#eef3ff;stroke-width:1.7;stroke-linecap:round}
+.fig .hair{fill:#2a211c}
+.fig .mus{fill:none;stroke:rgba(105,50,25,.3);stroke-width:1;stroke-linecap:round}
 .fig .pr{stroke:#9aa0ad;stroke-width:5;stroke-linecap:round}
 .fig .box{fill:#2a2c34}
 .fig .bd{stroke:#4cb3ff;stroke-width:3;stroke-dasharray:5 4}
@@ -853,42 +850,75 @@ const LIBF=[['all','Vše'],['bw','Vlastní váha'],['y','Strečink a jóga'],['b
 
 /* ---------- postavička ---------- */
 const kbS='<g data-k="kb"><path class="kbh" d="M-5,0 Q0,-8 5,0"/><circle class="kb" cx="0" cy="7" r="8"/><path class="kbs" d="M-3,4 a4 4 0 0 1 6 0"/></g>';
+const FK=['aU2','aF2','hd2','lT2','lS2','so2','sl2','sh2','tor','hip','neck','lT1','lS1','so1','sl1','sh1','dt','head','hair','ear','aU1','aF1','hd1','dta'];
+const FC={aU2:'skb',aF2:'skb',hd2:'skb',lT2:'skb',lS2:'skb',so2:'shoeb',sl2:'sole',sh2:'shortb',tor:'sk',hip:'short',neck:'sk',lT1:'sk',lS1:'sk',so1:'shoe',sl1:'sole',sh1:'short',dt:'mus',head:'sk',hair:'hair',ear:'skd',aU1:'sk',aF1:'sk',hd1:'sk',dta:'mus'};
 function fig(id){const e=EX[id];let pr='';
   if(e.p=='bar')pr='<line class="pr" x1="48" y1="0" x2="152" y2="0"/>';
   if(e.p=='box')pr=`<rect class="box" x="${e.bx[0]}" y="${e.bx[1]}" width="${e.bx[2]}" height="${e.bx[3]}" rx="4"/>`;
   if(e.p=='wallR')pr='<line class="pr" x1="124" y1="40" x2="124" y2="150"/>';
   if(e.p=='wall')pr='<line class="pr" x1="66" y1="-10" x2="66" y2="150"/>';
   if(e.p=='band')pr='<line class="pr" x1="186" y1="56" x2="186" y2="150"/>';
-  const b=e.fr?'':'b',L=(k,c)=>`<line data-k="${k}" class="${c}"/>`;
-  return `<svg class="fig" viewBox="0 -18 200 172" data-x="${id}" aria-hidden="true"><ellipse class="sw" cx="100" cy="151" rx="62" ry="3"/>${pr}`
-   +L('au2','ua '+b+'s')+L('af2','fa '+b+'s')
-   +L('lt2','th '+b+'s')+L('ls2','sn '+b+'s')+L('sb2','shoe'+(b?' shb':''))+L('sh2','sht'+(b?' shtb':''))
-   +'<polygon data-k="t" class="tor"/>'+L('nk','nk')+'<circle data-k="hip" class="hip" r="9"/>'
-   +L('lt1','th')+L('ls1','sn')+L('sb1','shoe')+L('sh1','sht')
-   +'<circle class="hd" data-k="h" r="10"/>'
-   +L('au1','ua')+L('af1','fa')
-   +`${/band/.test(e.p||'')?'<line class="bd" data-k="bd"/>':''}${e.p=='kb'?kbS:''}</svg>`}
+  return `<svg class="fig" viewBox="0 -18 200 172" data-x="${id}" aria-hidden="true"><ellipse class="sw" cx="100" cy="151" rx="64" ry="3.5"/>${pr}${FK.map(k=>`<path data-k="${k}" class="${FC[k]}"/>`).join('')}${/band/.test(e.p||'')?'<line class="bd" data-k="bd"/>':''}${e.p=='kb'?kbS:''}</svg>`}
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const sl=(n,ax,ay,bx,by)=>{n.setAttribute('x1',ax.toFixed(1));n.setAttribute('y1',ay.toFixed(1));n.setAttribute('x2',bx.toFixed(1));n.setAttribute('y2',by.toFixed(1))};
-function anim(ts){for(const s of document.querySelectorAll('svg.fig')){const e=EX[s.dataset.x];if(!e)continue;
-  const k=s._k||(s._k=Object.fromEntries([...s.querySelectorAll('[data-k]')].map(n=>[n.dataset.k,n])));
-  const ph=RM?1:(1-Math.cos(ts/((e.sp||2.4)*1000)*2*Math.PI))/2;
-  const P=e.a.map((v,i)=>v+(e.z[i]-v)*ph),X=i=>P[2*i],Y=i=>P[2*i+1];
-  const seg=(n,a,b)=>sl(n,X(a),Y(a),X(b),Y(b));
-  /* trup: širší hrudník, užší pas */
-  let dx=X(6)-X(1),dy=Y(6)-Y(1),dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;const px=-dy,py=dx;
-  const sx=X(1)+dx*3,sy=Y(1)+dy*3;
-  k.t.setAttribute('points',[[sx+px*10,sy+py*10],[sx-px*10,sy-py*10],[X(6)-px*7.5,Y(6)-py*7.5],[X(6)+px*7.5,Y(6)+py*7.5]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '));
-  sl(k.nk,X(1),Y(1),X(1)+(X(0)-X(1))*.5,Y(1)+(Y(0)-Y(1))*.5);
-  k.h.setAttribute('cx',X(0).toFixed(1));k.h.setAttribute('cy',Y(0).toFixed(1));
-  k.hip.setAttribute('cx',X(6).toFixed(1));k.hip.setAttribute('cy',Y(6).toFixed(1));
-  seg(k.au1,1,2);seg(k.af1,2,3);seg(k.au2,1,4);seg(k.af2,4,5);
-  for(const[j,kn,f]of[['1',7,8],['2',9,10]]){seg(k['lt'+j],6,kn);seg(k['ls'+j],kn,f);
-    sl(k['sh'+j],X(6),Y(6),X(6)+(X(kn)-X(6))*.55,Y(6)+(Y(kn)-Y(6))*.55);
-    let ux=X(f)-X(kn),uy=Y(f)-Y(kn),ul=Math.hypot(ux,uy)||1;ux/=ul;uy/=ul;let qx=uy,qy=-ux;if(e.fr&&qx<0){qx=-qx;qy=-qy}
-    sl(k['sb'+j],X(f)-qx*3+ux*2,Y(f)-qy*3+uy*2,X(f)+qx*9+ux*2,Y(f)+qy*9+uy*2)}
-  if(k.bd){const t=e.p=='band'?[186,66]:e.p=='bandH'?[P[10],P[11]]:[P[16],P[17]];k.bd.setAttribute('x1',P[6]);k.bd.setAttribute('y1',P[7]);k.bd.setAttribute('x2',t[0]);k.bd.setAttribute('y2',t[1])}
-  if(k.kb)k.kb.setAttribute('transform',`translate(${P[6].toFixed(1)},${(P[7]+4).toFixed(1)})`)}
+const f1=v=>v.toFixed(1);
+const pts=a=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i],a[i+1]]);return r};
+const dist=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]),angl=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0]);
+/* pohyb: otáčení kloubů se stálou délkou kostí, opřené ruce a nohy drží na místě */
+function poseAt(e,ph){const A=e._A||(e._A=pts(e.a)),Z=e._Z||(e._Z=pts(e.z)),lp=(a,b)=>a+(b-a)*ph;
+  const al=(a,b)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return a+d*ph};
+  const R=[];R[6]=[lp(A[6][0],Z[6][0]),lp(A[6][1],Z[6][1])];
+  const fk=(p,c)=>{const l=lp(dist(A[p],A[c]),dist(Z[p],Z[c])),a=al(angl(A[p],A[c]),angl(Z[p],Z[c]));R[c]=[R[p][0]+l*Math.cos(a),R[p][1]+l*Math.sin(a)]};
+  fk(6,1);fk(1,0);
+  const ch=(r,m,t)=>{if(dist(A[t],Z[t])>2.5){fk(r,m);fk(m,t);return}
+    const T=[lp(A[t][0],Z[t][0]),lp(A[t][1],Z[t][1])],a=lp(dist(A[r],A[m]),dist(Z[r],Z[m])),b=lp(dist(A[m],A[t]),dist(Z[m],Z[t]));
+    const dx=T[0]-R[r][0],dy=T[1]-R[r][1],d=Math.max(Math.abs(a-b)+.01,Math.min(a+b-.01,Math.hypot(dx,dy)));
+    const cr=(A[t][0]-A[r][0])*(A[m][1]-A[r][1])-(A[t][1]-A[r][1])*(A[m][0]-A[r][0]),sg=cr>=0?1:-1;
+    const g=Math.atan2(dy,dx)+sg*Math.acos(Math.max(-1,Math.min(1,(a*a+d*d-b*b)/(2*a*d))));R[m]=[R[r][0]+a*Math.cos(g),R[r][1]+a*Math.sin(g)];R[t]=T};
+  ch(1,2,3);ch(1,4,5);ch(6,7,8);ch(6,9,10);return R}
+/* tvar svalu: profil šířek podél kosti, levá a pravá strana zvlášť */
+function shape(a,b,prof){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,L=[],Q=[];
+  for(const[t,wl,wr]of prof){const cx=a[0]+dx*t,cy=a[1]+dy*t;L.push([cx+nx*wl,cy+ny*wl]);Q.push([cx-nx*wr,cy-ny*wr])}
+  const p=L.concat(Q.reverse()),n=p.length,m=(i,j)=>f1((p[i%n][0]+p[j%n][0])/2)+','+f1((p[i%n][1]+p[j%n][1])/2);
+  let d='M'+m(0,1);for(let i=1;i<=n;i++)d+='Q'+f1(p[i%n][0])+','+f1(p[i%n][1])+' '+m(i,i+1);return d+'Z'}
+const at=(a,b,t,o)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[a[0]+dx*t-dy/l*o,a[1]+dy*t+dx/l*o]};
+const crv=(p,q,r)=>'M'+f1(p[0])+','+f1(p[1])+'Q'+f1(q[0])+','+f1(q[1])+' '+f1(r[0])+','+f1(r[1]);
+const PR={th:[[-.06,4,4],[0,7.4,7.4],[.3,7.4,8.6],[.6,6.2,7.4],[.86,4.9,5.4],[1,4.5,4.5],[1.07,2.8,2.8]],
+sn:[[-.07,2.8,2.8],[0,4.5,4.3],[.24,6.1,4.5],[.46,5.4,4.1],[.8,3.3,3.1],[1,3,3],[1.06,1.8,1.8]],
+ua:[[-.1,4.4,4.4],[0,6.6,6.6],[.2,5.8,6.1],[.5,4.7,5.6],[.85,3.8,3.9],[1,3.5,3.5],[1.08,2.2,2.2]],
+fa:[[-.08,3,3],[0,3.8,3.8],[.25,4.5,4.1],[.6,3.4,3.1],[1,2.3,2.3],[1.06,1.6,1.6]],
+tor:[[-.07,5,5],[0,9.5,9.5],[.2,9.4,10.6],[.45,8.4,8.6],[.75,7.6,7.6],[1,8,8],[1.1,5.2,5.2]],
+hip:[[.74,7.9,7.9],[.78,8.1,8.1],[1,8.9,8.9],[1.12,6.6,6.6]],
+sht:[[-.16,7.6,7.6],[0,9.2,9.2],[.3,8.8,9.6],[.5,8.1,8.8],[.53,6.4,6.6]],
+nk:[[0,4.4,4.4],[.55,3.8,3.8],[.7,3,3]],
+shoe:[[-.12,1.6,1.6],[0,3,3],[.55,3.2,2.9],[1,2.4,2],[1.1,1.2,1.2]]};
+function drawFig(s,e,R){const k=s._k;
+  for(const[j,kn,f,o]of[['2',9,10,1],['1',7,8,0]]){const P=R[6],K=R[kn],F=R[f];
+    k['lT'+j].setAttribute('d',shape(P,K,PR.th));k['lS'+j].setAttribute('d',shape(K,F,PR.sn));k['sh'+j].setAttribute('d',shape(P,K,PR.sht));
+    let ux=F[0]-K[0],uy=F[1]-K[1],ul=Math.hypot(ux,uy)||1;ux/=ul;uy/=ul;let qx=uy,qy=-ux;if(e.fr&&qx<0){qx=-qx;qy=-qy}
+    const H=[F[0]-qx*4+ux*1.5,F[1]-qy*4+uy*1.5],T=[F[0]+qx*11+ux*1.5,F[1]+qy*11+uy*1.5];
+    k['so'+j].setAttribute('d',shape(H,T,PR.shoe));k['sl'+j].setAttribute('d',crv([H[0]+ux*2.6,H[1]+uy*2.6],[(H[0]+T[0])/2+ux*3.2,(H[1]+T[1])/2+uy*3.2],[T[0]+ux*1.8,T[1]+uy*1.8]))}
+  const N=R[1],P=R[6],Hd=R[0];
+  k.tor.setAttribute('d',shape(N,P,PR.tor));k.hip.setAttribute('d',shape(N,P,PR.hip));k.neck.setAttribute('d',shape(N,Hd,PR.nk));
+  for(const[j,m,w]of[['2',4,5],['1',2,3]]){k['aU'+j].setAttribute('d',shape(N,R[m],PR.ua));k['aF'+j].setAttribute('d',shape(R[m],R[w],PR.fa));k['hd'+j].setAttribute('d',`M${f1(R[w][0]-3.6)},${f1(R[w][1])}a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0`)}
+  /* rýsování svalů */
+  const K=R[7],F=R[8],E=R[2],W=R[3];
+  k.dt.setAttribute('d',crv(at(N,P,.22,-10),at(N,P,.33,-4),at(N,P,.36,1))+crv(at(N,P,.46,-7.5),at(N,P,.47,-4.5),at(N,P,.46,-2))+crv(at(N,P,.58,-7.2),at(N,P,.59,-4.5),at(N,P,.58,-2))+crv(at(N,P,.42,-1),at(N,P,.56,-1.6),at(N,P,.72,-1))
+    +crv(at(P,K,.25,-3.4),at(P,K,.55,-4.4),at(P,K,.86,-2))+crv(at(P,K,.5,2),at(P,K,.72,1.5),at(P,K,.9,-.5))+crv(at(K,F,.16,3.6),at(K,F,.34,4.4),at(K,F,.58,2.2)));
+  k.dta.setAttribute('d',crv(at(N,E,.12,-3.5),at(N,E,.3,-1),at(N,E,.28,3.2))+crv(at(N,E,.38,-1.2),at(N,E,.6,-1.8),at(N,E,.84,-.6))+crv(at(E,W,.12,-1.5),at(E,W,.35,-2.2),at(E,W,.6,-.8)));
+  /* hlava */
+  let ux=Hd[0]-N[0],uy=Hd[1]-N[1],ul=Math.hypot(ux,uy)||1;ux/=ul;uy/=ul;const fx=-uy,fy=ux,hx=Hd[0],hy=Hd[1],r=9.6;
+  k.head.setAttribute('d',`M${f1(hx-r)},${f1(hy)}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0`);
+  const au=Math.atan2(uy,ux),a0=e.fr?au+1.05:au+.42,a1=e.fr?au-1.05:au-1.95,rr=r+.4,hp=[];for(let i=0;i<=8;i++){const a=a0+(a1-a0)*i/8;hp.push([hx+Math.cos(a)*rr,hy+Math.sin(a)*rr])}
+  const ri=r-3.2,hq=[];for(let i=8;i>=0;i--){const a=a0+(a1-a0)*i/8;hq.push([hx+Math.cos(a)*ri+ux*1.6,hy+Math.sin(a)*ri+uy*1.6])}
+  k.hair.setAttribute('d','M'+hp.concat(hq).map(p=>f1(p[0])+','+f1(p[1])).join('L')+'Z');
+  k.ear.setAttribute('d',e.fr?'':`M${f1(hx-fx*1.4+2.4)},${f1(hy-fy*1.4+uy*.5)}a2.4,2.6 0 1,0 -4.8,0a2.4,2.6 0 1,0 4.8,0`);
+  if(k.bd){const t=e.p=='band'?[186,66]:e.p=='bandH'?R[5]:R[8];k.bd.setAttribute('x1',f1(R[3][0]));k.bd.setAttribute('y1',f1(R[3][1]));k.bd.setAttribute('x2',f1(t[0]));k.bd.setAttribute('y2',f1(t[1]))}
+  if(k.kb)k.kb.setAttribute('transform',`translate(${f1(R[3][0])},${f1(R[3][1]+4)})`)}
+function anim(ts){const vh=innerHeight;for(const s of document.querySelectorAll('svg.fig')){const e=EX[s.dataset.x];if(!e)continue;
+  const b=s.getBoundingClientRect();if(s._k&&(b.bottom<0||b.top>vh||!b.width))continue;
+  s._k=s._k||Object.fromEntries([...s.querySelectorAll('[data-k]')].map(n=>[n.dataset.k,n]));
+  const c=RM?1:(1-Math.cos(ts/((e.sp||2.4)*1000)*2*Math.PI))/2,ph=c*c*(3-2*c);
+  drawFig(s,e,poseAt(e,ph))}
   requestAnimationFrame(anim)}
 requestAnimationFrame(anim);
 
