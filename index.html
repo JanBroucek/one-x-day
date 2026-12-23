@@ -155,16 +155,28 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline
 </style>
 
 <style>
-.fig polyline{fill:none;stroke:#f3f4f7;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-.fig .tr{stroke-width:9}
-.fig .bk{stroke:#5d6270}
-.fig .hd{fill:#f3f4f7}
+.fig line{stroke-linecap:round;fill:none}
+.fig .sw{fill:rgba(36,145,255,.10)}
+.fig .tor{fill:#e9ecf2;stroke:#e9ecf2;stroke-width:5;stroke-linejoin:round}
+.fig .nk{stroke:#e9ecf2;stroke-width:8}
+.fig .hd{fill:#eef0f4}
+.fig .hip{fill:#2491ff}
+.fig .ua{stroke:#e9ecf2;stroke-width:10.5}
+.fig .fa{stroke:#e9ecf2;stroke-width:8.5}
+.fig .th{stroke:#e9ecf2;stroke-width:14}
+.fig .sn{stroke:#e9ecf2;stroke-width:10.5}
+.fig .bs{stroke:#8a909d}
+.fig .sht{stroke:#2491ff;stroke-width:17}
+.fig .shtb{stroke:#155fc4}
+.fig .shoe{stroke:#4cb3ff;stroke-width:8}
+.fig .shb{stroke:#1f6fd6}
 .fig .gd{stroke:#2c2e36;stroke-width:3}
 .fig .pr{stroke:#9aa0ad;stroke-width:5;stroke-linecap:round}
 .fig .box{fill:#2a2c34}
-.fig .bd{stroke:#2491ff;stroke-width:3;stroke-dasharray:5 4}
-.fig .kb{fill:#2491ff}
-.fig .kbh{fill:none;stroke:#2491ff;stroke-width:3}
+.fig .bd{stroke:#4cb3ff;stroke-width:3;stroke-dasharray:5 4}
+.fig .kb{fill:#3b404c;stroke:#6b7280;stroke-width:1.5}
+.fig .kbh{fill:none;stroke:#6b7280;stroke-width:3.5}
+.fig .kbs{fill:none;stroke:#9aa0ad;stroke-width:1.5}
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}
 .sheet>div{background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;width:min(560px,100%);max-height:92vh;overflow:auto;padding:18px 18px calc(24px + env(safe-area-inset-bottom))}
 .sheet .x{float:right;width:44px;padding:0}
@@ -840,26 +852,43 @@ const starSvg=(t,sz)=>`<svg viewBox="0 0 40 40" width="${sz||40}" height="${sz||
 const LIBF=[['all','Vše'],['bw','Vlastní váha'],['y','Strečink a jóga'],['bar','Hrazda'],['band','Gumy'],['kb','Kettlebell']];
 
 /* ---------- postavička ---------- */
-const kbS='<g data-k="kb"><path class="kbh" d="M-4,0 Q0,-7 4,0"/><circle class="kb" cx="0" cy="6" r="7"/></g>';
+const kbS='<g data-k="kb"><path class="kbh" d="M-5,0 Q0,-8 5,0"/><circle class="kb" cx="0" cy="7" r="8"/><path class="kbs" d="M-3,4 a4 4 0 0 1 6 0"/></g>';
 function fig(id){const e=EX[id];let pr='';
   if(e.p=='bar')pr='<line class="pr" x1="48" y1="0" x2="152" y2="0"/>';
-  if(e.p=='box')pr=`<rect class="box" x="${e.bx[0]}" y="${e.bx[1]}" width="${e.bx[2]}" height="${e.bx[3]}" rx="3"/>`;
+  if(e.p=='box')pr=`<rect class="box" x="${e.bx[0]}" y="${e.bx[1]}" width="${e.bx[2]}" height="${e.bx[3]}" rx="4"/>`;
   if(e.p=='wallR')pr='<line class="pr" x1="124" y1="40" x2="124" y2="150"/>';
   if(e.p=='wall')pr='<line class="pr" x1="66" y1="-10" x2="66" y2="150"/>';
   if(e.p=='band')pr='<line class="pr" x1="186" y1="56" x2="186" y2="150"/>';
-  const bk=e.fr?'':' bk';
-  return `<svg class="fig" viewBox="0 -18 200 172" data-x="${id}" aria-hidden="true"><line class="gd" x1="6" y1="151" x2="194" y2="151"/>${pr}<polyline data-k="a2" class="${bk}"/><polyline data-k="l2" class="${bk}"/><polyline data-k="t" class="tr"/><polyline data-k="l1"/><polyline data-k="a1"/><circle class="hd" data-k="h" r="9"/>${/band/.test(e.p||'')?'<line class="bd" data-k="bd"/>':''}${e.p=='kb'?kbS:''}</svg>`}
+  const b=e.fr?'':'b',L=(k,c)=>`<line data-k="${k}" class="${c}"/>`;
+  return `<svg class="fig" viewBox="0 -18 200 172" data-x="${id}" aria-hidden="true"><ellipse class="sw" cx="100" cy="151" rx="62" ry="3"/>${pr}`
+   +L('au2','ua '+b+'s')+L('af2','fa '+b+'s')
+   +L('lt2','th '+b+'s')+L('ls2','sn '+b+'s')+L('sb2','shoe'+(b?' shb':''))+L('sh2','sht'+(b?' shtb':''))
+   +'<polygon data-k="t" class="tor"/>'+L('nk','nk')+'<circle data-k="hip" class="hip" r="9"/>'
+   +L('lt1','th')+L('ls1','sn')+L('sb1','shoe')+L('sh1','sht')
+   +'<circle class="hd" data-k="h" r="10"/>'
+   +L('au1','ua')+L('af1','fa')
+   +`${/band/.test(e.p||'')?'<line class="bd" data-k="bd"/>':''}${e.p=='kb'?kbS:''}</svg>`}
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sl=(n,ax,ay,bx,by)=>{n.setAttribute('x1',ax.toFixed(1));n.setAttribute('y1',ay.toFixed(1));n.setAttribute('x2',bx.toFixed(1));n.setAttribute('y2',by.toFixed(1))};
 function anim(ts){for(const s of document.querySelectorAll('svg.fig')){const e=EX[s.dataset.x];if(!e)continue;
   const k=s._k||(s._k=Object.fromEntries([...s.querySelectorAll('[data-k]')].map(n=>[n.dataset.k,n])));
   const ph=RM?1:(1-Math.cos(ts/((e.sp||2.4)*1000)*2*Math.PI))/2;
-  const P=e.a.map((v,i)=>v+(e.z[i]-v)*ph);const q=i=>P[2*i].toFixed(1)+','+P[2*i+1].toFixed(1);
-  k.h.setAttribute('cx',P[0]);k.h.setAttribute('cy',P[1]);
-  k.t.setAttribute('points',q(1)+' '+q(6));
-  k.a1.setAttribute('points',q(1)+' '+q(2)+' '+q(3));k.a2.setAttribute('points',q(1)+' '+q(4)+' '+q(5));
-  k.l1.setAttribute('points',q(6)+' '+q(7)+' '+q(8));k.l2.setAttribute('points',q(6)+' '+q(9)+' '+q(10));
+  const P=e.a.map((v,i)=>v+(e.z[i]-v)*ph),X=i=>P[2*i],Y=i=>P[2*i+1];
+  const seg=(n,a,b)=>sl(n,X(a),Y(a),X(b),Y(b));
+  /* trup: širší hrudník, užší pas */
+  let dx=X(6)-X(1),dy=Y(6)-Y(1),dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;const px=-dy,py=dx;
+  const sx=X(1)+dx*3,sy=Y(1)+dy*3;
+  k.t.setAttribute('points',[[sx+px*10,sy+py*10],[sx-px*10,sy-py*10],[X(6)-px*7.5,Y(6)-py*7.5],[X(6)+px*7.5,Y(6)+py*7.5]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '));
+  sl(k.nk,X(1),Y(1),X(1)+(X(0)-X(1))*.5,Y(1)+(Y(0)-Y(1))*.5);
+  k.h.setAttribute('cx',X(0).toFixed(1));k.h.setAttribute('cy',Y(0).toFixed(1));
+  k.hip.setAttribute('cx',X(6).toFixed(1));k.hip.setAttribute('cy',Y(6).toFixed(1));
+  seg(k.au1,1,2);seg(k.af1,2,3);seg(k.au2,1,4);seg(k.af2,4,5);
+  for(const[j,kn,f]of[['1',7,8],['2',9,10]]){seg(k['lt'+j],6,kn);seg(k['ls'+j],kn,f);
+    sl(k['sh'+j],X(6),Y(6),X(6)+(X(kn)-X(6))*.55,Y(6)+(Y(kn)-Y(6))*.55);
+    let ux=X(f)-X(kn),uy=Y(f)-Y(kn),ul=Math.hypot(ux,uy)||1;ux/=ul;uy/=ul;let qx=uy,qy=-ux;if(e.fr&&qx<0){qx=-qx;qy=-qy}
+    sl(k['sb'+j],X(f)-qx*3+ux*2,Y(f)-qy*3+uy*2,X(f)+qx*9+ux*2,Y(f)+qy*9+uy*2)}
   if(k.bd){const t=e.p=='band'?[186,66]:e.p=='bandH'?[P[10],P[11]]:[P[16],P[17]];k.bd.setAttribute('x1',P[6]);k.bd.setAttribute('y1',P[7]);k.bd.setAttribute('x2',t[0]);k.bd.setAttribute('y2',t[1])}
-  if(k.kb){const x=e.p=='kb'&&s.dataset.x=='kbrow'||s.dataset.x=='kbswing'?P[6]:P[6];k.kb.setAttribute('transform',`translate(${x},${P[7]+4})`)}}
+  if(k.kb)k.kb.setAttribute('transform',`translate(${P[6].toFixed(1)},${(P[7]+4).toFixed(1)})`)}
   requestAnimationFrame(anim)}
 requestAnimationFrame(anim);
 
